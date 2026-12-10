@@ -11,7 +11,7 @@ interface HomeHeroProps {
 
 export default function HomeHero({ onOpenModal }: HomeHeroProps) {
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-[#0C111B] text-white flex flex-col justify-between">
+    <section className="relative min-h-[92svh] sm:min-h-screen w-full overflow-hidden bg-[#0B0D12] text-white flex flex-col justify-between">
       {/* Background Video + Atmospheric Vignettes */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <video
@@ -22,7 +22,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
           preload="auto"
           poster="/images/hero-chef.jpg"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-center lg:object-right"
+          className="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center lg:object-right"
         >
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
@@ -125,22 +125,22 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
       {/* Left-Aligned Hero Content */}
       <div
         id="home"
-        className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14"
+        className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-22 pb-8 sm:pt-28 sm:pb-14"
       >
         <div className="max-w-xl lg:max-w-2xl">
           <motion.div
             initial={{ opacity: 0, x: -18 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-3.5 mb-5"
+            className="flex items-center gap-3.5 mb-4 sm:mb-5"
           >
             <span className="w-9 h-px bg-[#d4af63]/80" />
-            <span className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
+            <span className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
               UAE-Based F&amp;B Management
             </span>
           </motion.div>
 
-          <h1 className="font-serif font-normal tracking-tight leading-[1.08] text-4xl sm:text-5xl lg:text-[60px] mb-5">
+          <h1 className="font-serif font-normal tracking-tight leading-[1.08] text-3xl sm:text-5xl lg:text-[60px] mb-4 sm:mb-5">
             <span className="block overflow-hidden">
               <motion.span
                 initial={{ opacity: 0, y: 40 }}

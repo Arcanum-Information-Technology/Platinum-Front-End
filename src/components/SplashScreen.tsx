@@ -33,7 +33,7 @@ export default function SplashScreen() {
         playsInline
         preload="auto"
         onEnded={dismiss}
-        className="w-full h-full object-cover"
+        className="w-full h-full object-contain md:object-cover"
       >
         <source src="/videos/splash-intro.mp4" type="video/mp4" />
       </video>
