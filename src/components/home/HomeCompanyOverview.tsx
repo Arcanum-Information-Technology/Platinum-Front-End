@@ -1,18 +1,13 @@
 "use client";
 
-import { useRef, useState } from "react";
 import {
   ArrowUpRight,
   Award,
   ChefHat,
-  Pause,
-  Play,
   Quote,
   TrendingUp,
   Users,
   Utensils,
-  Volume2,
-  VolumeX,
 } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 
@@ -20,41 +15,9 @@ interface HomeCompanyOverviewProps {
   onOpenModal: (mode: ModalMode) => void;
 }
 
-function formatTime(sec: number): string {
-  if (!Number.isFinite(sec) || sec < 0) return "00:00";
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
 export default function HomeCompanyOverview({
   onOpenModal,
 }: HomeCompanyOverviewProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-
-  const togglePlay = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      void v.play();
-      setPlaying(true);
-    } else {
-      v.pause();
-      setPlaying(false);
-    }
-  };
-
-  const toggleMute = () => {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
-  };
 
   return (
     <section
@@ -68,20 +31,12 @@ export default function HomeCompanyOverview({
             <div className="relative rounded-2xl border-2 border-[#D4AF63]/45 bg-white p-2 shadow-[0_24px_65px_rgba(140,98,24,0.14)]">
               <div className="relative aspect-[16/10.5] w-full rounded-xl overflow-hidden bg-[#0B0D12]">
                 <video
-                  ref={videoRef}
                   autoPlay
                   loop
-                  muted={muted}
+                  muted
                   playsInline
                   preload="auto"
                   poster="/images/company-overview-art.jpg"
-                  onTimeUpdate={() => {
-                    const v = videoRef.current;
-                    if (!v || !v.duration) return;
-                    setCurrentTime(v.currentTime);
-                    setDuration(v.duration);
-                    setProgress((v.currentTime / v.duration) * 100);
-                  }}
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 >
                   <source src="/videos/company-overview.mp4" type="video/mp4" />
@@ -100,60 +55,6 @@ export default function HomeCompanyOverview({
                   </span>
                   <span className="text-[7px] tracking-widest uppercase mt-0.5">
                     Years
-                  </span>
-                </div>
-
-                {/* Center Play / Pause Button */}
-                <button
-                  type="button"
-                  onClick={togglePlay}
-                  aria-label={playing ? "Pause video" : "Play video"}
-                  className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 rounded-full border-2 border-[#E8C374]/85 bg-black/45 backdrop-blur-md flex items-center justify-center text-white hover:scale-105 transition-transform cursor-pointer"
-                >
-                  {playing ? (
-                    <Pause className="w-5 h-5" />
-                  ) : (
-                    <Play className="w-5 h-5 ml-0.5" />
-                  )}
-                </button>
-
-                {/* Bottom Video Control Bar */}
-                <div className="absolute inset-x-0 bottom-0 bg-black/65 backdrop-blur-md border-t border-white/15 px-3.5 py-2 flex items-center gap-3 text-white">
-                  <button
-                    type="button"
-                    onClick={togglePlay}
-                    aria-label="Toggle playback"
-                    className="hover:text-[#F5DA93] transition-colors cursor-pointer"
-                  >
-                    {playing ? (
-                      <Pause className="w-3.5 h-3.5" />
-                    ) : (
-                      <Play className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                  <div className="flex-1 h-1 rounded-full bg-white/20 overflow-hidden">
-                    <div
-                      className="h-full bg-gold-gradient transition-all duration-150"
-                      style={{ width: `${progress}%` }}
-                    />
-                  </div>
-                  <span className="font-mono text-[10px] text-slate-200">
-                    {formatTime(currentTime)} / {formatTime(duration)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={toggleMute}
-                    aria-label={muted ? "Unmute video" : "Mute video"}
-                    className="hover:text-[#F5DA93] transition-colors cursor-pointer"
-                  >
-                    {muted ? (
-                      <VolumeX className="w-3.5 h-3.5" />
-                    ) : (
-                      <Volume2 className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                  <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-semibold">
-                    HD
                   </span>
                 </div>
               </div>
