@@ -107,9 +107,7 @@ export default function HomeBrandsShowcase() {
       FEATURED_BRANDS.length - 1,
       Math.max(0, Math.floor(latest * FEATURED_BRANDS.length))
     );
-    if (nextIdx !== activeIndex) {
-      setActiveIndex(nextIdx);
-    }
+    setActiveIndex((prev) => (prev === nextIdx ? prev : nextIdx));
   });
 
   const activeBrand = FEATURED_BRANDS[activeIndex];
@@ -141,7 +139,7 @@ export default function HomeBrandsShowcase() {
       <div className="md:sticky md:top-[68px] md:h-[calc(100vh-68px)] flex flex-col justify-center py-12 md:py-6">
         <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10">
           {/* Header Row */}
-          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
             <div>
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-3">
                 <span className="w-4 h-px bg-[#B38728]" />
@@ -165,7 +163,7 @@ export default function HomeBrandsShowcase() {
           {/* Featured Dark Split Card */}
           <div
             ref={cardRef}
-            className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[370px] lg:min-h-[400px]"
+            className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[340px] lg:min-h-[370px]"
           >
             <motion.div
               style={{ scaleX: scrollYProgress }}
@@ -216,13 +214,13 @@ export default function HomeBrandsShowcase() {
                 </div>
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={activeBrand.name}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -14 }}
-                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
                     {activeBrand.name}
@@ -268,13 +266,13 @@ export default function HomeBrandsShowcase() {
 
             {/* Right Image Panel */}
             <div className="lg:col-span-6 relative min-h-[250px] lg:min-h-full overflow-hidden bg-white">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false}>
                 <motion.div
                   key={activeBrand.image}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="absolute inset-0"
                 >
                   <Image

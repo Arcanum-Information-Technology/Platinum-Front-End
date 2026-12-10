@@ -6,15 +6,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 84px;
   /* keeps sections clear of the fixed navbar */
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 @keyframes fadeUp {
