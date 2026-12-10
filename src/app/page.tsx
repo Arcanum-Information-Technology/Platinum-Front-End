@@ -13,6 +13,7 @@ import HomePlatinumStandard from "@/components/home/HomePlatinumStandard";
 import HomePhilosophySection from "@/components/home/HomePhilosophySection";
 import HomeContactSection from "@/components/home/HomeContactSection";
 import HomeBookingSection from "@/components/home/HomeBookingSection";
+import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
 
 export default function Home() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
@@ -28,6 +29,7 @@ export default function Home() {
       <HomePhilosophySection />
       <HomeContactSection onOpenModal={setModalMode} />
       <HomeBookingSection />
+      <HomeNewsletterSection />
       <AboutFooter onOpenModal={setModalMode} />
       <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
     </main>

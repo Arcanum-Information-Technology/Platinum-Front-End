@@ -29,12 +29,23 @@ export default function HomeBrandsBar() {
                 className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 h-6 w-px bg-[#d4af63]/35"
               />
             )}
-            <a
-              href="#our-brands"
-              className="font-serif text-[13px] sm:text-sm text-slate-200/95 hover:text-[#f5da93] transition-colors leading-snug max-w-[125px]"
-            >
-              {brand}
-            </a>
+            {brand === "Shakespeare" ? (
+              <a
+                href="https://shakespeare.ae/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-serif text-[13px] sm:text-sm text-slate-200/95 hover:text-[#f5da93] transition-colors leading-snug max-w-[125px]"
+              >
+                {brand}
+              </a>
+            ) : (
+              <a
+                href="#our-brands"
+                className="font-serif text-[13px] sm:text-sm text-slate-200/95 hover:text-[#f5da93] transition-colors leading-snug max-w-[125px]"
+              >
+                {brand}
+              </a>
+            )}
           </div>
         ))}
       </div>

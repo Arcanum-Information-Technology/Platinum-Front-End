@@ -9,24 +9,10 @@ export default function SplashScreen() {
 
   const dismiss = () => {
     setFading(true);
-    try {
-      sessionStorage.setItem("ph_splash_shown", "1");
-    } catch {
-      // Ignore storage errors in restricted browsing modes
-    }
     setTimeout(() => setVisible(false), 650);
   };
 
   useEffect(() => {
-    try {
-      if (sessionStorage.getItem("ph_splash_shown") === "1") {
-        const immediate = setTimeout(() => setVisible(false), 0);
-        return () => clearTimeout(immediate);
-      }
-    } catch {
-      // Ignore storage errors
-    }
-
     // Fallback timeout in case video stalls or fails to fire onEnded
     const fallback = setTimeout(dismiss, 7500);
     return () => clearTimeout(fallback);

@@ -97,16 +97,29 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
                       <div className="rounded-xl bg-[#162A50]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
-                        {PORTFOLIO_BRANDS.map((brand) => (
-                          <Link
-                            key={brand}
-                            href="/#our-brands"
-                            onClick={() => setBrandsOpen(false)}
-                            className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
-                          >
-                            {brand}
-                          </Link>
-                        ))}
+                        {PORTFOLIO_BRANDS.map((brand) =>
+                          brand === "Shakespeare" ? (
+                            <a
+                              key={brand}
+                              href="https://shakespeare.ae/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setBrandsOpen(false)}
+                              className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
+                            >
+                              {brand}
+                            </a>
+                          ) : (
+                            <Link
+                              key={brand}
+                              href="/#our-brands"
+                              onClick={() => setBrandsOpen(false)}
+                              className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
+                            >
+                              {brand}
+                            </Link>
+                          )
+                        )}
                       </div>
                     </div>
                   )}

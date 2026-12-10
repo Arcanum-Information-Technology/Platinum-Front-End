@@ -7,6 +7,7 @@ const FEATURED_BRANDS = [
     name: "Shakespeare",
     category: "Victorian Café & Bistro",
     image: "/images/brand-shakespeare.jpg",
+    href: "https://shakespeare.ae/",
   },
   {
     name: "Otantik Café & Restaurant",
@@ -71,30 +72,51 @@ export default function HomeBrandsShowcase() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
-          {FEATURED_BRANDS.map((brand) => (
-            <div
-              key={brand.name}
-              className="group w-[calc(50%-10px)] sm:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)] aspect-square rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white hover:border-[#B38728]/75 shadow-sm hover:shadow-md transition-all flex flex-col"
-            >
-              <div className="relative flex-1 w-full overflow-hidden bg-white">
-                <Image
-                  src={brand.image}
-                  alt={brand.name}
-                  fill
-                  unoptimized
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
+          {FEATURED_BRANDS.map((brand) => {
+            const cardClasses =
+              "group w-[calc(50%-10px)] sm:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)] aspect-square rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white hover:border-[#B38728]/75 shadow-sm hover:shadow-md transition-all flex flex-col";
+            const cardInner = (
+              <>
+                <div className="relative flex-1 w-full overflow-hidden bg-white">
+                  <Image
+                    src={brand.image}
+                    alt={brand.name}
+                    fill
+                    unoptimized
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="px-3.5 py-3 flex flex-col items-center justify-center text-center bg-white border-t border-[#F0E8D8] shrink-0">
+                  <span className="font-serif text-sm sm:text-[15px] text-[#1A1D24] group-hover:text-[#8A631D] transition-colors leading-snug">
+                    {brand.name}
+                  </span>
+                  <span className="text-[10px] sm:text-[10.5px] tracking-wider uppercase text-[#6B717E] mt-1">
+                    {brand.category}
+                  </span>
+                </div>
+              </>
+            );
+
+            if (brand.href) {
+              return (
+                <a
+                  key={brand.name}
+                  href={brand.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={cardClasses}
+                >
+                  {cardInner}
+                </a>
+              );
+            }
+
+            return (
+              <div key={brand.name} className={cardClasses}>
+                {cardInner}
               </div>
-              <div className="px-3.5 py-3 flex flex-col items-center justify-center text-center bg-white border-t border-[#F0E8D8] shrink-0">
-                <span className="font-serif text-sm sm:text-[15px] text-[#1A1D24] group-hover:text-[#8A631D] transition-colors leading-snug">
-                  {brand.name}
-                </span>
-                <span className="text-[10px] sm:text-[10.5px] tracking-wider uppercase text-[#6B717E] mt-1">
-                  {brand.category}
-                </span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

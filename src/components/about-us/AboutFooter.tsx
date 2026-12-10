@@ -98,12 +98,23 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
             <ul className="space-y-3.5">
               {FOOTER_BRANDS.map((brand) => (
                 <li key={brand.name}>
-                  <Link
-                    href="/#our-brands"
-                    className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
-                  >
-                    {brand.name}
-                  </Link>
+                  {brand.name.startsWith("Shakespeare") ? (
+                    <a
+                      href="https://shakespeare.ae/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
+                    >
+                      {brand.name}
+                    </a>
+                  ) : (
+                    <Link
+                      href="/#our-brands"
+                      className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
+                    >
+                      {brand.name}
+                    </Link>
+                  )}
                   <span className="block text-[11px] text-slate-400 mt-0.5">
                     {brand.subtitle}
                   </span>
