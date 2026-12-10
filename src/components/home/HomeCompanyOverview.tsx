@@ -40,7 +40,7 @@ export default function HomeCompanyOverview({
                   poster="/images/company-overview-art.jpg"
                   className="absolute inset-0 h-full w-full object-cover object-center"
                 >
-                  <source src="/videos/company-overview.mp4" type="video/mp4" />
+                  <source src="/videos/company-overview-v2.mp4" type="video/mp4" />
                 </video>
 
                 {/* Top-Left Live Pill */}
