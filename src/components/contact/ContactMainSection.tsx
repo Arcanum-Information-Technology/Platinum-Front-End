@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Mail, MapPin, Phone } from "lucide-react";
+import { SlideIn } from "@/components/home/MotionPrimitives";
 
 export default function ContactMainSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -16,7 +17,7 @@ export default function ContactMainSection() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-10 lg:gap-12">
           {/* Left: Corporate Details & Social Media */}
-          <div className="lg:col-span-5 space-y-7">
+          <SlideIn direction="left" className="lg:col-span-5 space-y-7">
             <div>
               <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
                 Business &amp; Partnership Enquiries
@@ -107,13 +108,15 @@ export default function ContactMainSection() {
                 ))}
               </div>
             </div>
-          </div>
+          </SlideIn>
 
           {/* Right: Send Us A Message Form */}
-          <div
-            id="contact-form"
+          <SlideIn
+            direction="right"
+            delay={0.1}
             className="lg:col-span-7 rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-9 shadow-[0_18px_45px_rgba(26,29,36,0.06)]"
           >
+            <div id="contact-form">
             {submitted ? (
               <div className="py-12 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-[#9A6F21] mx-auto" />
@@ -213,7 +216,8 @@ export default function ContactMainSection() {
                 </form>
               </>
             )}
-          </div>
+            </div>
+          </SlideIn>
         </div>
       </div>
     </section>

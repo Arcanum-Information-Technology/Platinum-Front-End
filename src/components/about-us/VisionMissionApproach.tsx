@@ -1,10 +1,17 @@
+"use client";
+
 import { Eye, Leaf, Settings, Target } from "lucide-react";
+import {
+  FadeIn,
+  StaggerCard,
+  StaggerContainer,
+} from "@/components/home/MotionPrimitives";
 
 export default function VisionMissionApproach() {
   return (
     <>
       {/* Centered Heading */}
-      <div className="text-center max-w-3xl mx-auto mb-12">
+      <FadeIn className="text-center max-w-3xl mx-auto mb-12">
         <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight mb-4">
           <span className="text-[#1A1D24]">Where Expertise </span>
           <span className="text-gold-dark">Meets Excellence.</span>
@@ -17,11 +24,11 @@ export default function VisionMissionApproach() {
           From high-quality culinary solutions to seamless management, we ensure
           consistency, efficiency and profitability at every step.
         </p>
-      </div>
+      </FadeIn>
 
       {/* Vision & Mission Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-[#C9A45C]/40 bg-white px-7 py-7 sm:px-8 sm:py-8 shadow-sm flex items-center gap-6 hover:border-[#B38728]/70 transition-colors">
+      <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <StaggerCard className="rounded-xl border border-[#C9A45C]/40 bg-white px-7 py-7 sm:px-8 sm:py-8 shadow-sm flex items-center gap-6 hover:border-[#B38728]/70 transition-colors">
           <div className="shrink-0 flex items-center justify-center">
             <Eye className="w-11 h-11 text-[#9A6F21]" strokeWidth={1.2} />
           </div>
@@ -39,9 +46,9 @@ export default function VisionMissionApproach() {
               and innovation.
             </p>
           </div>
-        </div>
+        </StaggerCard>
 
-        <div className="rounded-xl border border-[#C9A45C]/40 bg-white px-7 py-7 sm:px-8 sm:py-8 shadow-sm flex items-center gap-6 hover:border-[#B38728]/70 transition-colors">
+        <StaggerCard className="rounded-xl border border-[#C9A45C]/40 bg-white px-7 py-7 sm:px-8 sm:py-8 shadow-sm flex items-center gap-6 hover:border-[#B38728]/70 transition-colors">
           <div className="shrink-0 flex items-center justify-center">
             <Target className="w-11 h-11 text-[#9A6F21]" strokeWidth={1.2} />
           </div>
@@ -58,21 +65,21 @@ export default function VisionMissionApproach() {
               restaurants, catering and event planning.
             </p>
           </div>
-        </div>
-      </div>
+        </StaggerCard>
+      </StaggerContainer>
 
       {/* Our Approach */}
       <div className="mt-16 sm:mt-20">
-        <div className="flex items-center justify-center gap-5 mb-10">
+        <FadeIn className="flex items-center justify-center gap-5 mb-10">
           <span className="h-px flex-1 max-w-xs sm:max-w-sm bg-gradient-to-r from-transparent to-[#B38728]/45" />
           <h2 className="font-serif font-normal text-2xl sm:text-3xl text-[#1A1D24] shrink-0">
             Our Approach
           </h2>
           <span className="h-px flex-1 max-w-xs sm:max-w-sm bg-gradient-to-l from-transparent to-[#B38728]/45" />
-        </div>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#C9A45C]/35">
-          <div className="px-6 py-6 md:py-2 text-center">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#C9A45C]/35">
+          <StaggerCard className="px-6 py-6 md:py-2 text-center">
             <Leaf
               className="w-8 h-8 text-[#9A6F21] mx-auto mb-3.5"
               strokeWidth={1.25}
@@ -84,9 +91,9 @@ export default function VisionMissionApproach() {
               We integrate eco-friendly strategies to optimize energy use and
               reduce waste across all operations.
             </p>
-          </div>
+          </StaggerCard>
 
-          <div className="px-6 py-6 md:py-2 text-center">
+          <StaggerCard className="px-6 py-6 md:py-2 text-center">
             <Settings
               className="w-8 h-8 text-[#9A6F21] mx-auto mb-3.5"
               strokeWidth={1.25}
@@ -98,9 +105,9 @@ export default function VisionMissionApproach() {
               We leverage technology to minimize food waste, streamline supply
               chains and improve cost efficiency.
             </p>
-          </div>
+          </StaggerCard>
 
-          <div className="px-6 py-6 md:py-2 text-center">
+          <StaggerCard className="px-6 py-6 md:py-2 text-center">
             <svg
               viewBox="0 0 28 24"
               fill="none"
@@ -149,8 +156,8 @@ export default function VisionMissionApproach() {
               We build scalable, future-ready solutions that foster
               sustainability and profitability.
             </p>
-          </div>
-        </div>
+          </StaggerCard>
+        </StaggerContainer>
       </div>
     </>
   );

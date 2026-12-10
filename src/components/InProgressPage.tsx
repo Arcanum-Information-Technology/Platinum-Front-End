@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, MotionConfig } from "framer-motion";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 import ActionModal from "@/components/ActionModal";
 import AboutFooter from "@/components/about-us/AboutFooter";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
 interface InProgressPageProps {
   sectionName: string;
@@ -21,12 +23,18 @@ export default function InProgressPage({
   const [modalMode, setModalMode] = useState<ModalMode>(null);
 
   return (
-    <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-hidden">
-      {/* Top Navy Header */}
-      <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
-        <Navbar onOpenModal={setModalMode} />
+    <MotionConfig reducedMotion="user">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-hidden">
+        {/* Top Navy Header */}
+        <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
+          <Navbar onOpenModal={setModalMode} />
 
-        <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center"
+          >
           <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] uppercase mb-5">
             <Link
               href="/"
@@ -48,12 +56,12 @@ export default function InProgressPage({
             <span className="text-[#f6f1e7]">{sectionName} </span>
             <span className="text-gold-gradient">In Progress</span>
           </h1>
-        </div>
+        </motion.div>
       </section>
 
       {/* Ivory In-Progress Card */}
       <section className="flex-1 flex items-center justify-center px-5 sm:px-8 py-16 sm:py-24">
-        <div className="max-w-xl w-full rounded-2xl border border-[#C9A45C]/40 bg-white p-8 sm:p-12 text-center shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
+        <FadeIn className="max-w-xl w-full rounded-2xl border border-[#C9A45C]/40 bg-white p-8 sm:p-12 text-center shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
           <div className="w-14 h-14 rounded-2xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] mx-auto mb-6">
             <Clock className="w-6 h-6" strokeWidth={1.6} />
           </div>
@@ -88,11 +96,12 @@ export default function InProgressPage({
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
             </button>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
       <AboutFooter onOpenModal={setModalMode} />
       <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
-    </main>
+      </main>
+    </MotionConfig>
   );
 }

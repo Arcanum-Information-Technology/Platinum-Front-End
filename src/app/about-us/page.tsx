@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import type { ModalMode } from "@/components/Navbar";
 import ActionModal from "@/components/ActionModal";
 import AboutHero from "@/components/about-us/AboutHero";
@@ -17,7 +18,8 @@ export default function AboutUsPage() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
 
   return (
-    <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
       <AboutHero onOpenModal={setModalMode} />
       <AboutPageBanner />
       <AboutLeadershipHeritage />
@@ -78,6 +80,7 @@ export default function AboutUsPage() {
       <AboutFoundersSection />
       <AboutFooter onOpenModal={setModalMode} />
       <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

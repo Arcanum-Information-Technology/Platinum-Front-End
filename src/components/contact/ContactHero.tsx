@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 
 interface ContactHeroProps {
@@ -33,7 +34,12 @@ export default function ContactHero({ onOpenModal }: ContactHeroProps) {
 
       <Navbar onOpenModal={onOpenModal} />
 
-      <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center"
+      >
         <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] uppercase mb-5">
           <Link
             href="/"
@@ -61,7 +67,7 @@ export default function ContactHero({ onOpenModal }: ContactHeroProps) {
         <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-xl mx-auto">
           Business &amp; Partnership Enquiries
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -1,9 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
 export default function AboutPageBanner() {
   return (
     <section className="relative w-full bg-[#FAF6EE] py-14 sm:py-18 border-t border-[#C9A45C]/25">
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
+      <FadeIn className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
         {/* Breadcrumb */}
         <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] uppercase mb-5">
           <Link
@@ -36,7 +39,7 @@ export default function AboutPageBanner() {
           A premier UAE-based food and beverage management company dedicated to
           creating, operating, and elevating exceptional dining concepts.
         </p>
-      </div>
+      </FadeIn>
     </section>
   );
 }

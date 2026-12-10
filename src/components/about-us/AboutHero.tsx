@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 
@@ -76,29 +77,54 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
       <div className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-14 sm:pt-32 sm:pb-20">
         <div className="max-w-xl">
           {/* Eyebrow */}
-          <div className="flex items-center gap-3.5 mb-5">
-            <span className="w-9 h-px bg-[#d4af63]/80 animate-line-expand" />
-            <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#e6cf9f] animate-fade-up">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center gap-3.5 mb-5"
+          >
+            <span className="w-9 h-px bg-[#d4af63]/80" />
+            <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#e6cf9f]">
               Who We Are
             </span>
-          </div>
+          </motion.div>
 
           {/* Headline */}
           <h1 className="font-serif font-normal tracking-tight leading-[1.08] text-4xl sm:text-5xl lg:text-[56px] mb-5">
-            <span className="block text-[#f6f1e7]">Where Expertise Meets</span>
-            <span className="block text-gold-gradient pb-1">
+            <motion.span
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="block text-[#f6f1e7]"
+            >
+              Where Expertise Meets
+            </motion.span>
+            <motion.span
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="block text-gold-gradient pb-1"
+            >
               Culinary Excellence
-            </span>
+            </motion.span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-md mb-8">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.3, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-md mb-8"
+          >
             A UAE-based F&amp;B management company powering distinctive brands
             through quality, operational expertise and sustainable growth.
-          </p>
+          </motion.p>
 
           {/* Discover our story link */}
-          <a
+          <motion.a
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1.2, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
             href="#our-story"
             className="inline-flex items-center gap-3 group text-xs font-medium tracking-wide text-[#e6cf9f] hover:text-[#fce8b2] transition-colors"
           >
@@ -106,7 +132,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
               <ArrowDown className="w-3.5 h-3.5 text-[#e4ba64] group-hover:translate-y-0.5 transition-transform" />
             </span>
             <span>Discover our story</span>
-          </a>
+          </motion.a>
         </div>
       </div>
     </section>

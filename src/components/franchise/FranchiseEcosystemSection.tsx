@@ -1,4 +1,11 @@
+"use client";
+
 import { ChefHat, Compass, Megaphone, PackageCheck } from "lucide-react";
+import {
+  FadeIn,
+  StaggerCard,
+  StaggerContainer,
+} from "@/components/home/MotionPrimitives";
 
 const ECOSYSTEM_PILLARS = [
   {
@@ -31,7 +38,7 @@ export default function FranchiseEcosystemSection() {
   return (
     <section className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <FadeIn className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
             Partnership Ecosystem
           </span>
@@ -50,11 +57,11 @@ export default function FranchiseEcosystemSection() {
             support — from concept setup and operational training to marketing
             strategy and long-term business growth.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {ECOSYSTEM_PILLARS.map(({ icon: Icon, title, description }) => (
-            <div
+            <StaggerCard
               key={title}
               className="rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-7 shadow-sm hover:border-[#B38728]/70 transition-colors flex flex-col"
             >
@@ -69,9 +76,9 @@ export default function FranchiseEcosystemSection() {
               <p className="text-xs sm:text-[13px] text-[#4A4F5A] leading-relaxed">
                 {description}
               </p>
-            </div>
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

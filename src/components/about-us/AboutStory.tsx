@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { Leaf } from "lucide-react";
+import { SlideIn } from "@/components/home/MotionPrimitives";
 
 export default function AboutStory() {
   return (
@@ -9,7 +12,10 @@ export default function AboutStory() {
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
         {/* Left: Close-up Plating Image */}
-        <div className="relative min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] w-full overflow-hidden">
+        <SlideIn
+          direction="left"
+          className="relative min-h-[340px] sm:min-h-[420px] lg:min-h-[480px] w-full overflow-hidden"
+        >
           <Image
             src="/images/about-plating.jpg"
             alt="Chef delicately garnishing a gourmet dish"
@@ -21,10 +27,14 @@ export default function AboutStory() {
             aria-hidden="true"
             className="hidden lg:block absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-[#FAF6EE] to-transparent"
           />
-        </div>
+        </SlideIn>
 
         {/* Right: Editorial Story */}
-        <div className="flex items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-14 sm:py-16 lg:py-20 bg-[#FAF6EE]">
+        <SlideIn
+          direction="right"
+          delay={0.1}
+          className="flex items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-14 sm:py-16 lg:py-20 bg-[#FAF6EE]"
+        >
           <div className="max-w-lg">
             <div className="flex items-center gap-3.5 mb-4">
               <span className="w-8 h-px bg-[#B38728]" />
@@ -56,7 +66,7 @@ export default function AboutStory() {
               </span>
             </div>
           </div>
-        </div>
+        </SlideIn>
       </div>
     </section>
   );

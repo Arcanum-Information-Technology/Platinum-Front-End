@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { SlideIn } from "@/components/home/MotionPrimitives";
 
 export default function AboutLeadershipHeritage() {
   return (
@@ -6,7 +9,7 @@ export default function AboutLeadershipHeritage() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
           {/* Left: Leadership Heritage & Executive Vision */}
-          <div className="lg:col-span-6">
+          <SlideIn direction="left" className="lg:col-span-6">
             <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
               Leadership Heritage
             </span>
@@ -46,10 +49,10 @@ export default function AboutLeadershipHeritage() {
                 thoughtful management and refined execution.&rdquo;
               </blockquote>
             </div>
-          </div>
+          </SlideIn>
 
           {/* Right: Artisanal Panini Framed Image */}
-          <div className="lg:col-span-6">
+          <SlideIn direction="right" delay={0.1} className="lg:col-span-6">
             <div className="rounded-2xl border border-[#C9A45C]/35 bg-white p-2.5 shadow-[0_20px_50px_rgba(26,29,36,0.08)]">
               <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden">
                 <Image
@@ -71,7 +74,7 @@ export default function AboutLeadershipHeritage() {
                 </div>
               </div>
             </div>
-          </div>
+          </SlideIn>
         </div>
       </div>
     </section>

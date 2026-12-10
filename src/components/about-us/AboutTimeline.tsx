@@ -1,3 +1,11 @@
+"use client";
+
+import {
+  FadeIn,
+  StaggerCard,
+  StaggerContainer,
+} from "@/components/home/MotionPrimitives";
+
 const MILESTONES = [
   {
     year: "1989",
@@ -29,7 +37,7 @@ export default function AboutTimeline() {
   return (
     <section className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-12">
           <div className="flex items-center justify-center gap-3.5 mb-3">
             <span className="w-8 h-px bg-[#B38728]" />
             <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
@@ -47,11 +55,11 @@ export default function AboutTimeline() {
             From artisanal beginnings to regional multi-brand hospitality
             leadership.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {MILESTONES.map((item) => (
-            <div
+            <StaggerCard
               key={item.year}
               className="rounded-2xl border border-[#C9A45C]/35 bg-white p-6 shadow-sm hover:border-[#B38728]/70 transition-colors flex flex-col"
             >
@@ -71,9 +79,9 @@ export default function AboutTimeline() {
               <p className="text-xs sm:text-[13px] text-[#4A4F5A] leading-relaxed">
                 {item.description}
               </p>
-            </div>
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

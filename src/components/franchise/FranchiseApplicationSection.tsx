@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
 const BRAND_OPTIONS = [
   "1. Shakespeare Middle East",
@@ -24,7 +25,7 @@ export default function FranchiseApplicationSection() {
       className="relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
             Franchise Onboarding
           </span>
@@ -38,9 +39,9 @@ export default function FranchiseApplicationSection() {
             Our franchise development team will review your application and
             schedule a private discovery call.
           </p>
-        </div>
+        </FadeIn>
 
-        <div className="rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-10 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
+        <FadeIn delay={0.12} className="rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-10 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
           {submitted ? (
             <div className="py-10 text-center space-y-3">
               <CheckCircle2 className="w-12 h-12 text-[#9A6F21] mx-auto" />
@@ -141,7 +142,7 @@ export default function FranchiseApplicationSection() {
               </button>
             </form>
           )}
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

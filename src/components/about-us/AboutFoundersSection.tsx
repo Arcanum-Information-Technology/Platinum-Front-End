@@ -1,4 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import {
+  FadeIn,
+  StaggerCard,
+  StaggerContainer,
+} from "@/components/home/MotionPrimitives";
 
 const FOUNDERS = [
   {
@@ -32,7 +39,7 @@ export default function AboutFoundersSection() {
     <section className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-5">
             Leadership &amp; Culinary Masters
           </span>
@@ -49,12 +56,12 @@ export default function AboutFoundersSection() {
             aria-hidden="true"
             className="block w-14 h-px bg-gradient-to-r from-transparent via-[#B38728] to-transparent mx-auto"
           />
-        </div>
+        </FadeIn>
 
         {/* 4 Founder Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
           {FOUNDERS.map((person) => (
-            <div
+            <StaggerCard
               key={person.name}
               className="group aspect-square rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white shadow-sm hover:border-[#B38728]/70 hover:shadow-md transition-all flex flex-col"
             >
@@ -90,9 +97,9 @@ export default function AboutFoundersSection() {
                   {person.bio}
                 </p>
               </div>
-            </div>
+            </StaggerCard>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );
