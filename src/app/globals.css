@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lineExpand {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(
+      110deg,
+      #d8aa4e 0%,
+      #fce8b2 28%,
+      #e4ba64 52%,
+      #fff3cf 72%,
+      #b9852c 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldShimmer 7s ease-in-out infinite;
+  }
+
+  .bg-gold-gradient {
+    background: linear-gradient(90deg, #d7a648 0%, #f5da93 50%, #cc9a3c 100%);
+  }
+
+  .text-gold-dark {
+    background: linear-gradient(
+      110deg,
+      #8c6218 0%,
+      #c69335 45%,
+      #7a5210 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-reveal-up {
+    opacity: 0;
+    animation: revealUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-line-expand {
+    transform-origin: left center;
+    animation: lineExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-gradient,
+  .animate-fade-up,
+  .animate-reveal-up,
+  .animate-line-expand {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
