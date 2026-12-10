@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,10 +22,23 @@ export const PORTFOLIO_BRANDS = [
   "BOGO",
 ];
 
+export const BRAND_EXTERNAL_LINKS: Record<string, string> = {
+  Shakespeare: "https://shakespeare.ae/",
+  "Chinese Connection": "https://chineseconnection.ae/",
+};
+
 export default function Navbar({ onOpenModal }: NavbarProps) {
   const pathname = usePathname();
   const [brandsOpen, setBrandsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navItems = [
     { label: "Home", href: "/" },
@@ -43,8 +56,16 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   };
 
   return (
-    <header className="relative z-30 w-full">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-5 pb-3 flex items-center justify-between gap-4">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
+        scrolled ? "liquid-glass-nav" : "bg-transparent"
+      }`}
+    >
+      <div
+        className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-all duration-300 ${
+          scrolled ? "py-3" : "pt-5 pb-3"
+        }`}
+      >
         {/* Left: Bilingual Logo + Vertical Divider */}
         <div className="flex items-center gap-6 shrink-0">
           <Link href="/" className="flex items-center group">
@@ -98,10 +119,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
                       <div className="rounded-xl bg-[#162A50]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
                         {PORTFOLIO_BRANDS.map((brand) =>
-                          brand === "Shakespeare" ? (
+                          BRAND_EXTERNAL_LINKS[brand] ? (
                             <a
                               key={brand}
-                              href="https://shakespeare.ae/"
+                              href={BRAND_EXTERNAL_LINKS[brand]}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setBrandsOpen(false)}

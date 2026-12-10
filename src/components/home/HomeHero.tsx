@@ -124,7 +124,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
       {/* Left-Aligned Hero Content */}
       <div
         id="home"
-        className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-10 sm:py-14"
+        className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-24 pb-10 sm:pt-28 sm:pb-14"
       >
         <div className="max-w-xl lg:max-w-2xl">
           <div className="flex items-center gap-3.5 mb-5">

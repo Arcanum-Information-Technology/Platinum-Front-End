@@ -18,6 +18,7 @@ const FEATURED_BRANDS = [
     name: "Chinese Connection",
     category: "Contemporary Asian",
     image: "/images/brand-chinese.jpg",
+    href: "https://chineseconnection.ae/",
   },
   {
     name: "Gibran & Co",

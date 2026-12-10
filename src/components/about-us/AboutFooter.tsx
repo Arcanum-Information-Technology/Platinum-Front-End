@@ -18,9 +18,17 @@ const NAV_LINKS = [
 ];
 
 const FOOTER_BRANDS = [
-  { name: "Shakespeare Middle East", subtitle: "Café & Patisserie" },
+  {
+    name: "Shakespeare Middle East",
+    subtitle: "Café & Patisserie",
+    href: "https://shakespeare.ae/",
+  },
   { name: "Otantik Café & Restaurant", subtitle: "Middle Eastern & Shisha" },
-  { name: "Chinese Connection", subtitle: "Contemporary Pan-Asian" },
+  {
+    name: "Chinese Connection",
+    subtitle: "Contemporary Pan-Asian",
+    href: "https://chineseconnection.ae/",
+  },
 ];
 
 export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
@@ -98,9 +106,9 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
             <ul className="space-y-3.5">
               {FOOTER_BRANDS.map((brand) => (
                 <li key={brand.name}>
-                  {brand.name.startsWith("Shakespeare") ? (
+                  {brand.href ? (
                     <a
-                      href="https://shakespeare.ae/"
+                      href={brand.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"

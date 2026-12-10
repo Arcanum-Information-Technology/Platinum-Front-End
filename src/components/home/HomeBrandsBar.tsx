@@ -1,6 +1,11 @@
 import { Calendar } from "lucide-react";
 import { PORTFOLIO_BRANDS } from "@/components/Navbar";
 
+const BRAND_EXTERNAL_LINKS: Record<string, string> = {
+  Shakespeare: "https://shakespeare.ae/",
+  "Chinese Connection": "https://chineseconnection.ae/",
+};
+
 export default function HomeBrandsBar() {
   return (
     <div
@@ -29,9 +34,9 @@ export default function HomeBrandsBar() {
                 className="hidden lg:block absolute left-0 top-1/2 -translate-y-1/2 h-6 w-px bg-[#d4af63]/35"
               />
             )}
-            {brand === "Shakespeare" ? (
+            {BRAND_EXTERNAL_LINKS[brand] ? (
               <a
-                href="https://shakespeare.ae/"
+                href={BRAND_EXTERNAL_LINKS[brand]}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-serif text-[13px] sm:text-sm text-slate-200/95 hover:text-[#f5da93] transition-colors leading-snug max-w-[125px]"

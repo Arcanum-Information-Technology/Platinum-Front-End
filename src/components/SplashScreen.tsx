@@ -35,7 +35,7 @@ export default function SplashScreen() {
         onEnded={dismiss}
         className="w-full h-full object-cover"
       >
-        <source src="/videos/splash.mp4" type="video/mp4" />
+        <source src="/videos/splash-intro.mp4" type="video/mp4" />
       </video>
 
       <button

@@ -73,7 +73,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
       <Navbar onOpenModal={onOpenModal} />
 
       {/* Hero Left Content */}
-      <div className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-20">
+      <div className="relative z-20 flex-1 flex items-center w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-14 sm:pt-32 sm:pb-20">
         <div className="max-w-xl">
           {/* Eyebrow */}
           <div className="flex items-center gap-3.5 mb-5">
