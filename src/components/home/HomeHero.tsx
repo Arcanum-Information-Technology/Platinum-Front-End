@@ -13,7 +13,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
   return (
     <section className="relative min-h-[92svh] sm:min-h-screen w-full overflow-hidden bg-[#0B0D12] text-white flex flex-col justify-between">
       {/* Background Video + Atmospheric Vignettes */}
-      <div className="pointer-events-none absolute inset-0 z-0">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[62svh] sm:inset-0 sm:h-full z-0 overflow-hidden">
         <video
           autoPlay
           loop
@@ -22,7 +22,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
           preload="auto"
           poster="/images/hero-chef.jpg"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[68%_center] sm:object-center lg:object-right"
+          className="absolute inset-0 h-full w-full object-cover object-[66%_90%] scale-[1.22] origin-[68%_86%] sm:scale-100 sm:object-center lg:object-right"
         >
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
@@ -30,19 +30,19 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
         {/* Subtle left-side fade so left text stays crisp without darkening the video */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#0C111B]/75 via-[#0C111B]/35 via-42% to-transparent"
+          className="absolute inset-0 bg-gradient-to-r from-[#0B0D12]/75 via-[#0B0D12]/35 via-42% to-transparent"
         />
 
         {/* Light top header readability fade */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0C111B]/60 to-transparent"
+          className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0B0D12]/65 to-transparent"
         />
 
         {/* Subtle bottom fade for brands & services readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-[#0C111B]/90 via-[#0C111B]/55 via-45% to-transparent"
+          className="absolute inset-x-0 bottom-0 h-40 sm:h-52 bg-gradient-to-t from-[#0B0D12] via-[#0B0D12]/65 via-45% to-transparent"
         />
 
         {/* Delicate sweeping gold curves */}
