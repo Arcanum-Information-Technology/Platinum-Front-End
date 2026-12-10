@@ -74,7 +74,7 @@ export default function HomePlatinumStandard() {
               key={number}
               className="rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-7 shadow-sm hover:border-[#B38728]/70 transition-colors flex flex-col"
             >
-              <div className="w-11 h-11 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] mb-6">
+              <div className="w-11 h-11 rounded-xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] mb-6">
                 <Icon className="w-5 h-5" strokeWidth={1.5} />
               </div>
 

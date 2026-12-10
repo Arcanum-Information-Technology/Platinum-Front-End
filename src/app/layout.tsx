@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import SplashScreen from "@/components/SplashScreen";
+import SmoothScroll from "@/components/SmoothScroll";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -32,6 +33,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#FAF6EE] text-[#1A1D24] font-sans selection:bg-[#d4af63]/30 selection:text-[#1A1D24]">
+        <SmoothScroll />
         <SplashScreen />
         {children}
       </body>

@@ -65,7 +65,7 @@ export default function HomeBookingSection() {
           <SlideIn direction="left" className="lg:col-span-5 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3.5 mb-6">
-                <span className="w-10 h-10 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <Clock className="w-4 h-4" />
                 </span>
                 <div>
@@ -218,7 +218,7 @@ export default function HomeBookingSection() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-8">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
@@ -235,7 +235,7 @@ export default function HomeBookingSection() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <Mail className="w-4 h-4" />
                 </span>
                 <div>
@@ -252,7 +252,7 @@ export default function HomeBookingSection() {
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>

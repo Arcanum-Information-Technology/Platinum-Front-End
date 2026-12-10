@@ -62,7 +62,7 @@ export default function InProgressPage({
       {/* Ivory In-Progress Card */}
       <section className="flex-1 flex items-center justify-center px-5 sm:px-8 py-16 sm:py-24">
         <FadeIn className="max-w-xl w-full rounded-2xl border border-[#C9A45C]/40 bg-white p-8 sm:p-12 text-center shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
-          <div className="w-14 h-14 rounded-2xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] mx-auto mb-6">
+          <div className="w-14 h-14 rounded-2xl bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] mx-auto mb-6">
             <Clock className="w-6 h-6" strokeWidth={1.6} />
           </div>
 

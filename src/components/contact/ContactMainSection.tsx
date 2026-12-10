@@ -38,7 +38,7 @@ export default function ContactMainSection() {
 
             <div className="space-y-4">
               <div className="rounded-xl border border-[#C9A45C]/35 bg-white p-4 shadow-sm flex items-center gap-4">
-                <span className="w-10 h-10 rounded-lg bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-lg bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <MapPin className="w-4 h-4" />
                 </span>
                 <div>
@@ -52,7 +52,7 @@ export default function ContactMainSection() {
               </div>
 
               <div className="rounded-xl border border-[#C9A45C]/35 bg-white p-4 shadow-sm flex items-center gap-4">
-                <span className="w-10 h-10 rounded-lg bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-lg bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <Phone className="w-4 h-4" />
                 </span>
                 <div>
@@ -69,7 +69,7 @@ export default function ContactMainSection() {
               </div>
 
               <div className="rounded-xl border border-[#C9A45C]/35 bg-white p-4 shadow-sm flex items-center gap-4">
-                <span className="w-10 h-10 rounded-lg bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-10 h-10 rounded-lg bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <Mail className="w-4 h-4" />
                 </span>
                 <div>

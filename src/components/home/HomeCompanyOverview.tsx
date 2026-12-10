@@ -135,7 +135,7 @@ export default function HomeCompanyOverview({
             {/* Business & Partnership Inquiries Card */}
             <div className="rounded-2xl border border-[#C9A45C]/35 bg-white p-5 sm:p-6 shadow-sm mb-6">
               <div className="flex items-center gap-3 mb-2">
-                <span className="w-8 h-8 rounded-lg bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
+                <span className="w-8 h-8 rounded-lg bg-white border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
                   <ChefHat className="w-4 h-4" strokeWidth={1.6} />
                 </span>
                 <h3 className="font-serif font-semibold text-base text-[#1A1D24]">

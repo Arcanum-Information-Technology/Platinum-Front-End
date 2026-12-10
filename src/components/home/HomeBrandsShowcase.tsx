@@ -158,11 +158,11 @@ export default function HomeBrandsShowcase() {
 
           {/* Featured Dark Split Card */}
           <div className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[370px] lg:min-h-[400px]">
-            {/* Scroll Progress Line */}
             <motion.div
               style={{ scaleX: scrollYProgress }}
               className="hidden md:block absolute top-0 left-0 right-0 h-[3px] bg-gold-gradient origin-left z-30"
             />
+
             {/* Left Info Panel */}
             <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
               <div className="flex items-center gap-3 mb-6">
@@ -243,7 +243,7 @@ export default function HomeBrandsShowcase() {
                     unoptimized
                     className={
                       activeBrand.isLogo
-                        ? "object-contain p-10 bg-white"
+                        ? "object-contain p-10 mix-blend-multiply"
                         : "object-cover object-center"
                     }
                   />
@@ -261,10 +261,11 @@ export default function HomeBrandsShowcase() {
                   key={brand.name}
                   type="button"
                   onClick={() => handleSelectBrand(idx)}
-                  className={`rounded-xl p-3 bg-white border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${isActive
-                    ? "border-[#B38728] ring-2 ring-[#D4AF63]/35 shadow-md -translate-y-1"
-                    : "border-[#C9A45C]/25 opacity-80 hover:opacity-100 hover:border-[#C9A45C]/60"
-                    }`}
+                  className={`rounded-xl p-3 bg-white border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
+                    isActive
+                      ? "border-[#B38728] ring-2 ring-[#D4AF63]/35 shadow-md -translate-y-1"
+                      : "border-[#C9A45C]/25 opacity-80 hover:opacity-100 hover:border-[#C9A45C]/60"
+                  }`}
                 >
                   <div className="relative w-full h-11 mb-2 overflow-hidden rounded-md bg-white">
                     <Image
@@ -274,7 +275,7 @@ export default function HomeBrandsShowcase() {
                       unoptimized
                       className={
                         brand.isLogo
-                          ? "object-contain p-0.5"
+                          ? "object-contain p-0.5 mix-blend-multiply"
                           : "object-cover rounded-md"
                       }
                     />
