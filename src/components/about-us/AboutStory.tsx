@@ -42,9 +42,11 @@ export default function AboutStory() {
 
             <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed mb-8">
               Platinum Hospitality is a UAE-based F&amp;B management company
-              powering successful brands across the region. With decades of
-              experience, we deliver tailored strategies that enhance quality,
-              streamline efficiency and drive sustainable growth.
+              powering successful brands like Shakespeare, Otantik Cafe &amp;
+              Restaurant, Chinese Connection, Gibran &amp; Co, Istanbul
+              Tantouni, Shawarma King, and BOGO. With decades of experience, we
+              deliver tailored strategies that enhance quality, streamline
+              efficiency, and drive sustainable growth.
             </p>
 
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#C9A45C]/45 bg-white shadow-sm">

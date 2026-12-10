@@ -12,14 +12,13 @@ export default function HomePhilosophySection() {
         </span>
 
         <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-4">
-          Where Hospitality Goes{" "}
-          <span className="text-gold-dark">Beyond Food</span>
+          Where Expertise Meets{" "}
+          <span className="text-gold-dark">Excellence.</span>
         </h2>
 
         <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed max-w-2xl mx-auto mb-10">
-          We believe hospitality goes beyond food. It&apos;s about consistency,
-          experience, and long-term value — delivered through thoughtful
-          management and refined execution.
+          We don&apos;t just support F&amp;B businesses — we refine, optimize,
+          and elevate them.
         </p>
 
         <div className="rounded-2xl border border-[#C9A45C]/40 bg-white px-6 py-10 sm:px-12 sm:py-12 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
@@ -28,10 +27,9 @@ export default function HomePhilosophySection() {
           </div>
 
           <blockquote className="font-serif italic text-lg sm:text-2xl text-[#1A1D24] leading-relaxed max-w-2xl mx-auto mb-7">
-            &ldquo;Great hospitality is built on consistency, strong systems,
-            and a clear long-term vision. Our focus is on creating brands that
-            perform sustainably while delivering memorable guest
-            experiences.&rdquo;
+            &ldquo;From high-quality culinary solutions to seamless management,
+            we ensure consistency, efficiency, and profitability at every
+            step.&rdquo;
           </blockquote>
 
           <span
