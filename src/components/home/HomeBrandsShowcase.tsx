@@ -163,7 +163,7 @@ export default function HomeBrandsShowcase() {
           {/* Featured Dark Split Card */}
           <div
             ref={cardRef}
-            className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[340px] lg:min-h-[370px]"
+            className="relative -mx-5 sm:mx-0 rounded-none sm:rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[340px] lg:min-h-[370px]"
           >
             <motion.div
               style={{ scaleX: scrollYProgress }}
@@ -171,14 +171,14 @@ export default function HomeBrandsShowcase() {
             />
 
             {/* Left Info Panel */}
-            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm font-semibold text-[#E8C374]">
+            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
+              <div className="flex items-center justify-between gap-2 mb-6">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#E8C374] whitespace-nowrap">
                     {String(activeIndex + 1).padStart(2, "0")} /{" "}
                     {String(FEATURED_BRANDS.length).padStart(2, "0")}
                   </span>
-                  <span className="px-3 py-1 rounded-full border border-[#d4af63]/35 bg-white/5 text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
+                  <span className="px-2.5 sm:px-3 py-1 rounded-full border border-[#d4af63]/35 bg-white/5 text-[9px] sm:text-[9.5px] font-semibold tracking-[0.16em] sm:tracking-[0.2em] uppercase text-[#e6cf9f] whitespace-nowrap">
                     Featured Brand
                   </span>
                 </div>
