@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AnimatePresence,
   motion,
@@ -93,6 +93,7 @@ const FEATURED_BRANDS: BrandShowcaseItem[] = [
 
 export default function HomeBrandsShowcase() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const cardRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
@@ -101,6 +102,7 @@ export default function HomeBrandsShowcase() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (typeof window !== "undefined" && window.innerWidth < 768) return;
     const nextIdx = Math.min(
       FEATURED_BRANDS.length - 1,
       Math.max(0, Math.floor(latest * FEATURED_BRANDS.length))
@@ -115,7 +117,11 @@ export default function HomeBrandsShowcase() {
   const handleSelectBrand = (idx: number) => {
     setActiveIndex(idx);
     const el = sectionRef.current;
-    if (!el || window.innerWidth < 768) return;
+    if (!el) return;
+    if (window.innerWidth < 768) {
+      cardRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     const rect = el.getBoundingClientRect();
     const sectionTop = window.scrollY + rect.top;
     const scrollable = el.offsetHeight - window.innerHeight;
@@ -157,7 +163,10 @@ export default function HomeBrandsShowcase() {
           </FadeIn>
 
           {/* Featured Dark Split Card */}
-          <div className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[370px] lg:min-h-[400px]">
+          <div
+            ref={cardRef}
+            className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[370px] lg:min-h-[400px]"
+          >
             <motion.div
               style={{ scaleX: scrollYProgress }}
               className="hidden md:block absolute top-0 left-0 right-0 h-[3px] bg-gold-gradient origin-left z-30"
@@ -165,14 +174,46 @@ export default function HomeBrandsShowcase() {
 
             {/* Left Info Panel */}
             <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-mono text-sm font-semibold text-[#E8C374]">
-                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(FEATURED_BRANDS.length).padStart(2, "0")}
-                </span>
-                <span className="px-3 py-1 rounded-full border border-[#d4af63]/35 bg-white/5 text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
-                  Featured Brand
-                </span>
+              <div className="flex items-center justify-between gap-3 mb-6">
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-sm font-semibold text-[#E8C374]">
+                    {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(FEATURED_BRANDS.length).padStart(2, "0")}
+                  </span>
+                  <span className="px-3 py-1 rounded-full border border-[#d4af63]/35 bg-white/5 text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
+                    Featured Brand
+                  </span>
+                </div>
+
+                {/* Mobile Prev / Next Tap Controls */}
+                <div className="flex md:hidden items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous brand"
+                    onClick={() =>
+                      setActiveIndex(
+                        (prev) =>
+                          (prev - 1 + FEATURED_BRANDS.length) %
+                          FEATURED_BRANDS.length
+                      )
+                    }
+                    className="w-8 h-8 rounded-full border border-[#d4af63]/40 bg-white/5 flex items-center justify-center text-[#E8C374] active:scale-95"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next brand"
+                    onClick={() =>
+                      setActiveIndex(
+                        (prev) => (prev + 1) % FEATURED_BRANDS.length
+                      )
+                    }
+                    className="w-8 h-8 rounded-full border border-[#d4af63]/40 bg-white/5 flex items-center justify-center text-[#E8C374] active:scale-95"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
 
               <AnimatePresence mode="wait">
