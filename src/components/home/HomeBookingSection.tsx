@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Calendar, CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { FadeIn, SlideIn } from "@/components/home/MotionPrimitives";
 
 const OPENING_HOURS = [
   { day: "Monday", hours: "09:00 AM - 07:00 PM" },
@@ -38,7 +39,7 @@ export default function HomeBookingSection() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-5">
             Hospitality Hours &amp; Reservations
           </span>
@@ -56,12 +57,12 @@ export default function HomeBookingSection() {
             Reserve your table across any of our signature venues in Dubai and
             Abu Dhabi.
           </p>
-        </div>
+        </FadeIn>
 
         {/* 2-Column Layout: Opening Hours + Reservation Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-7">
           {/* Left: Opening Hours */}
-          <div className="lg:col-span-5 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+          <SlideIn direction="left" className="lg:col-span-5 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3.5 mb-6">
                 <span className="w-10 h-10 rounded-xl bg-[#F5EFE2] border border-[#C9A45C]/40 flex items-center justify-center text-[#9A6F21] shrink-0">
@@ -91,10 +92,10 @@ export default function HomeBookingSection() {
                 ))}
               </div>
             </div>
-          </div>
+          </SlideIn>
 
           {/* Right: Book Your Table Form */}
-          <div className="lg:col-span-7 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm">
+          <SlideIn direction="right" delay={0.1} className="lg:col-span-7 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm">
             {submitted ? (
               <div className="h-full min-h-[340px] flex flex-col items-center justify-center text-center space-y-3 py-8">
                 <CheckCircle2 className="w-12 h-12 text-[#9A6F21]" />
@@ -200,11 +201,11 @@ export default function HomeBookingSection() {
                 </form>
               </>
             )}
-          </div>
+          </SlideIn>
         </div>
 
         {/* Direct Concierge Service Bar */}
-        <div className="mt-7 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-7 shadow-sm">
+        <FadeIn delay={0.12} className="mt-7 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-7 shadow-sm">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
               <p className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-1">
@@ -265,7 +266,7 @@ export default function HomeBookingSection() {
               </div>
             </div>
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

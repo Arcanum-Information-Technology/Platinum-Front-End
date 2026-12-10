@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import type { ModalMode } from "@/components/Navbar";
 import ActionModal from "@/components/ActionModal";
 import AboutFooter from "@/components/about-us/AboutFooter";
@@ -19,19 +20,21 @@ export default function Home() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
 
   return (
-    <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
-      <HomeHero onOpenModal={setModalMode} />
-      <HomeCompanyOverview onOpenModal={setModalMode} />
-      <HomeBrandsShowcase />
-      <HomeCateringSection onOpenModal={setModalMode} />
-      <HomeFranchiseSection onOpenModal={setModalMode} />
-      <HomePlatinumStandard />
-      <HomePhilosophySection />
-      <HomeContactSection onOpenModal={setModalMode} />
-      <HomeBookingSection />
-      <HomeNewsletterSection />
-      <AboutFooter onOpenModal={setModalMode} />
-      <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
+        <HomeHero onOpenModal={setModalMode} />
+        <HomeCompanyOverview onOpenModal={setModalMode} />
+        <HomeBrandsShowcase />
+        <HomeCateringSection onOpenModal={setModalMode} />
+        <HomeFranchiseSection onOpenModal={setModalMode} />
+        <HomePlatinumStandard />
+        <HomePhilosophySection />
+        <HomeContactSection onOpenModal={setModalMode} />
+        <HomeBookingSection />
+        <HomeNewsletterSection />
+        <AboutFooter onOpenModal={setModalMode} />
+        <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
+      </main>
+    </MotionConfig>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
 export default function HomeNewsletterSection() {
   const [subscribed, setSubscribed] = useState(false);
@@ -17,7 +18,7 @@ export default function HomeNewsletterSection() {
       className="relative w-full bg-[#FAF6EE] py-14 sm:py-16 border-t border-[#C9A45C]/25"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="rounded-2xl border border-[#C9A45C]/40 bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_14px_40px_rgba(26,29,36,0.05)] flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+        <FadeIn className="rounded-2xl border border-[#C9A45C]/40 bg-white px-6 py-8 sm:px-10 sm:py-10 shadow-[0_14px_40px_rgba(26,29,36,0.05)] flex flex-col lg:flex-row lg:items-center justify-between gap-7">
           {/* Left: Badge, Heading & Subtitle */}
           <div className="max-w-lg">
             <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
@@ -62,7 +63,7 @@ export default function HomeNewsletterSection() {
               </form>
             )}
           </div>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

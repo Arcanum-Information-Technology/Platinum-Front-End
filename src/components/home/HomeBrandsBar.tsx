@@ -1,16 +1,28 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { Calendar } from "lucide-react";
 import { PORTFOLIO_BRANDS } from "@/components/Navbar";
 
 const BRAND_EXTERNAL_LINKS: Record<string, string> = {
   Shakespeare: "https://shakespeare.ae/",
+  "Otantik Café & Restaurant": "https://otantik.ae/",
   "Chinese Connection": "https://chineseconnection.ae/",
+  "Gibran & Co": "https://gibranandco.ae/",
+  "Istanbul Tantouni":
+    "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
+  "Shawarma King":
+    "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
+  BOGO: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
 };
 
 export default function HomeBrandsBar() {
   return (
-    <div
-      className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-6 sm:pb-7 animate-fade-up"
-      style={{ animationDelay: "700ms" }}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.6, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+      className="relative z-20 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pb-6 sm:pb-7"
     >
       {/* OUR BRANDS Header */}
       <div className="flex items-center justify-center gap-4 mb-5">
@@ -159,6 +171,6 @@ export default function HomeBrandsBar() {
           </span>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

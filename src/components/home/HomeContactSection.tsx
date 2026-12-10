@@ -2,6 +2,7 @@
 
 import { ArrowRight, Clock, Mail, MapPin } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
 interface HomeContactSectionProps {
   onOpenModal: (mode: ModalMode) => void;
@@ -16,7 +17,7 @@ export default function HomeContactSection({
       className="relative w-full bg-[#FAF6EE] py-16 sm:py-20 border-t border-[#C9A45C]/25"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="rounded-2xl border border-[#C9A45C]/45 bg-gradient-to-br from-white via-[#FAF6EE] to-[#EFE6D5] p-8 sm:p-12 shadow-[0_18px_45px_rgba(26,29,36,0.06)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <FadeIn className="rounded-2xl border border-[#C9A45C]/45 bg-gradient-to-br from-white via-[#FAF6EE] to-[#EFE6D5] p-8 sm:p-12 shadow-[0_18px_45px_rgba(26,29,36,0.06)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="max-w-xl">
             <div className="flex items-center gap-3.5 mb-3">
               <span className="w-8 h-px bg-[#B38728]" />
@@ -59,7 +60,7 @@ export default function HomeContactSection({
             <span>Start a Conversation</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
           </button>
-        </div>
+        </FadeIn>
       </div>
     </section>
   );

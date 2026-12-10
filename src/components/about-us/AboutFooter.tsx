@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 
@@ -23,18 +24,29 @@ const FOOTER_BRANDS = [
     subtitle: "Café & Patisserie",
     href: "https://shakespeare.ae/",
   },
-  { name: "Otantik Café & Restaurant", subtitle: "Middle Eastern & Shisha" },
+  {
+    name: "Otantik Café & Restaurant",
+    subtitle: "Middle Eastern & Shisha",
+    href: "https://otantik.ae/",
+  },
   {
     name: "Chinese Connection",
     subtitle: "Contemporary Pan-Asian",
     href: "https://chineseconnection.ae/",
   },
+
 ];
 
 export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
   return (
     <footer className="relative w-full bg-[#11151E] text-white border-t border-[#d4af63]/25">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: false, amount: 0.12 }}
+        transition={{ duration: 1.65, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10"
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Column 1: Logo, Description, Quote & Social Icons */}
           <div className="lg:col-span-5 space-y-5">
@@ -179,7 +191,7 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
             </Link>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }

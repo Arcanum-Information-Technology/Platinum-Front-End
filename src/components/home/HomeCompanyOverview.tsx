@@ -10,6 +10,7 @@ import {
   Utensils,
 } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
+import { SlideIn } from "@/components/home/MotionPrimitives";
 
 interface HomeCompanyOverviewProps {
   onOpenModal: (mode: ModalMode) => void;
@@ -27,7 +28,7 @@ export default function HomeCompanyOverview({
       <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-14">
           {/* Left: Interactive Luxury Video Frame */}
-          <div className="lg:col-span-6 relative">
+          <SlideIn direction="left" className="lg:col-span-6 relative">
             <div className="relative rounded-2xl border-2 border-[#D4AF63]/45 bg-white p-2 shadow-[0_24px_65px_rgba(140,98,24,0.14)]">
               <div className="relative aspect-[16/10.5] w-full rounded-xl overflow-hidden bg-[#0B0D12]">
                 <video
@@ -86,10 +87,10 @@ export default function HomeCompanyOverview({
                 )
               )}
             </div>
-          </div>
+          </SlideIn>
 
           {/* Right: Editorial Content */}
-          <div className="lg:col-span-6">
+          <SlideIn direction="right" delay={0.1} className="lg:col-span-6">
             <span className="inline-block px-4 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
               Company Overview
             </span>
@@ -173,7 +174,7 @@ export default function HomeCompanyOverview({
                 Top UAE F&amp;B Partners
               </span>
             </div>
-          </div>
+          </SlideIn>
         </div>
       </div>
     </section>

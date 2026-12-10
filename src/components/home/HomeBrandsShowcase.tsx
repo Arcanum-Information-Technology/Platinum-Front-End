@@ -1,130 +1,294 @@
+"use client";
+
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "framer-motion";
+import { FadeIn } from "@/components/home/MotionPrimitives";
 
-const FEATURED_BRANDS = [
+interface BrandShowcaseItem {
+  name: string;
+  category: string;
+  image: string;
+  href?: string;
+  isLogo?: boolean;
+  meta: string;
+  description: string;
+}
+
+const FEATURED_BRANDS: BrandShowcaseItem[] = [
   {
     name: "Shakespeare",
-    category: "Victorian Café & Bistro",
+    category: "Victorian Cafe & Bistro",
     image: "/images/brand-shakespeare.jpg",
     href: "https://shakespeare.ae/",
+    meta: "EST. 2001 · DUBAI & ABU DHABI",
+    description:
+      "A nostalgic, ornate culinary haven celebrating heritage tea rituals, artisanal pastries, and grand Victorian dining. Experience timeless hospitality crafted with premier ingredients.",
   },
   {
     name: "Otantik Café & Restaurant",
     category: "Levantine & Grill",
     image: "/images/brand-otantik.jpg",
+    href: "https://otantik.ae/",
+    meta: "TURKISH-MEDITERRANEAN · UAE",
+    description:
+      "Serving authentic Turkish-Mediterranean cuisine in a warm, inviting setting with rich charcoal-grilled flavors, mezze traditions, and relaxed Levantine hospitality.",
   },
   {
     name: "Chinese Connection",
     category: "Contemporary Asian",
     image: "/images/brand-chinese.jpg",
     href: "https://chineseconnection.ae/",
+    meta: "EST. 2000 · PAN-ASIAN",
+    description:
+      "Redefining Chinese cuisine in the UAE since 2000, offering bold wok-fired dishes, authentic recipes, and a legacy of quality and culinary passion.",
   },
   {
     name: "Gibran & Co",
     category: "Artisanal Lebanese",
     image: "/images/brand-gibran.jpg",
+    href: "https://gibranandco.ae/",
+    meta: "CONTEMPORARY LEBANESE · UAE",
+    description:
+      "A contemporary culinary house rooted in Lebanese traditions where every dish honors generations of heritage, fresh coastal ingredients, and refined table craft.",
   },
   {
     name: "Istanbul Tantouni",
     category: "Authentic Turkish",
     image: "/images/brand-istanbul-v2.jpg",
+    href: "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
     isLogo: true,
+    meta: "TURKISH STREET CRAFT · UAE",
+    description:
+      "Experience the rich heritage of Turkish cooking — freshly seared tantouni wraps bursting with spiced flavor, crafted from time-honored recipes and served with heart.",
   },
   {
     name: "Shawarma King",
     category: "Gourmet Street Craft",
     image: "/images/brand-shawarma.jpg",
+    href: "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
     isLogo: true,
+    meta: "DELIVERY-FOCUSED · UAE",
+    description:
+      "A delivery-focused brand preparing fresh, authentic shawarma crafted with marinated meats, house-made garlic sauces, and consistent quality across leading platforms.",
   },
   {
     name: "BOGO",
     category: "Signature Smash Burgers",
     image: "/images/brand-bogo.jpg",
+    href: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
     isLogo: true,
+    meta: "ABU DHABI-BORN · COMFORT FOOD",
+    description:
+      "An Abu Dhabi-born brand bringing everyday comfort favorites to the table — fresh, generous smash burgers paired with unbeatable buy-one-get-one value.",
   },
 ];
 
 export default function HomeBrandsShowcase() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextIdx = Math.min(
+      FEATURED_BRANDS.length - 1,
+      Math.max(0, Math.floor(latest * FEATURED_BRANDS.length))
+    );
+    if (nextIdx !== activeIndex) {
+      setActiveIndex(nextIdx);
+    }
+  });
+
+  const activeBrand = FEATURED_BRANDS[activeIndex];
+
+  const handleSelectBrand = (idx: number) => {
+    setActiveIndex(idx);
+    const el = sectionRef.current;
+    if (!el || window.innerWidth < 768) return;
+    const rect = el.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = el.offsetHeight - window.innerHeight;
+    if (scrollable > 0) {
+      const targetY =
+        sectionTop + ((idx + 0.15) / FEATURED_BRANDS.length) * scrollable;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+    }
+  };
+
   return (
     <section
       id="our-brands"
-      className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25"
+      ref={sectionRef}
+      className="relative w-full bg-[#F3ECE0] border-t border-[#C9A45C]/25 md:h-[520vh]"
     >
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div className="max-w-2xl">
-            <div className="flex items-center gap-3.5 mb-3">
-              <span className="w-8 h-px bg-[#B38728]" />
-              <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
+      <div className="md:sticky md:top-[68px] md:h-[calc(100vh-68px)] flex flex-col justify-center py-12 md:py-6">
+        <div className="max-w-7xl w-full mx-auto px-5 sm:px-8 lg:px-10">
+          {/* Header Row */}
+          <FadeIn className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-3">
+                <span className="w-4 h-px bg-[#B38728]" />
                 Our Portfolio
               </span>
+              <h2 className="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-[#1A1D24]">
+                A Diverse Family of{" "}
+                <span className="text-gold-dark">Culinary Brands</span>
+              </h2>
             </div>
-            <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-[1.12]">
-              <span className="text-[#1A1D24]">A Diverse Family of </span>
-              <span className="text-gold-dark">Culinary Brands</span>
-            </h2>
-          </div>
 
-          <Link
-            href="/about-us"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A631D] hover:text-[#6E4D12] transition-colors shrink-0"
-          >
-            <span>Discover Our Story</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#9A6F21]" />
-          </Link>
-        </div>
+            <Link
+              href="/about-us"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A631D] hover:text-[#6E4D12] transition-colors shrink-0 border-b border-[#C9A45C]/50 pb-1"
+            >
+              <span>Discover Our Story</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#9A6F21]" />
+            </Link>
+          </FadeIn>
 
-        <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
-          {FEATURED_BRANDS.map((brand) => {
-            const cardClasses =
-              "group w-[calc(50%-10px)] sm:w-[calc(33.333%-16px)] lg:w-[calc(25%-18px)] aspect-square rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white hover:border-[#B38728]/75 shadow-sm hover:shadow-md transition-all flex flex-col";
-            const cardInner = (
-              <>
-                <div className="relative flex-1 w-full overflow-hidden bg-white">
+          {/* Featured Dark Split Card */}
+          <div className="relative rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[370px] lg:min-h-[400px]">
+            {/* Scroll Progress Line */}
+            <motion.div
+              style={{ scaleX: scrollYProgress }}
+              className="hidden md:block absolute top-0 left-0 right-0 h-[3px] bg-gold-gradient origin-left z-30"
+            />
+            {/* Left Info Panel */}
+            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between text-white">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="font-mono text-sm font-semibold text-[#E8C374]">
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(FEATURED_BRANDS.length).padStart(2, "0")}
+                </span>
+                <span className="px-3 py-1 rounded-full border border-[#d4af63]/35 bg-white/5 text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
+                  Featured Brand
+                </span>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeBrand.name}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -14 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
+                    {activeBrand.name}
+                  </h3>
+                  <p className="font-serif text-xl sm:text-2xl text-[#E8C374] mt-0.5 mb-4">
+                    {activeBrand.category}
+                  </p>
+                  <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed max-w-md mb-5">
+                    {activeBrand.description}
+                  </p>
+                  <p className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-slate-400 mb-6">
+                    {activeBrand.meta}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+
+              <div>
+                {activeBrand.href ? (
+                  <a
+                    href={activeBrand.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 group text-xs font-semibold text-white hover:text-[#F5DA93] transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-full bg-[#A87E2A] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                    <span>Explore Brand</span>
+                  </a>
+                ) : (
+                  <Link
+                    href="/brands"
+                    className="inline-flex items-center gap-3 group text-xs font-semibold text-white hover:text-[#F5DA93] transition-colors"
+                  >
+                    <span className="w-8 h-8 rounded-full bg-[#A87E2A] text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                    <span>Explore Brand</span>
+                  </Link>
+                )}
+              </div>
+            </div>
+
+            {/* Right Image Panel */}
+            <div className="lg:col-span-6 relative min-h-[250px] lg:min-h-full overflow-hidden bg-white">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeBrand.image}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
                   <Image
-                    src={brand.image}
-                    alt={brand.name}
+                    src={activeBrand.image}
+                    alt={activeBrand.name}
                     fill
                     unoptimized
                     className={
-                      brand.isLogo
-                        ? "object-contain p-4 group-hover:scale-105 transition-transform duration-500"
-                        : "object-cover group-hover:scale-105 transition-transform duration-500"
+                      activeBrand.isLogo
+                        ? "object-contain p-10 bg-white"
+                        : "object-cover object-center"
                     }
                   />
-                </div>
-                <div className="px-3.5 py-3 flex flex-col items-center justify-center text-center bg-white border-t border-[#F0E8D8] shrink-0">
-                  <span className="font-serif text-sm sm:text-[15px] text-[#1A1D24] group-hover:text-[#8A631D] transition-colors leading-snug">
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Bottom 7 Selector Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mt-5">
+            {FEATURED_BRANDS.map((brand, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={brand.name}
+                  type="button"
+                  onClick={() => handleSelectBrand(idx)}
+                  className={`rounded-xl p-3 bg-white border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${isActive
+                    ? "border-[#B38728] ring-2 ring-[#D4AF63]/35 shadow-md -translate-y-1"
+                    : "border-[#C9A45C]/25 opacity-80 hover:opacity-100 hover:border-[#C9A45C]/60"
+                    }`}
+                >
+                  <div className="relative w-full h-11 mb-2 overflow-hidden rounded-md bg-white">
+                    <Image
+                      src={brand.image}
+                      alt={brand.name}
+                      fill
+                      unoptimized
+                      className={
+                        brand.isLogo
+                          ? "object-contain p-0.5"
+                          : "object-cover rounded-md"
+                      }
+                    />
+                  </div>
+                  <span className="font-serif text-xs font-semibold text-[#1A1D24] leading-tight line-clamp-1">
                     {brand.name}
                   </span>
-                  <span className="text-[10px] sm:text-[10.5px] tracking-wider uppercase text-[#6B717E] mt-1">
+                  <span className="text-[9.5px] text-[#6B717E] mt-0.5 line-clamp-1">
                     {brand.category}
                   </span>
-                </div>
-              </>
-            );
-
-            if (brand.href) {
-              return (
-                <a
-                  key={brand.name}
-                  href={brand.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cardClasses}
-                >
-                  {cardInner}
-                </a>
+                </button>
               );
-            }
-
-            return (
-              <div key={brand.name} className={cardClasses}>
-                {cardInner}
-              </div>
-            );
-          })}
+            })}
+          </div>
         </div>
       </div>
     </section>

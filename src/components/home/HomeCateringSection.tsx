@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, UtensilsCrossed } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
+import { SlideIn } from "@/components/home/MotionPrimitives";
 
 interface HomeCateringSectionProps {
   onOpenModal: (mode: ModalMode) => void;
@@ -24,7 +25,10 @@ export default function HomeCateringSection({
     >
       <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
         {/* Left: Luxury Dining Room Image */}
-        <div className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] w-full overflow-hidden">
+        <SlideIn
+          direction="left"
+          className="relative min-h-[360px] sm:min-h-[440px] lg:min-h-[500px] w-full overflow-hidden"
+        >
           <Image
             src="/images/hero-dining.jpg"
             alt="Luxury fine dining room overlooking Dubai skyline"
@@ -36,10 +40,14 @@ export default function HomeCateringSection({
             aria-hidden="true"
             className="hidden lg:block absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-[#FAF6EE] to-transparent"
           />
-        </div>
+        </SlideIn>
 
         {/* Right: Catering Editorial */}
-        <div className="flex items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-14 sm:py-16 lg:py-20 bg-[#FAF6EE]">
+        <SlideIn
+          direction="right"
+          delay={0.1}
+          className="flex items-center px-6 sm:px-12 lg:px-16 xl:px-20 py-14 sm:py-16 lg:py-20 bg-[#FAF6EE]"
+        >
           <div className="max-w-lg">
             <div className="flex items-center gap-3.5 mb-4">
               <span className="w-8 h-px bg-[#B38728]" />
@@ -85,7 +93,7 @@ export default function HomeCateringSection({
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
             </button>
           </div>
-        </div>
+        </SlideIn>
       </div>
     </section>
   );

@@ -24,7 +24,14 @@ export const PORTFOLIO_BRANDS = [
 
 export const BRAND_EXTERNAL_LINKS: Record<string, string> = {
   Shakespeare: "https://shakespeare.ae/",
+  "Otantik Café & Restaurant": "https://otantik.ae/",
   "Chinese Connection": "https://chineseconnection.ae/",
+  "Gibran & Co": "https://gibranandco.ae/",
+  "Istanbul Tantouni":
+    "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
+  "Shawarma King":
+    "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
+  BOGO: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
 };
 
 export default function Navbar({ onOpenModal }: NavbarProps) {
