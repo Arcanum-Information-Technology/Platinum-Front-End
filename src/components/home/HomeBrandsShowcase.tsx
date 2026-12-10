@@ -94,7 +94,21 @@ const FEATURED_BRANDS: BrandShowcaseItem[] = [
 export default function HomeBrandsShowcase() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [swipeDir, setSwipeDir] = useState(1);
+
+  const goToNext = () => {
+    setSwipeDir(1);
+    setActiveIndex((prev) => (prev + 1) % FEATURED_BRANDS.length);
+  };
+
+  const goToPrev = () => {
+    setSwipeDir(-1);
+    setActiveIndex(
+      (prev) => (prev - 1 + FEATURED_BRANDS.length) % FEATURED_BRANDS.length
+    );
+  };
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -160,10 +174,26 @@ export default function HomeBrandsShowcase() {
             </Link>
           </FadeIn>
 
-          {/* Featured Dark Split Card */}
+          {/* Featured Dark Split Card (Swipable Left / Right) */}
           <div
             ref={cardRef}
-            className="relative -mx-5 sm:mx-0 rounded-none sm:rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[340px] lg:min-h-[370px]"
+            onTouchStart={(e) => {
+              const t = e.touches[0];
+              touchStartRef.current = { x: t.clientX, y: t.clientY };
+            }}
+            onTouchEnd={(e) => {
+              const start = touchStartRef.current;
+              touchStartRef.current = null;
+              if (!start) return;
+              const t = e.changedTouches[0];
+              const dx = t.clientX - start.x;
+              const dy = t.clientY - start.y;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) goToNext();
+                else goToPrev();
+              }
+            }}
+            className="relative -mx-5 sm:mx-0 rounded-none sm:rounded-3xl overflow-hidden bg-[#0B0D12] shadow-[0_24px_60px_rgba(11,13,18,0.18)] grid grid-cols-1 lg:grid-cols-12 min-h-[340px] lg:min-h-[370px] touch-pan-y"
           >
             <motion.div
               style={{ scaleX: scrollYProgress }}
@@ -188,13 +218,7 @@ export default function HomeBrandsShowcase() {
                   <button
                     type="button"
                     aria-label="Previous brand"
-                    onClick={() =>
-                      setActiveIndex(
-                        (prev) =>
-                          (prev - 1 + FEATURED_BRANDS.length) %
-                          FEATURED_BRANDS.length
-                      )
-                    }
+                    onClick={goToPrev}
                     className="w-8 h-8 rounded-full border border-[#d4af63]/40 bg-white/5 flex items-center justify-center text-[#E8C374] active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
@@ -202,11 +226,7 @@ export default function HomeBrandsShowcase() {
                   <button
                     type="button"
                     aria-label="Next brand"
-                    onClick={() =>
-                      setActiveIndex(
-                        (prev) => (prev + 1) % FEATURED_BRANDS.length
-                      )
-                    }
+                    onClick={goToNext}
                     className="w-8 h-8 rounded-full border border-[#d4af63]/40 bg-white/5 flex items-center justify-center text-[#E8C374] active:scale-95"
                   >
                     <ChevronRight className="w-4 h-4" />
@@ -217,10 +237,10 @@ export default function HomeBrandsShowcase() {
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.div
                   key={activeBrand.name}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, x: swipeDir * 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: swipeDir * -24 }}
+                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <h3 className="text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
                     {activeBrand.name}
@@ -300,11 +320,10 @@ export default function HomeBrandsShowcase() {
                   key={brand.name}
                   type="button"
                   onClick={() => handleSelectBrand(idx)}
-                  className={`rounded-xl p-3 bg-white border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${
-                    isActive
+                  className={`rounded-xl p-3 bg-white border text-center transition-all cursor-pointer flex flex-col items-center justify-center ${isActive
                       ? "border-[#B38728] ring-2 ring-[#D4AF63]/35 shadow-md -translate-y-1"
                       : "border-[#C9A45C]/25 opacity-80 hover:opacity-100 hover:border-[#C9A45C]/60"
-                  }`}
+                    }`}
                 >
                   <div className="relative w-full h-11 mb-2 overflow-hidden rounded-md bg-white">
                     <Image
