@@ -23,7 +23,7 @@ export default function InProgressPage({
   return (
     <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-hidden">
       {/* Top Navy Header */}
-      <section className="relative w-full bg-[#1E3767] text-white overflow-hidden">
+      <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
         <Navbar onOpenModal={setModalMode} />
 
         <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center">
@@ -40,7 +40,7 @@ export default function InProgressPage({
             <span className="text-[#e6cf9f]">{sectionName}</span>
           </div>
 
-          <span className="inline-block px-4 py-1.5 rounded-full border border-[#d4af63]/45 bg-[#162A50]/75 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f] mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-[#d4af63]/45 bg-[#14161D]/75 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f] mb-5">
             {eyebrow}
           </span>
 

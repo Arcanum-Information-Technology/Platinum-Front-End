@@ -27,7 +27,7 @@ export default function ActionModal({ mode, onClose }: ActionModalProps) {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-md rounded-2xl bg-[#162A50]/95 border border-[#d4af63]/40 shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-6 sm:p-7 text-white">
+      <div className="relative w-full max-w-md rounded-2xl bg-[#111318]/95 border border-[#d4af63]/40 shadow-[0_24px_80px_rgba(0,0,0,0.85)] p-6 sm:p-7 text-white">
         <button
           type="button"
           onClick={() => {
@@ -88,7 +88,7 @@ export default function ActionModal({ mode, onClose }: ActionModalProps) {
                   required
                   type="text"
                   placeholder="e.g. Tariq Al Mansoor"
-                  className="w-full rounded-xl bg-[#132445]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
+                  className="w-full rounded-xl bg-[#0B0D12]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
                 />
               </div>
 
@@ -101,7 +101,7 @@ export default function ActionModal({ mode, onClose }: ActionModalProps) {
                     required
                     type="email"
                     placeholder="name@company.ae"
-                    className="w-full rounded-xl bg-[#132445]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
+                    className="w-full rounded-xl bg-[#0B0D12]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
                   />
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export default function ActionModal({ mode, onClose }: ActionModalProps) {
                     required
                     type="text"
                     placeholder={isCatering ? "e.g. 150" : "Dubai, UAE"}
-                    className="w-full rounded-xl bg-[#132445]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
+                    className="w-full rounded-xl bg-[#0B0D12]/90 border border-[#d4af63]/30 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
                   />
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function ActionModal({ mode, onClose }: ActionModalProps) {
                       ? "Tell us about your event date, venue, and preferred cuisine..."
                       : "F&B Management, Franchise, Catering, or Brand Development..."
                   }
-                  className="w-full rounded-xl bg-[#132445]/90 border border-[#d4af63]/30 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
+                  className="w-full rounded-xl bg-[#0B0D12]/90 border border-[#d4af63]/30 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#f3d082]"
                 />
               </div>
 

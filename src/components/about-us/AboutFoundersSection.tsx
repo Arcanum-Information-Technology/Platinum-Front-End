@@ -58,7 +58,7 @@ export default function AboutFoundersSection() {
               key={person.name}
               className="group aspect-square rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white shadow-sm hover:border-[#B38728]/70 hover:shadow-md transition-all flex flex-col"
             >
-              <div className="relative flex-1 w-full overflow-hidden bg-[#1E3767] flex items-center justify-center">
+              <div className="relative flex-1 w-full overflow-hidden bg-[#0B0D12] flex items-center justify-center">
                 {person.image ? (
                   <Image
                     src={person.image}
@@ -69,7 +69,7 @@ export default function AboutFoundersSection() {
                   />
                 ) : (
                   <div className="flex flex-col items-center justify-center gap-2 text-center p-4">
-                    <span className="w-14 h-14 rounded-full border border-[#d4af63]/55 bg-[#162A50] text-[#f5da93] font-serif text-lg font-semibold flex items-center justify-center">
+                    <span className="w-14 h-14 rounded-full border border-[#d4af63]/55 bg-[#14161D] text-[#f5da93] font-serif text-lg font-semibold flex items-center justify-center">
                       {person.initials}
                     </span>
                     <span className="text-[10px] tracking-[0.2em] uppercase text-[#e6cf9f]/80">

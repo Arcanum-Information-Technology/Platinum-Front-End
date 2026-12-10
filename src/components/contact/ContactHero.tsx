@@ -9,7 +9,7 @@ interface ContactHeroProps {
 
 export default function ContactHero({ onOpenModal }: ContactHeroProps) {
   return (
-    <section className="relative w-full bg-[#1E3767] text-white overflow-hidden">
+    <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 340"
@@ -48,7 +48,7 @@ export default function ContactHero({ onOpenModal }: ContactHeroProps) {
         </div>
 
         <div className="mb-5">
-          <span className="inline-block px-4 py-1.5 rounded-full border border-[#d4af63]/45 bg-[#162A50]/75 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-[#d4af63]/45 bg-[#14161D]/75 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
             Connect With Platinum
           </span>
         </div>

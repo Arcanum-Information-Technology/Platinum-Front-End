@@ -127,7 +127,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
-                      <div className="rounded-xl bg-[#162A50]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
+                      <div className="rounded-xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
                         {PORTFOLIO_BRANDS.map((brand) =>
                           BRAND_EXTERNAL_LINKS[brand] ? (
                             <a
@@ -205,7 +205,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden mx-5 mt-2 rounded-2xl bg-[#162A50]/95 backdrop-blur-xl border border-[#d4af63]/30 p-4 shadow-2xl space-y-3">
+        <div className="lg:hidden mx-5 mt-2 rounded-2xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 p-4 shadow-2xl space-y-3">
           <div className="flex flex-col gap-1">
             {navItems.map(({ label, href }) => {
               const isActive = isNavActive(label, href);

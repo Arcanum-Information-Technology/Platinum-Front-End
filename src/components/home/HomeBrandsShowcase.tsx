@@ -28,17 +28,20 @@ const FEATURED_BRANDS = [
   {
     name: "Istanbul Tantouni",
     category: "Authentic Turkish",
-    image: "/images/brand-istanbul.jpg",
+    image: "/images/brand-istanbul-v2.jpg",
+    isLogo: true,
   },
   {
     name: "Shawarma King",
     category: "Gourmet Street Craft",
     image: "/images/brand-shawarma.jpg",
+    isLogo: true,
   },
   {
     name: "BOGO",
     category: "Signature Smash Burgers",
     image: "/images/brand-bogo.jpg",
+    isLogo: true,
   },
 ];
 
@@ -84,7 +87,11 @@ export default function HomeBrandsShowcase() {
                     alt={brand.name}
                     fill
                     unoptimized
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className={
+                      brand.isLogo
+                        ? "object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                        : "object-cover group-hover:scale-105 transition-transform duration-500"
+                    }
                   />
                 </div>
                 <div className="px-3.5 py-3 flex flex-col items-center justify-center text-center bg-white border-t border-[#F0E8D8] shrink-0">
