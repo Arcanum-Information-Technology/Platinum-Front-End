@@ -12,9 +12,9 @@ interface AboutFooterProps {
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Our Brands", href: "/#our-brands" },
-  { label: "Franchise Opportunities", href: "/#franchise" },
-  { label: "Contact Us", href: "/#contact-us" },
+  { label: "Our Brands", href: "/brands" },
+  { label: "Franchise Opportunities", href: "/franchise" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const FOOTER_BRANDS = [

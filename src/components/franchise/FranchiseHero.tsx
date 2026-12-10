@@ -1,0 +1,71 @@
+"use client";
+
+import Link from "next/link";
+import Navbar, { type ModalMode } from "@/components/Navbar";
+
+interface FranchiseHeroProps {
+  onOpenModal: (mode: ModalMode) => void;
+}
+
+export default function FranchiseHero({ onOpenModal }: FranchiseHeroProps) {
+  return (
+    <section className="relative w-full bg-[#1E3767] text-white overflow-hidden">
+      {/* Subtle sweeping gold hairline */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 360"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+      >
+        <path
+          d="M-10 310 C 260 250, 520 270, 820 340"
+          stroke="#D4AF63"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M1450 90 C 1240 160, 1080 240, 920 340"
+          stroke="#D4AF63"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+        />
+      </svg>
+
+      <Navbar onOpenModal={onOpenModal} />
+
+      <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-16 sm:pt-36 sm:pb-20 text-center">
+        {/* Breadcrumb */}
+        <div className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.22em] uppercase mb-5">
+          <Link
+            href="/"
+            className="text-slate-300 hover:text-[#f5da93] transition-colors"
+          >
+            Home
+          </Link>
+          <span aria-hidden="true" className="text-[#d4af63]">
+            &bull;
+          </span>
+          <span className="text-[#e6cf9f]">Franchise</span>
+        </div>
+
+        {/* Pill Badge */}
+        <div className="mb-5">
+          <span className="inline-block px-4 py-1.5 rounded-full border border-[#d4af63]/45 bg-[#162A50]/75 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#e6cf9f]">
+            Grow With Platinum Hospitality
+          </span>
+        </div>
+
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight mb-5">
+          <span className="text-[#f6f1e7]">Franchise &amp; </span>
+          <span className="text-gold-gradient">Partnership Enquiry</span>
+        </h1>
+
+        <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
+          Join hands with Platinum Hospitality Management to build and grow
+          successful hospitality brands.
+        </p>
+      </div>
+    </section>
+  );
+}

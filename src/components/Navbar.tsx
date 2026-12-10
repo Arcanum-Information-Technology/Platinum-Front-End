@@ -43,15 +43,19 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   const navItems = [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about-us" },
-    { label: "Brands", href: "/#our-brands" },
-    { label: "Catering", href: "/#catering" },
-    { label: "Franchise", href: "/#franchise" },
-    { label: "Contact Us", href: "/#contact-us" },
+    { label: "Brands", href: "/brands" },
+    { label: "Catering", href: "/catering" },
+    { label: "Franchise", href: "/franchise" },
+    { label: "Contact Us", href: "/contact-us" },
   ];
 
   const isNavActive = (label: string, href: string) => {
     if (label === "Home") return pathname === "/";
     if (label === "About Us") return pathname === "/about-us";
+    if (label === "Brands") return pathname === "/brands";
+    if (label === "Catering") return pathname === "/catering";
+    if (label === "Franchise") return pathname === "/franchise";
+    if (label === "Contact Us") return pathname === "/contact-us";
     return pathname === href;
   };
 
@@ -98,10 +102,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   onMouseEnter={() => setBrandsOpen(true)}
                   onMouseLeave={() => setBrandsOpen(false)}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setBrandsOpen((prev) => !prev)}
-                    className={`flex items-center gap-1 py-1.5 transition-colors cursor-pointer ${
+                  <Link
+                    href="/brands"
+                    onClick={() => setBrandsOpen(false)}
+                    className={`relative flex items-center gap-1 py-1.5 transition-colors ${
                       isActive
                         ? "text-[#e6c27a]"
                         : "text-slate-200/90 hover:text-[#f5da93]"
@@ -113,7 +117,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                         brandsOpen ? "rotate-180 text-[#e6c27a]" : ""
                       }`}
                     />
-                  </button>
+                    {isActive && (
+                      <span className="absolute -bottom-0.5 left-0 right-0 flex items-center justify-center">
+                        <span className="w-full h-px bg-[#d4af63]/70" />
+                        <span className="absolute w-1 h-1 rounded-full bg-[#fce6ae] shadow-[0_0_6px_#fce6ae]" />
+                      </span>
+                    )}
+                  </Link>
 
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
@@ -133,7 +143,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                           ) : (
                             <Link
                               key={brand}
-                              href="/#our-brands"
+                              href="/brands"
                               onClick={() => setBrandsOpen(false)}
                               className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
                             >
