@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --gold: #C99A3D;
+  --gold-light: #E8C875;
+  --gold-dark: #9C7024;
+  --cream: #F8F0E3;
+  --cream-soft: #FFF9F0;
+  --black: #0C0C10;
+}
+
 @theme inline {
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
@@ -76,7 +85,61 @@ html {
   }
 
   .bg-gold-gradient {
-    background: linear-gradient(90deg, #d7a648 0%, #f5da93 50%, #cc9a3c 100%);
+    background: linear-gradient(135deg,
+        #9C7024 0%,
+        #E8C875 35%,
+        #C99A3D 65%,
+        #F5DFA0 100%);
+  }
+
+  .gold-text {
+    background: linear-gradient(120deg, #A67827, #E8C875, #B17B24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .gold-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(#FFF9F0, #FFF9F0) padding-box,
+      linear-gradient(135deg, #A67827, #F5DFA0, #C99A3D) border-box;
+    border-radius: 24px;
+  }
+
+  .gold-arc {
+    border: 1px solid rgba(201, 154, 61, 0.7);
+    box-shadow:
+      0 0 8px rgba(201, 154, 61, 0.15),
+      0 0 25px rgba(201, 154, 61, 0.08);
+  }
+
+  .arc {
+    border-top: 1px solid #D6A64B;
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 -2px 8px rgba(201, 154, 61, 0.15);
+  }
+
+  .portfolio-bg {
+    background:
+      radial-gradient(ellipse at 50% 45%,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(248, 240, 227, 0.95) 55%,
+        #F1E4D0 100%);
+  }
+
+  .brand-card {
+    box-shadow:
+      0 20px 45px rgba(70, 45, 10, 0.10),
+      0 4px 12px rgba(201, 154, 61, 0.08);
+  }
+
+  .brand-card-active {
+    border: 1px solid #D6A64B;
+    box-shadow:
+      0 0 0 3px rgba(214, 166, 75, 0.14),
+      0 15px 35px rgba(156, 112, 36, 0.20);
   }
 
   .liquid-glass-nav {
@@ -94,10 +157,7 @@ html {
   }
 
   .text-gold-dark {
-    background: linear-gradient(110deg,
-        #8c6218 0%,
-        #c69335 45%,
-        #7a5210 100%);
+    background: linear-gradient(120deg, #A67827 0%, #E8C875 48%, #9C7024 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
