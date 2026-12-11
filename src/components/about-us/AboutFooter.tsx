@@ -156,7 +156,7 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />
-                <span>+971 4 360 8888</span>
+                <span>02-555-6900</span>
               </div>
               <button
                 type="button"

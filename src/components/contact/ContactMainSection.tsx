@@ -62,10 +62,10 @@ export default function ContactMainSection() {
                     Phone
                   </p>
                   <a
-                    href="tel:+97143608888"
+                    href="tel:02-555-6900"
                     className="text-sm font-medium text-[#1A1D24] hover:text-[#8A631D] transition-colors mt-0.5 block"
                   >
-                    +971 4 360 8888
+                    02-555-6900
                   </a>
                 </div>
               </div>
