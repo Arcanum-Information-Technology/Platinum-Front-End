@@ -18,6 +18,7 @@ const NAV_LINKS = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
+
 const FOOTER_BRANDS = [
   {
     name: "Shakespeare Middle East",
