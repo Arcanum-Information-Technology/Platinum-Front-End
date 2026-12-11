@@ -22,7 +22,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
           preload="auto"
           poster="/images/hero-chef.jpg"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover object-[66%_90%] scale-[1.22] origin-[68%_86%] sm:scale-100 sm:object-center lg:object-right"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_100%] sm:object-center lg:object-right"
         >
           <source src="/videos/hero-bg.mp4" type="video/mp4" />
         </video>
@@ -42,7 +42,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
         {/* Subtle bottom fade for brands & services readability */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-40 sm:h-52 bg-gradient-to-t from-[#0B0D12] via-[#0B0D12]/65 via-45% to-transparent"
+          className="absolute inset-x-0 bottom-0 h-20 sm:h-52 bg-gradient-to-t from-[#0B0D12] via-[#0B0D12]/45 sm:via-[#0B0D12]/65 via-45% to-transparent"
         />
 
         {/* Delicate sweeping gold curves */}
