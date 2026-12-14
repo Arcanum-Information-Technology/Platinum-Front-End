@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 
@@ -34,26 +35,42 @@ export default function BrandHeroBanner({
       <Navbar onOpenModal={onOpenModal} />
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
-        <Link
-          href="/brands"
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#e6cf9f] hover:text-[#f5da93] transition-colors mb-5"
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
         >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>All Brands</span>
-        </Link>
+          <Link
+            href="/brands"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#e6cf9f] hover:text-[#f5da93] transition-colors mb-5"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>All Brands</span>
+          </Link>
+        </motion.div>
 
-        <div className="flex items-center justify-center gap-3 mb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+          className="flex items-center justify-center gap-3 mb-4"
+        >
           <span className="w-8 h-px bg-[#d4af63]/75" />
           <span className="text-[10.5px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
             {category}
           </span>
           <span className="w-8 h-px bg-[#d4af63]/75" />
-        </div>
+        </motion.div>
 
-        <h1 className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.1]">
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.05, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.1]"
+        >
           <span className="text-[#f6f1e7]">About </span>
           <span className="text-gold-gradient">{name}</span>
-        </h1>
+        </motion.h1>
       </div>
     </section>
   );

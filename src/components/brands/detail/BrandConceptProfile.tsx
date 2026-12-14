@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FadeIn } from "@/components/home/MotionPrimitives";
@@ -7,16 +8,26 @@ import type { BrandItem } from "@/data/brands";
 
 interface BrandConceptProfileProps {
   profile: NonNullable<BrandItem["conceptProfile"]>;
-  onBookTable: () => void;
 }
 
 export default function BrandConceptProfile({
   profile,
-  onBookTable,
 }: BrandConceptProfileProps) {
   return (
-    <section className="w-full bg-[#FAF6EE] py-14 sm:py-18 border-t border-[#C9A45C]/25">
-      <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
+    <section className="relative w-full overflow-hidden bg-[#FAF6EE] py-14 sm:py-18 border-t border-[#C9A45C]/25">
+      <Image
+        src="/images/brand-concept-bg.jpg"
+        alt=""
+        fill
+        unoptimized
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/45"
+      />
+      <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
         <FadeIn>
           <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#9A5F21] block mb-2.5">
             {profile.eyebrow ?? "Concept profile"}
@@ -32,7 +43,7 @@ export default function BrandConceptProfile({
         </FadeIn>
 
         <FadeIn
-          delay={0.12}
+          delay={0.28}
           className="rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm"
         >
           <h3 className="font-serif text-xl sm:text-2xl text-[#1A1D24] mb-2.5">
@@ -55,15 +66,14 @@ export default function BrandConceptProfile({
           </ul>
 
           <div className="flex flex-wrap items-center gap-3.5">
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={onBookTable}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all cursor-pointer"
-            >
-              <span>Book A Table</span>
-            </motion.button>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                href="/#reservations"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
+              >
+                <span>Book A Table</span>
+              </Link>
+            </motion.div>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
               <Link
                 href="/franchise"

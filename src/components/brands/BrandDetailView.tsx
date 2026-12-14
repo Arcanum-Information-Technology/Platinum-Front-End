@@ -26,10 +26,7 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
         <BrandAboutSection brand={brand} />
 
         {brand.conceptProfile && (
-          <BrandConceptProfile
-            profile={brand.conceptProfile}
-            onBookTable={() => setModalMode("enquire")}
-          />
+          <BrandConceptProfile profile={brand.conceptProfile} />
         )}
 
         {brand.pillars && brand.pillars.length > 0 && (
