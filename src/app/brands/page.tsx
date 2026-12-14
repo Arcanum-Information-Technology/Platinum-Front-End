@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { MotionConfig } from "framer-motion";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 import ActionModal from "@/components/ActionModal";
@@ -15,17 +16,49 @@ export default function BrandsPage() {
       <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         {/* Top Hero Banner */}
         <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
+          <Image
+            src="/images/about-philosophy-bg.jpg"
+            alt=""
+            fill
+            priority
+            unoptimized
+            aria-hidden="true"
+            className="pointer-events-none object-cover object-center opacity-40"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,99,0.14),_transparent_65%)]"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C111B]/80 via-[#0C111B]/75 to-[#0C111B]/95"
           />
+
+          {/* Delicate sweeping gold curves */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 420"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-75"
+          >
+            <path
+              d="M-20 40 C 80 210, 210 320, 420 410"
+              stroke="#D4AF63"
+              strokeOpacity="0.45"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M1460 280 C 1340 340, 1220 385, 1080 415"
+              stroke="#D4AF63"
+              strokeOpacity="0.45"
+              strokeWidth="1.2"
+            />
+          </svg>
+
           <Navbar onOpenModal={setModalMode} />
 
           <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="w-8 h-px bg-[#d4af63]/75" />
               <span className="text-[10.5px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
-                Culinary Portfolio
+                Our Portfolio
               </span>
               <span className="w-8 h-px bg-[#d4af63]/75" />
             </div>
@@ -43,7 +76,7 @@ export default function BrandsPage() {
           </div>
         </section>
 
-        <BrandsPortfolioSection />
+        <BrandsPortfolioSection onOpenModal={setModalMode} />
 
         <AboutFooter onOpenModal={setModalMode} />
         <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />

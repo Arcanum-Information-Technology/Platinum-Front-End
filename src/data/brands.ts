@@ -6,10 +6,17 @@ export interface BrandPillar {
   highlights?: string[];
 }
 
+export type BrandFilterGroup =
+  | "Cafés"
+  | "Fine Dining"
+  | "Casual Dining"
+  | "International Cuisine";
+
 export interface BrandItem {
   slug: string;
   name: string;
   category: string;
+  filterGroups: BrandFilterGroup[];
   location: string;
   photo: string;
   logo: string;
@@ -23,7 +30,8 @@ export const BRANDS_DATA: BrandItem[] = [
   {
     slug: "shakespeare",
     name: "Shakespeare",
-    category: "Café, Restaurant & Patisserie",
+    category: "Café • Restaurant & Patisserie",
+    filterGroups: ["Cafés", "Fine Dining"],
     location: "Bawabat Al Sharq Mall • UAE",
     photo: "/images/brand-shakespeare.jpg",
     logo: "/images/brand-shakespeare-logo.jpg",
@@ -75,6 +83,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "otantik",
     name: "Otantik Café & Restaurant",
     category: "Middle Eastern Grills & Shisha Lounge",
+    filterGroups: ["Cafés", "Fine Dining", "International Cuisine"],
     location: "Prime Waterfront Promenade • UAE",
     photo: "/images/brand-otantik.jpg",
     logo: "/images/brand-otantik-logo.jpg",
@@ -126,6 +135,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "chinese-connection",
     name: "Chinese Connection",
     category: "Contemporary Pan-Asian & Dim Sum",
+    filterGroups: ["Fine Dining", "International Cuisine"],
     location: "Metropolitan Mall • UAE",
     photo: "/images/brand-chinese.jpg",
     logo: "/images/brand-chinese-logo.jpg",
@@ -177,6 +187,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "gibran",
     name: "Gibran & Co",
     category: "Artisanal Lebanese",
+    filterGroups: ["Fine Dining", "International Cuisine"],
     location: "Coastal Dining District • UAE",
     photo: "/images/brand-gibran.jpg",
     logo: "/images/brand-gibran-logo.jpg",
@@ -190,6 +201,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "istanbul-tantouni",
     name: "Istanbul Tantouni",
     category: "Authentic Turkish",
+    filterGroups: ["Casual Dining", "International Cuisine"],
     location: "Abu Dhabi • UAE",
     photo: "/images/brand-istanbul-food.jpg",
     logo: "/images/brand-istanbul-v2.jpg",
@@ -203,6 +215,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "shawarma-king",
     name: "Shawarma King",
     category: "Gourmet Street Craft",
+    filterGroups: ["Casual Dining"],
     location: "Abu Dhabi • UAE",
     photo: "/images/brand-shawarma-food.jpg",
     logo: "/images/brand-shawarma.jpg",
@@ -216,6 +229,7 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "bogo",
     name: "BOGO",
     category: "Signature Smash Burgers",
+    filterGroups: ["Casual Dining"],
     location: "Abu Dhabi • UAE",
     photo: "/images/brand-bogo-food.jpg",
     logo: "/images/brand-bogo.jpg",
