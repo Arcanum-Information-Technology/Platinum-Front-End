@@ -88,12 +88,15 @@ export function StaggerContainer({
 export function StaggerCard({
   children,
   className,
+  id,
 }: {
   children: ReactNode;
   className?: string;
+  id?: string;
 }) {
   return (
     <motion.div
+      id={id}
       variants={{
         hidden: { opacity: 0, y: 24 },
         visible: {

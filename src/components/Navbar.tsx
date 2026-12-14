@@ -22,6 +22,16 @@ export const PORTFOLIO_BRANDS = [
   "BOGO",
 ];
 
+export const BRAND_ABOUT_ANCHORS: Record<string, string> = {
+  Shakespeare: "/brands/shakespeare",
+  "Otantik Café & Restaurant": "/brands/otantik",
+  "Chinese Connection": "/brands/chinese-connection",
+  "Gibran & Co": "/brands/gibran",
+  "Istanbul Tantouni": "/brands/istanbul-tantouni",
+  "Shawarma King": "/brands/shawarma-king",
+  BOGO: "/brands/bogo",
+};
+
 export const BRAND_EXTERNAL_LINKS: Record<string, string> = {
   Shakespeare: "https://shakespeare.ae/",
   "Otantik Café & Restaurant": "https://otantik.ae/",
@@ -59,7 +69,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   const isNavActive = (label: string, href: string) => {
     if (label === "Home") return pathname === "/";
     if (label === "About Us") return pathname === "/about-us";
-    if (label === "Brands") return pathname === "/brands";
+    if (label === "Brands")
+      return pathname === "/brands" || pathname.startsWith("/brands/");
     if (label === "Catering") return pathname === "/catering";
     if (label === "Franchise") return pathname === "/franchise";
     if (label === "Contact Us") return pathname === "/contact-us";
@@ -68,14 +79,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
-        scrolled ? "liquid-glass-nav" : "bg-transparent"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${scrolled ? "liquid-glass-nav" : "bg-transparent"
+        }`}
     >
       <div
-        className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-all duration-300 ${
-          scrolled ? "py-3" : "pt-5 pb-3"
-        }`}
+        className={`max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 flex items-center justify-between gap-4 transition-all duration-300 ${scrolled ? "py-3" : "pt-5 pb-3"
+          }`}
       >
         {/* Left: Bilingual Logo + Vertical Divider */}
         <div className="flex items-center gap-6 shrink-0">
@@ -112,17 +121,15 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   <Link
                     href="/brands"
                     onClick={() => setBrandsOpen(false)}
-                    className={`relative flex items-center gap-1 py-1.5 transition-colors ${
-                      isActive
+                    className={`relative flex items-center gap-1 py-1.5 transition-colors ${isActive
                         ? "text-[#e6c27a]"
                         : "text-slate-200/90 hover:text-[#f5da93]"
-                    }`}
+                      }`}
                   >
                     <span>Brands</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        brandsOpen ? "rotate-180 text-[#e6c27a]" : ""
-                      }`}
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${brandsOpen ? "rotate-180 text-[#e6c27a]" : ""
+                        }`}
                     />
                     {isActive && (
                       <span className="absolute -bottom-0.5 left-0 right-0 flex items-center justify-center">
@@ -135,29 +142,16 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
                       <div className="rounded-xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
-                        {PORTFOLIO_BRANDS.map((brand) =>
-                          BRAND_EXTERNAL_LINKS[brand] ? (
-                            <a
-                              key={brand}
-                              href={BRAND_EXTERNAL_LINKS[brand]}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={() => setBrandsOpen(false)}
-                              className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
-                            >
-                              {brand}
-                            </a>
-                          ) : (
-                            <Link
-                              key={brand}
-                              href="/brands"
-                              onClick={() => setBrandsOpen(false)}
-                              className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
-                            >
-                              {brand}
-                            </Link>
-                          )
-                        )}
+                        {PORTFOLIO_BRANDS.map((brand) => (
+                          <Link
+                            key={brand}
+                            href={BRAND_ABOUT_ANCHORS[brand] ?? "/brands"}
+                            onClick={() => setBrandsOpen(false)}
+                            className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
+                          >
+                            {brand}
+                          </Link>
+                        ))}
                       </div>
                     </div>
                   )}
@@ -169,11 +163,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               <Link
                 key={label}
                 href={href}
-                className={`relative py-1.5 transition-colors ${
-                  isActive
+                className={`relative py-1.5 transition-colors ${isActive
                     ? "text-[#e6c27a]"
                     : "text-slate-200/90 hover:text-[#f5da93]"
-                }`}
+                  }`}
               >
                 {label}
                 {isActive && (
@@ -221,11 +214,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   key={label}
                   href={href}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3 py-2 rounded-xl text-sm ${
-                    isActive
+                  className={`px-3 py-2 rounded-xl text-sm ${isActive
                       ? "bg-[#d4af63]/15 text-[#e6c27a]"
                       : "text-slate-200 hover:bg-white/5"
-                  }`}
+                    }`}
                 >
                   {label}
                 </Link>

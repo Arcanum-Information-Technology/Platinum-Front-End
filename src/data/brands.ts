@@ -1,0 +1,171 @@
+export interface BrandPillar {
+  number: string;
+  title: string;
+  description: string;
+  icon: "leaf" | "settings" | "trending" | "flame" | "sparkles" | "shield";
+  highlights?: string[];
+}
+
+export interface BrandItem {
+  slug: string;
+  name: string;
+  category: string;
+  photo: string;
+  logo: string;
+  href: string;
+  description: string;
+  pillars?: BrandPillar[];
+}
+
+export const BRANDS_DATA: BrandItem[] = [
+  {
+    slug: "shakespeare",
+    name: "Shakespeare",
+    category: "Victorian Café & Bistro",
+    photo: "/images/brand-shakespeare.jpg",
+    logo: "/images/brand-shakespeare-logo.jpg",
+    href: "https://shakespeare.ae/",
+    description:
+      "A nostalgic, ornate culinary haven celebrating heritage tea rituals, artisanal pastries, and grand Victorian dining. Under Platinum Hospitality, Shakespeare pairs timeless guest charm with disciplined, sustainable operations built for long-term excellence.",
+    pillars: [
+      {
+        number: "01",
+        title: "Sustainable Business Practices",
+        description:
+          "We integrate eco-friendly strategies to optimize energy use and reduce waste across all operations.",
+        icon: "leaf",
+        highlights: [
+          "Energy-efficient kitchen systems",
+          "Eco-conscious packaging & sourcing",
+          "Zero-waste operational mindset",
+        ],
+      },
+      {
+        number: "02",
+        title: "Resource Optimization",
+        description:
+          "Leveraging technology to minimize food waste, streamline supply chains, and improve cost efficiency.",
+        icon: "settings",
+        highlights: [
+          "Smart inventory & demand forecasting",
+          "Streamlined vendor supply chains",
+          "Consistent portion & cost control",
+        ],
+      },
+      {
+        number: "03",
+        title: "Long-Term Growth Mindset",
+        description:
+          "We focus on building scalable, future-ready solutions that foster sustainability and profitability.",
+        icon: "trending",
+        highlights: [
+          "Scalable multi-branch playbooks",
+          "Enduring guest loyalty & craft",
+          "Sustainable franchise profitability",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "otantik",
+    name: "Otantik Café & Restaurant",
+    category: "Levantine & Grill",
+    photo: "/images/brand-otantik.jpg",
+    logo: "/images/brand-otantik-logo.jpg",
+    href: "https://otantik.ae/",
+    description:
+      "Otantik Café & Restaurant serves authentic Turkish-Mediterranean cuisine in a cozy setting, offering rich flavors, warm hospitality, and a relaxed dining experience.",
+    pillars: [
+      {
+        number: "01",
+        title: "Artisanal Turkish Grills",
+        description:
+          "Succulent lumpwood charcoal-grilled meats, tender lamb kebabs, and rich regional marinades perfected over generations.",
+        icon: "flame",
+        highlights: [
+          "Lumpwood charcoal flavor",
+          "Freshly baked Turkish bread",
+          "Signature mezze platters",
+        ],
+      },
+      {
+        number: "02",
+        title: "Ottoman Lounge & Shisha",
+        description:
+          "Warm, ambient lighting, hand-woven textiles, and premium shisha terrace designed for shared gatherings with family and friends.",
+        icon: "sparkles",
+        highlights: [
+          "Traditional tea & coffee rituals",
+          "Al-fresco shisha terrace",
+          "Warm Middle Eastern welcome",
+        ],
+      },
+      {
+        number: "03",
+        title: "Platinum Operational Standard",
+        description:
+          "Structured operational systems that guarantee consistent food taste, stringent kitchen hygiene, and high culinary excellence.",
+        icon: "shield",
+        highlights: [
+          "Strict ingredient traceability",
+          "Professional kitchen leadership",
+          "Sustainable franchise model",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "chinese-connection",
+    name: "Chinese Connection",
+    category: "Contemporary Asian",
+    photo: "/images/brand-chinese.jpg",
+    logo: "/images/brand-chinese-logo.jpg",
+    href: "https://chineseconnection.ae/",
+    description:
+      "Redefining Chinese cuisine in the UAE since 2000 with bold wok-fired dishes and authentic culinary heritage.",
+  },
+  {
+    slug: "gibran",
+    name: "Gibran & Co",
+    category: "Artisanal Lebanese",
+    photo: "/images/brand-gibran.jpg",
+    logo: "/images/brand-gibran-logo.jpg",
+    href: "https://gibranandco.ae/",
+    description:
+      "A contemporary culinary house rooted in Lebanese traditions, fresh coastal ingredients, and refined table craft.",
+  },
+  {
+    slug: "istanbul-tantouni",
+    name: "Istanbul Tantouni",
+    category: "Authentic Turkish",
+    photo: "/images/brand-istanbul-food.jpg",
+    logo: "/images/brand-istanbul-v2.jpg",
+    href: "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
+    description:
+      "Experience the rich heritage of Turkish cooking — freshly seared tantouni wraps bursting with spiced flavor.",
+  },
+  {
+    slug: "shawarma-king",
+    name: "Shawarma King",
+    category: "Gourmet Street Craft",
+    photo: "/images/brand-shawarma-food.jpg",
+    logo: "/images/brand-shawarma.jpg",
+    href: "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
+    description:
+      "Preparing fresh, authentic shawarma crafted with marinated meats, house-made garlic sauces, and consistent quality.",
+  },
+  {
+    slug: "bogo",
+    name: "BOGO",
+    category: "Signature Smash Burgers",
+    photo: "/images/brand-bogo-food.jpg",
+    logo: "/images/brand-bogo.jpg",
+    href: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
+    description:
+      "An Abu Dhabi-born brand bringing everyday comfort favorites to the table — fresh, generous smash burgers paired with unbeatable buy-one-get-one value.",
+  },
+];
+
+export function getBrandBySlug(slug: string): BrandItem | undefined {
+  return BRANDS_DATA.find((b) => b.slug === slug);
+}
