@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Navbar, { type ModalMode } from "@/components/Navbar";
@@ -11,6 +12,19 @@ interface ContactHeroProps {
 export default function ContactHero({ onOpenModal }: ContactHeroProps) {
   return (
     <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
+      <Image
+        src="/images/contact-hero-bg.jpg"
+        alt=""
+        fill
+        priority
+        unoptimized
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-85"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/55 via-[#0B0D12]/35 to-[#0B0D12]/65"
+      />
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 340"
