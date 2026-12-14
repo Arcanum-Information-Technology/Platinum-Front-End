@@ -12,7 +12,7 @@ export default function BrandsPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+      <div className="min-h-screen w-full bg-[#0B0C0E] text-white overflow-x-hidden">
         {/* Top Hero Banner */}
         <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
           <div

@@ -10,9 +10,11 @@ export interface BrandItem {
   slug: string;
   name: string;
   category: string;
+  location: string;
   photo: string;
   logo: string;
   href: string;
+  shortDescription: string;
   description: string;
   pillars?: BrandPillar[];
 }
@@ -21,10 +23,13 @@ export const BRANDS_DATA: BrandItem[] = [
   {
     slug: "shakespeare",
     name: "Shakespeare",
-    category: "Victorian Café & Bistro",
+    category: "Café, Restaurant & Patisserie",
+    location: "Bawabat Al Sharq Mall • UAE",
     photo: "/images/brand-shakespeare.jpg",
     logo: "/images/brand-shakespeare-logo.jpg",
     href: "https://shakespeare.ae/",
+    shortDescription:
+      "Victorian elegance, artisan French pastries, gourmet European menu, and handcrafted tea rituals.",
     description:
       "A nostalgic, ornate culinary haven celebrating heritage tea rituals, artisanal pastries, and grand Victorian dining. Under Platinum Hospitality, Shakespeare pairs timeless guest charm with disciplined, sustainable operations built for long-term excellence.",
     pillars: [
@@ -69,10 +74,13 @@ export const BRANDS_DATA: BrandItem[] = [
   {
     slug: "otantik",
     name: "Otantik Café & Restaurant",
-    category: "Levantine & Grill",
+    category: "Middle Eastern Grills & Shisha Lounge",
+    location: "Prime Waterfront Promenade • UAE",
     photo: "/images/brand-otantik.jpg",
     logo: "/images/brand-otantik-logo.jpg",
     href: "https://otantik.ae/",
+    shortDescription:
+      "Authentic charcoal grilled kebabs, rich mezze platters, freshly baked flatbreads, and ambient shisha terrace.",
     description:
       "Otantik Café & Restaurant serves authentic Turkish-Mediterranean cuisine in a cozy setting, offering rich flavors, warm hospitality, and a relaxed dining experience.",
     pillars: [
@@ -117,10 +125,13 @@ export const BRANDS_DATA: BrandItem[] = [
   {
     slug: "chinese-connection",
     name: "Chinese Connection",
-    category: "Contemporary Asian",
+    category: "Contemporary Pan-Asian & Dim Sum",
+    location: "Metropolitan Mall • UAE",
     photo: "/images/brand-chinese.jpg",
     logo: "/images/brand-chinese-logo.jpg",
     href: "https://chineseconnection.ae/",
+    shortDescription:
+      "Sensory Asian gastronomy, steaming bamboo dim sum baskets, sizzling wok beef, and dramatic dining halls.",
     description:
       "Redefining Chinese cuisine in the UAE since 2000 with bold wok-fired dishes and authentic culinary heritage.",
   },
@@ -128,9 +139,12 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "gibran",
     name: "Gibran & Co",
     category: "Artisanal Lebanese",
+    location: "Coastal Dining District • UAE",
     photo: "/images/brand-gibran.jpg",
     logo: "/images/brand-gibran-logo.jpg",
     href: "https://gibranandco.ae/",
+    shortDescription:
+      "A contemporary culinary house rooted in Lebanese traditions, fresh coastal ingredients, and refined table craft.",
     description:
       "A contemporary culinary house rooted in Lebanese traditions, fresh coastal ingredients, and refined table craft.",
   },
@@ -138,9 +152,12 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "istanbul-tantouni",
     name: "Istanbul Tantouni",
     category: "Authentic Turkish",
+    location: "Abu Dhabi • UAE",
     photo: "/images/brand-istanbul-food.jpg",
     logo: "/images/brand-istanbul-v2.jpg",
     href: "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
+    shortDescription:
+      "Rich Turkish culinary heritage — freshly seared tantouni wraps bursting with authentic spiced flavor.",
     description:
       "Experience the rich heritage of Turkish cooking — freshly seared tantouni wraps bursting with spiced flavor.",
   },
@@ -148,9 +165,12 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "shawarma-king",
     name: "Shawarma King",
     category: "Gourmet Street Craft",
+    location: "Abu Dhabi • UAE",
     photo: "/images/brand-shawarma-food.jpg",
     logo: "/images/brand-shawarma.jpg",
     href: "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
+    shortDescription:
+      "Fresh, authentic shawarma crafted with marinated meats, house-made garlic sauces, and consistent quality.",
     description:
       "Preparing fresh, authentic shawarma crafted with marinated meats, house-made garlic sauces, and consistent quality.",
   },
@@ -158,9 +178,12 @@ export const BRANDS_DATA: BrandItem[] = [
     slug: "bogo",
     name: "BOGO",
     category: "Signature Smash Burgers",
+    location: "Abu Dhabi • UAE",
     photo: "/images/brand-bogo-food.jpg",
     logo: "/images/brand-bogo.jpg",
     href: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
+    shortDescription:
+      "Abu Dhabi-born comfort favorites — fresh, generous smash burgers paired with unbeatable buy-one-get-one value.",
     description:
       "An Abu Dhabi-born brand bringing everyday comfort favorites to the table — fresh, generous smash burgers paired with unbeatable buy-one-get-one value.",
   },

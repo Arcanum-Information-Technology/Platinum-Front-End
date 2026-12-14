@@ -1,219 +1,54 @@
 "use client";
 
+import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Leaf, Settings, TrendingUp } from "lucide-react";
+import { ChevronRight, MapPin, Quote } from "lucide-react";
 import {
   FadeIn,
   StaggerCard,
   StaggerContainer,
 } from "@/components/home/MotionPrimitives";
-
-const SHAKESPEARE_PILLARS = [
-  {
-    number: "01",
-    title: "Sustainable Business Practices",
-    description:
-      "We integrate eco-friendly strategies to optimize energy use and reduce waste across all operations.",
-    Icon: Leaf,
-  },
-  {
-    number: "02",
-    title: "Resource Optimization",
-    description:
-      "Leveraging technology to minimize food waste, streamline supply chains, and improve cost efficiency.",
-    Icon: Settings,
-  },
-  {
-    number: "03",
-    title: "Long-Term Growth Mindset",
-    description:
-      "We focus on building scalable, future-ready solutions that foster sustainability and profitability.",
-    Icon: TrendingUp,
-  },
-];
-
-const OTHER_BRANDS = [
-  {
-    id: "otantik",
-    name: "Otantik Café & Restaurant",
-    category: "Levantine & Grill",
-    photo: "/images/brand-otantik.jpg",
-    logo: "/images/brand-otantik-logo.jpg",
-    href: "https://otantik.ae/",
-    description:
-      "Serving authentic Turkish-Mediterranean cuisine in a warm setting with charcoal-grilled flavors and mezze traditions.",
-  },
-  {
-    id: "chinese-connection",
-    name: "Chinese Connection",
-    category: "Contemporary Asian",
-    photo: "/images/brand-chinese.jpg",
-    logo: "/images/brand-chinese-logo.jpg",
-    href: "https://chineseconnection.ae/",
-    description:
-      "Redefining Chinese cuisine in the UAE since 2000 with bold wok-fired dishes and authentic culinary heritage.",
-  },
-  {
-    id: "gibran",
-    name: "Gibran & Co",
-    category: "Artisanal Lebanese",
-    photo: "/images/brand-gibran.jpg",
-    logo: "/images/brand-gibran-logo.jpg",
-    href: "https://gibranandco.ae/",
-    description:
-      "A contemporary culinary house rooted in Lebanese traditions, fresh coastal ingredients, and refined table craft.",
-  },
-  {
-    id: "istanbul-tantouni",
-    name: "Istanbul Tantouni",
-    category: "Authentic Turkish",
-    photo: "/images/brand-istanbul-food.jpg",
-    logo: "/images/brand-istanbul-v2.jpg",
-    href: "https://www.instagram.com/istanbul_tantouni?hvrq=Mmg4aTFhY29qM3Fr&utm_source=qr",
-    description:
-      "Experience the rich heritage of Turkish cooking — freshly seared tantouni wraps bursting with spiced flavor.",
-  },
-  {
-    id: "shawarma-king",
-    name: "Shawarma King",
-    category: "Gourmet Street Craft",
-    photo: "/images/brand-shawarma-food.jpg",
-    logo: "/images/brand-shawarma.jpg",
-    href: "https://www.instagram.com/shawarma_king_uae?lqvp=MWYwNXNuM2gxOWgyMg%3D%3D&utm_source=qr",
-    description:
-      "Preparing fresh, authentic shawarma crafted with marinated meats, house-made garlic sauces, and consistent quality.",
-  },
-  {
-    id: "bogo",
-    name: "BOGO",
-    category: "Signature Smash Burgers",
-    photo: "/images/brand-bogo-food.jpg",
-    logo: "/images/brand-bogo.jpg",
-    href: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
-    description:
-      "An Abu Dhabi-born brand bringing everyday comfort favorites to the table — fresh, generous smash burgers paired with unbeatable buy-one-get-one value.",
-  },
-];
+import { BRANDS_DATA } from "@/data/brands";
 
 export default function BrandsPortfolioSection() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail("");
+  };
+
   return (
     <>
-      {/* Shakespeare — About Shakespeare Spotlight */}
-      <section
-        id="shakespeare"
-        className="scroll-mt-24 relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden"
-      >
+      {/* Flagship Destinations / All Brands Overview */}
+      <section className="w-full bg-[#0B0C0E] py-16 sm:py-22 border-t border-white/10">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
-            {/* Left: Framed Brand Image + Logo Badge */}
-            <FadeIn className="lg:col-span-6 relative">
-              <div className="relative rounded-2xl border-2 border-[#D4AF63]/45 bg-white p-2 shadow-[0_24px_65px_rgba(140,98,24,0.12)]">
-                <div className="relative aspect-[16/11] w-full rounded-xl overflow-hidden bg-[#0B0D12]">
-                  <Image
-                    src="/images/brand-shakespeare.jpg"
-                    alt="Shakespeare vintage café and restaurant interior"
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute -bottom-5 right-6 w-20 h-20 rounded-xl border border-[#D4AF63]/50 bg-white p-2 shadow-lg flex items-center justify-center">
-                  <Image
-                    src="/images/brand-shakespeare-logo.jpg"
-                    alt="Shakespeare logo"
-                    width={72}
-                    height={72}
-                    unoptimized
-                    className="object-contain"
-                  />
-                </div>
-              </div>
-            </FadeIn>
-
-            {/* Right: About Shakespeare */}
-            <FadeIn className="lg:col-span-6">
-              <div className="flex items-center gap-3 mb-3.5">
-                <span className="w-8 h-px bg-[#B38728]/75" />
-                <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#9A6F21]">
-                  Shakespeare &bull; Victorian Café &amp; Bistro
-                </span>
-              </div>
-
-              <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-[1.12] mb-4">
-                <span className="text-[#1A1D24]">About </span>
-                <span className="text-gold-dark">Shakespeare</span>
-              </h2>
-
-              <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed mb-6">
-                A nostalgic, ornate culinary haven celebrating heritage tea
-                rituals, artisanal pastries, and grand Victorian dining. Under
-                Platinum Hospitality, Shakespeare pairs timeless guest charm
-                with disciplined, sustainable operations built for long-term
-                excellence.
-              </p>
-
-              <a
-                href="https://shakespeare.ae/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
-              >
-                <span>Visit Shakespeare</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#0d121c]" />
-              </a>
-            </FadeIn>
-          </div>
-
-          {/* Shakespeare Operational & Sustainability Pillars */}
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 sm:mt-16">
-            {SHAKESPEARE_PILLARS.map(({ number, title, description, Icon }) => (
-              <StaggerCard
-                key={number}
-                className="relative rounded-2xl border border-[#C9A45C]/40 bg-white px-6 py-7 shadow-sm hover:border-[#B38728]/75 transition-colors"
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-full bg-[#FAF6EE] border border-[#D4AF63]/50 flex items-center justify-center">
-                    <Icon
-                      className="w-5 h-5 text-[#9A6F21]"
-                      strokeWidth={1.5}
-                    />
-                  </div>
-                  <span className="text-[11px] font-semibold tracking-[0.18em] text-[#9A6F21]">
-                    {number}
-                  </span>
-                </div>
-                <h3 className="font-serif text-lg sm:text-[19px] text-[#1A1D24] mb-2">
-                  {title}
-                </h3>
-                <p className="text-xs sm:text-[13.5px] text-[#4A4F5A] leading-relaxed">
-                  {description}
-                </p>
-              </StaggerCard>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      {/* Remaining Portfolio Brands */}
-      <section className="w-full bg-[#F5EFE2] py-16 sm:py-20 border-t border-[#C9A45C]/25">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-          <FadeIn className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#9A6F21] block mb-2.5">
-              Culinary Portfolio
-            </span>
-            <h2 className="font-serif font-normal text-3xl sm:text-4xl text-[#1A1D24]">
-              Explore Our Other Brands
+          <FadeIn className="text-center max-w-2xl mx-auto mb-12 sm:mb-14">
+            <div className="inline-flex items-center justify-center rounded-full border border-[#D4AF63]/35 bg-[#151310] px-4 py-1 mb-4">
+              <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E8C374]">
+                Flagship Destinations
+              </span>
+            </div>
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-white mb-3">
+              OUR BRANDS
             </h2>
+            <p className="text-xs sm:text-sm text-white/70 leading-relaxed">
+              Discover our hospitality concepts across the region, each offering
+              the same signature experience.
+            </p>
           </FadeIn>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {OTHER_BRANDS.map((brand) => (
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {BRANDS_DATA.map((brand, idx) => (
               <StaggerCard
-                key={brand.name}
-                id={brand.id}
-                className="scroll-mt-24 group rounded-2xl overflow-hidden border border-[#C9A45C]/35 bg-white shadow-sm hover:border-[#B38728]/75 hover:shadow-md transition-all flex flex-col"
+                key={brand.slug}
+                className="group rounded-2xl border border-white/10 bg-[#121316] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:border-[#D4AF63]/45 transition-colors flex flex-col"
               >
+                {/* Top Photo with Number Badge + Overlaid Category & Title */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0D12]">
                   <Image
                     src={brand.photo}
@@ -222,30 +57,138 @@ export default function BrandsPortfolioSection() {
                     unoptimized
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between">
-                  <div>
-                    <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#9A6F21]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-[#121316] via-[#121316]/35 to-black/20"
+                  />
+
+                  <span className="absolute top-3.5 left-3.5 w-8 h-8 rounded-full bg-[#D4AF63] text-[#111215] text-xs font-bold flex items-center justify-center shadow-md">
+                    {idx + 1}.
+                  </span>
+
+                  <div className="absolute inset-x-4 bottom-3.5">
+                    <p className="text-[9.5px] font-semibold tracking-[0.18em] uppercase text-[#E8C374] mb-0.5 line-clamp-1">
                       {brand.category}
-                    </span>
-                    <h3 className="font-serif text-xl text-[#1A1D24] mt-1 mb-2">
+                    </p>
+                    <h3 className="font-serif text-xl sm:text-[21px] text-white leading-tight">
                       {brand.name}
                     </h3>
-                    <p className="text-xs sm:text-[13px] text-[#4A4F5A] leading-relaxed mb-5">
-                      {brand.description}
-                    </p>
                   </div>
-                  <Link
-                    href={`/brands/${brand.id}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8A631D] hover:text-[#6E4D12] transition-colors"
-                  >
-                    <span>About {brand.name}</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                  <p className="text-xs sm:text-[13px] text-white/70 leading-relaxed mb-5">
+                    {brand.shortDescription}
+                  </p>
+
+                  <div className="pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] text-white/55 truncate">
+                      <MapPin className="w-3.5 h-3.5 text-[#D4AF63] shrink-0" />
+                      <span className="truncate">{brand.location}</span>
+                    </span>
+
+                    <Link
+                      href={`/brands/${brand.slug}`}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] uppercase text-[#E8C374] hover:text-[#F5DA93] transition-colors shrink-0"
+                    >
+                      <span>Details</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </StaggerCard>
             ))}
           </StaggerContainer>
+        </div>
+      </section>
+
+      {/* Shared Vision Quote Section */}
+      <section className="w-full bg-[#0B0C0E] py-16 sm:py-22 border-t border-white/10">
+        <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <FadeIn>
+            <div className="inline-flex items-center justify-center rounded-full border border-[#D4AF63]/35 bg-[#151310] px-4 py-1 mb-4">
+              <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E8C374]">
+                Shared Vision
+              </span>
+            </div>
+
+            <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-white mb-3.5">
+              Crafting Enduring Dining Legacies
+            </h2>
+
+            <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-2xl mx-auto mb-10 sm:mb-12">
+              We believe hospitality goes beyond food. It&apos;s about
+              consistency, experience, and long-term value — delivered through
+              thoughtful management and refined execution.
+            </p>
+
+            <div className="rounded-2xl border border-[#D4AF63]/30 bg-[#141210] px-6 py-10 sm:px-12 sm:py-12 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+              <div className="w-11 h-11 rounded-full bg-[#D4AF63] text-[#111215] flex items-center justify-center mx-auto mb-6 shadow-[0_0_24px_rgba(212,175,99,0.35)]">
+                <Quote className="w-5 h-5 fill-current" />
+              </div>
+
+              <blockquote className="font-serif italic text-lg sm:text-2xl text-white/95 leading-relaxed max-w-2xl mx-auto mb-6">
+                &ldquo;Great hospitality is built on consistency, strong
+                systems, and a clear long-term vision. Our focus is on creating
+                brands that perform sustainably while delivering memorable guest
+                experiences.&rdquo;
+              </blockquote>
+
+              <div className="w-12 h-px bg-[#D4AF63]/55 mx-auto mb-3" />
+              <p className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#D4AF63]">
+                Platinum Hospitality Management
+              </p>
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+
+      {/* Newsletter Banner */}
+      <section className="w-full bg-[#0B0C0E] pb-16 sm:pb-20">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8">
+          <FadeIn className="rounded-2xl border border-[#D4AF63]/30 bg-[#141210] px-6 py-8 sm:px-10 sm:py-9 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div>
+              <div className="inline-flex items-center justify-center rounded-full border border-[#D4AF63]/35 bg-[#1B1712] px-3.5 py-1 mb-3">
+                <span className="text-[9.5px] font-semibold tracking-[0.2em] uppercase text-[#E8C374]">
+                  Newsletter
+                </span>
+              </div>
+              <h3 className="font-serif text-2xl sm:text-[26px] text-white mb-1.5">
+                Subscribe Our Newsletter
+              </h3>
+              <p className="text-xs sm:text-sm text-white/65">
+                Stay informed with insights, updates, and hospitality industry
+                news.
+              </p>
+            </div>
+
+            {subscribed ? (
+              <p className="text-xs sm:text-sm font-medium text-[#E8C374]">
+                Thank you for subscribing to Platinum Hospitality updates.
+              </p>
+            ) : (
+              <form
+                onSubmit={handleSubscribe}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto"
+              >
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your Email Address"
+                  className="w-full sm:w-64 rounded-lg border border-white/15 bg-[#0C0D10] px-4 py-3 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF63]/70"
+                />
+                <button
+                  type="submit"
+                  className="px-6 py-3 rounded-lg bg-gold-gradient text-[#0d121c] text-[11px] font-bold tracking-[0.16em] uppercase shadow-[0_6px_22px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all cursor-pointer shrink-0"
+                >
+                  Subscribe
+                </button>
+              </form>
+            )}
+          </FadeIn>
         </div>
       </section>
     </>
