@@ -26,7 +26,7 @@ export default function BrandHeroBanner({
         priority
         unoptimized
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-70"
+        className="pointer-events-none object-cover object-center opacity-85"
       />
       <div
         aria-hidden="true"

@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
-import type { ModalMode } from "@/components/Navbar";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import { BRANDS_DATA, type BrandFilterGroup } from "@/data/brands";
 
@@ -17,13 +16,7 @@ const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
   "International Cuisine",
 ];
 
-interface BrandsPortfolioSectionProps {
-  onOpenModal: (mode: ModalMode) => void;
-}
-
-export default function BrandsPortfolioSection({
-  onOpenModal,
-}: BrandsPortfolioSectionProps) {
+export default function BrandsPortfolioSection() {
   const [activeFilter, setActiveFilter] = useState<
     "All Brands" | BrandFilterGroup
   >("All Brands");
@@ -211,16 +204,19 @@ export default function BrandsPortfolioSection({
             </p>
           </div>
 
-          <motion.button
-            type="button"
+          <motion.div
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
-            onClick={() => onOpenModal("enquire")}
-            className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.32)] hover:brightness-105 transition-all cursor-pointer self-start md:self-auto shrink-0"
+            className="self-start md:self-auto shrink-0"
           >
-            <span>Let&apos;s Connect</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-          </motion.button>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.32)] hover:brightness-105 transition-all"
+            >
+              <span>Let&apos;s Connect</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
+            </Link>
+          </motion.div>
         </FadeIn>
       </section>
     </>

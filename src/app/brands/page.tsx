@@ -23,11 +23,11 @@ export default function BrandsPage() {
             priority
             unoptimized
             aria-hidden="true"
-            className="pointer-events-none object-cover object-center opacity-70"
+            className="pointer-events-none object-cover object-center opacity-85"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C111B]/70 via-[#0C111B]/55 to-[#0C111B]/85"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C111B]/55 via-[#0C111B]/35 to-[#0C111B]/65"
           />
 
           {/* Delicate sweeping gold curves */}
@@ -91,7 +91,7 @@ export default function BrandsPage() {
           </div>
         </section>
 
-        <BrandsPortfolioSection onOpenModal={setModalMode} />
+        <BrandsPortfolioSection />
 
         <AboutFooter onOpenModal={setModalMode} />
         <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
