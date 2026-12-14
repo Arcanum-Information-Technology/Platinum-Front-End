@@ -23,6 +23,14 @@ export interface BrandItem {
   href: string;
   shortDescription: string;
   description: string;
+  conceptProfile?: {
+    eyebrow?: string;
+    heading: string;
+    paragraphs: string[];
+    governanceTitle: string;
+    governanceBody: string;
+    features: string[]
+  }
   pillars?: BrandPillar[];
 }
 
@@ -36,10 +44,28 @@ export const BRANDS_DATA: BrandItem[] = [
     photo: "/images/brand-shakespeare.jpg",
     logo: "/images/brand-shakespeare-logo.jpg",
     href: "https://shakespeare.ae/",
+    conceptProfile: {
+      eyebrow: "Concept Profile",
+      heading: "A Timeless Dining Experience, Reimagined for Modern Hospitality",
+      paragraphs: [
+        "Shakespeare Middle East reimagines the legacy of its classic predecessor, offering a refined retreat where literature and leisure intertwine. Located in the vibrant Bawabat Al Sharq, it's a haven for those who appreciate the aroma of freshly brewed coffee, inspired cuisine, and delectable French pastries.",
+        "The ambiance is a blend of old-world charm and contemporary comfort, inviting guests to linger over meals and conversations. Here, every visit feels like stepping into a story where culture, taste, and timeless elegance converge.",
+      ],
+      governanceTitle: "Hospitality Management Governance",
+      governanceBody:
+        "Shakespeare Middle East is a premium dining concept known for its sophisticated ambiance, diverse menu offerings, and exceptional guest experiences. Managed under Platinum Hospitality Management, the brand reflects operational excellence, culinary consistency, and scalable growth potential across the region.",
+      features: [
+        "Freshly Brewed Artisan Specialty Coffee",
+        "Delectable Daily French Pastries & Patisserie",
+        "Old-World Victorian Charm with Modern Comfort",
+        "Supervised by Platinum Hospitality Management",
+      ],
+    },
     shortDescription:
       "Victorian elegance, artisan French pastries, gourmet European menu, and handcrafted tea rituals.",
     description:
       "A nostalgic, ornate culinary haven celebrating heritage tea rituals, artisanal pastries, and grand Victorian dining. Under Platinum Hospitality, Shakespeare pairs timeless guest charm with disciplined, sustainable operations built for long-term excellence.",
+
     pillars: [
       {
         number: "01",
