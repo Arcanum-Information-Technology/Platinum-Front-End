@@ -17,7 +17,10 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
         <BrandAboutSection brand={brand} />
 
         {brand.conceptProfile && (
-          <BrandConceptProfile profile={brand.conceptProfile} />
+          <BrandConceptProfile
+            brandSlug={brand.slug}
+            profile={brand.conceptProfile}
+          />
         )}
 
         {brand.pillars && brand.pillars.length > 0 && (

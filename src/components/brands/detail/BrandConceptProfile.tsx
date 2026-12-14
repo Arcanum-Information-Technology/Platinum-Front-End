@@ -7,10 +7,12 @@ import { FadeIn } from "@/components/home/MotionPrimitives";
 import type { BrandItem } from "@/data/brands";
 
 interface BrandConceptProfileProps {
+  brandSlug: string;
   profile: NonNullable<BrandItem["conceptProfile"]>;
 }
 
 export default function BrandConceptProfile({
+  brandSlug,
   profile,
 }: BrandConceptProfileProps) {
   return (
@@ -68,7 +70,7 @@ export default function BrandConceptProfile({
           <div className="flex flex-wrap items-center gap-3.5">
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/#reservations"
+                href={`/?venue=${brandSlug}#reservations`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
               >
                 <span>Book A Table</span>

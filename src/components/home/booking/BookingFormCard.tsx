@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Calendar, CheckCircle2 } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
@@ -14,11 +14,30 @@ const VENUES = [
   "BOGO",
 ];
 
+const SLUG_TO_VENUE: Record<string, string> = {
+  shakespeare: "Shakespeare Middle East",
+  otantik: "Otantik Café & Restaurant",
+  "chinese-connection": "Chinese Connection",
+  gibran: "Gibran & Co",
+  "istanbul-tantouni": "Istanbul Tantouni",
+  "shawarma-king": "Shawarma King",
+  bogo: "BOGO",
+};
+
 const INPUT_CLASS =
   "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]";
 
 export default function BookingFormCard() {
   const [submitted, setSubmitted] = useState(false);
+  const [selectedVenue, setSelectedVenue] = useState(VENUES[0]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const venueSlug = params.get("venue");
+    if (venueSlug && SLUG_TO_VENUE[venueSlug]) {
+      setSelectedVenue(SLUG_TO_VENUE[venueSlug]);
+    }
+  }, []);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -103,7 +122,8 @@ export default function BookingFormCard() {
                 </label>
                 <select
                   required
-                  defaultValue={VENUES[0]}
+                  value={selectedVenue}
+                  onChange={(e) => setSelectedVenue(e.target.value)}
                   className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-3.5 py-2.5 text-sm text-[#1A1D24] focus:outline-none focus:border-[#9A6F21]"
                 >
                   {VENUES.map((venue) => (
