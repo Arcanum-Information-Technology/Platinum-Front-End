@@ -44,8 +44,8 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: false, amount: 0.12 }}
-        transition={{ duration: 1.65, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.12 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 pt-14 pb-10"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">

@@ -2,7 +2,7 @@ export interface BrandPillar {
   number: string;
   title: string;
   description: string;
-  icon: "leaf" | "settings" | "trending" | "flame" | "sparkles" | "shield";
+  icon: "leaf" | "settings" | "trending" | "flame" | "sparkles" | "shield" | "utensils";
   highlights?: string[];
 }
 
@@ -134,6 +134,44 @@ export const BRANDS_DATA: BrandItem[] = [
       "Sensory Asian gastronomy, steaming bamboo dim sum baskets, sizzling wok beef, and dramatic dining halls.",
     description:
       "Redefining Chinese cuisine in the UAE since 2000 with bold wok-fired dishes and authentic culinary heritage.",
+    pillars: [
+      {
+        number: "01",
+        title: "Artisanal Dim Sum & Wok Art",
+        description:
+          "Steaming handcrafted dim sum baskets, delicate soup dumplings, and fiery wok-hei stir-fries made with master culinary precision.",
+        icon: "utensils",
+        highlights: [
+          "Hand-folded crystal dim sum",
+          "Authentic wok-hei smokiness",
+          "Signature Peking duck",
+        ],
+      },
+      {
+        number: "02",
+        title: "Modern Lifestyle Dining",
+        description:
+          "Vibrant contemporary design, ambient mood lighting, and energetic dining flow perfectly suited for urban diners and families.",
+        icon: "sparkles",
+        highlights: [
+          "Dynamic urban atmosphere",
+          "Open kitchen spectacle",
+          "Fast-casual hospitality",
+        ],
+      },
+      {
+        number: "03",
+        title: "Scalable Growth Potential",
+        description:
+          "Engineered for seamless mall and flagship expansion, supported by Platinum standardized systems and cost optimization.",
+        icon: "trending",
+        highlights: [
+          "Standardized culinary SOPs",
+          "High kitchen turnaround",
+          "Proven regional profitability",
+        ],
+      },
+    ],
   },
   {
     slug: "gibran",

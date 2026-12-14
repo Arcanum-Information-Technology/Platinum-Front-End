@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sparkles,
   TrendingUp,
+  Utensils,
 } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 import ActionModal from "@/components/ActionModal";
@@ -31,6 +32,7 @@ const PILLAR_ICONS: Record<BrandPillar["icon"], typeof Leaf> = {
   flame: Flame,
   sparkles: Sparkles,
   shield: ShieldCheck,
+  utensils: Utensils,
 };
 
 export default function BrandDetailView({ brand }: { brand: BrandItem }) {
@@ -38,7 +40,7 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         {/* Top Hero Banner */}
         <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
           <div
@@ -132,9 +134,9 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
           </div>
         </section>
 
-        {/* Brand Experience & Pillars Dark Cards */}
+        {/* Brand Experience & Pillars Light Ivory Cards */}
         {brand.pillars && brand.pillars.length > 0 && (
-          <section className="w-full bg-[#0B0C0E] py-16 sm:py-20 border-t border-white/10">
+          <section className="w-full bg-[#F5EFE2] py-16 sm:py-20 border-t border-[#C9A45C]/25">
             <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
               <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {brand.pillars.map(
@@ -143,7 +145,7 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
                     return (
                       <StaggerCard
                         key={number}
-                        className="rounded-2xl border border-white/10 bg-[#121316] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)] hover:border-[#D4AF63]/45 transition-colors flex flex-col"
+                        className="rounded-2xl border border-[#C9A45C]/35 bg-white overflow-hidden shadow-sm hover:border-[#B38728]/75 hover:shadow-md transition-all flex flex-col"
                       >
                         <div className="relative h-40 w-full overflow-hidden bg-[#0B0D12]">
                           <Image
@@ -151,11 +153,7 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
                             alt={title}
                             fill
                             unoptimized
-                            className="object-cover opacity-85"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="absolute inset-0 bg-gradient-to-t from-[#121316] via-[#121316]/30 to-transparent"
+                            className="object-cover"
                           />
                         </div>
 
@@ -163,29 +161,29 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
                           <div>
                             <div className="flex items-center gap-2.5 mb-3">
                               <Icon
-                                className="w-4 h-4 text-[#D4AF63] shrink-0"
+                                className="w-4 h-4 text-[#9A6F21] shrink-0"
                                 strokeWidth={1.75}
                               />
-                              <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-white leading-snug">
+                              <h3 className="font-serif text-lg sm:text-[19px] font-semibold text-[#1A1D24] leading-snug">
                                 {title}
                               </h3>
                             </div>
 
-                            <p className="text-xs sm:text-[13.5px] text-white/70 leading-relaxed">
+                            <p className="text-xs sm:text-[13.5px] text-[#4A4F5A] leading-relaxed">
                               {description}
                             </p>
                           </div>
 
                           {highlights && highlights.length > 0 && (
                             <>
-                              <div className="h-px w-full bg-white/10 my-5" />
+                              <div className="h-px w-full bg-[#F0E8D8] my-5" />
                               <ul className="space-y-2">
                                 {highlights.map((item) => (
                                   <li
                                     key={item}
-                                    className="flex items-center gap-2.5 text-xs text-white/75"
+                                    className="flex items-center gap-2.5 text-xs text-[#4A4F5A]"
                                   >
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF63] shrink-0" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#B38728] shrink-0" />
                                     <span>{item}</span>
                                   </li>
                                 ))}

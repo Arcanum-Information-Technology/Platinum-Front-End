@@ -10,6 +10,7 @@ export type ModalMode = "enquire" | "catering" | null;
 
 interface NavbarProps {
   onOpenModal: (mode: ModalMode) => void;
+  variant?: "dark" | "light";
 }
 
 export const PORTFOLIO_BRANDS = [
@@ -44,7 +45,8 @@ export const BRAND_EXTERNAL_LINKS: Record<string, string> = {
   BOGO: "https://www.instagram.com/bogo_uae?knvt=MWc4dzFqbmEwNG45Mw%3D%3D&utm_source=qr",
 };
 
-export default function Navbar({ onOpenModal }: NavbarProps) {
+export default function Navbar({ onOpenModal, variant = "dark" }: NavbarProps) {
+  const isLight = variant === "light";
   const pathname = usePathname();
   const [brandsOpen, setBrandsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -79,7 +81,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${scrolled ? "liquid-glass-nav" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${isLight
+          ? scrolled
+            ? "bg-[#FAF6EE]/92 backdrop-blur-xl border-b border-[#C9A45C]/25 shadow-sm"
+            : "bg-[#FAF6EE]/80 backdrop-blur-md border-b border-[#C9A45C]/15"
+          : scrolled
+            ? "liquid-glass-nav"
+            : "bg-transparent"
         }`}
     >
       <div
@@ -102,7 +110,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
           <span
             aria-hidden="true"
-            className="hidden lg:inline-block h-7 w-px bg-white/20"
+            className={`hidden lg:inline-block h-7 w-px ${isLight ? "bg-[#1A1D24]/15" : "bg-white/20"
+              }`}
           />
         </div>
 
@@ -122,32 +131,54 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                     href="/brands"
                     onClick={() => setBrandsOpen(false)}
                     className={`relative flex items-center gap-1 py-1.5 transition-colors ${isActive
-                        ? "text-[#e6c27a]"
-                        : "text-slate-200/90 hover:text-[#f5da93]"
+                        ? isLight
+                          ? "text-[#9A6F21] font-medium"
+                          : "text-[#e6c27a]"
+                        : isLight
+                          ? "text-[#1A1D24]/80 hover:text-[#9A6F21]"
+                          : "text-slate-200/90 hover:text-[#f5da93]"
                       }`}
                   >
                     <span>Brands</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${brandsOpen ? "rotate-180 text-[#e6c27a]" : ""
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${brandsOpen
+                          ? `rotate-180 ${isLight ? "text-[#9A6F21]" : "text-[#e6c27a]"}`
+                          : ""
                         }`}
                     />
                     {isActive && (
                       <span className="absolute -bottom-0.5 left-0 right-0 flex items-center justify-center">
-                        <span className="w-full h-px bg-[#d4af63]/70" />
-                        <span className="absolute w-1 h-1 rounded-full bg-[#fce6ae] shadow-[0_0_6px_#fce6ae]" />
+                        <span
+                          className={`w-full h-px ${isLight ? "bg-[#9A6F21]/70" : "bg-[#d4af63]/70"
+                            }`}
+                        />
+                        <span
+                          className={`absolute w-1 h-1 rounded-full ${isLight
+                              ? "bg-[#9A6F21] shadow-[0_0_6px_#9A6F21]"
+                              : "bg-[#fce6ae] shadow-[0_0_6px_#fce6ae]"
+                            }`}
+                        />
                       </span>
                     )}
                   </Link>
 
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
-                      <div className="rounded-xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
+                      <div
+                        className={`rounded-xl backdrop-blur-xl shadow-2xl p-1.5 ${isLight
+                            ? "bg-white/95 border border-[#C9A45C]/35"
+                            : "bg-[#111318]/95 border border-[#d4af63]/30"
+                          }`}
+                      >
                         {PORTFOLIO_BRANDS.map((brand) => (
                           <Link
                             key={brand}
                             href={BRAND_ABOUT_ANCHORS[brand] ?? "/brands"}
                             onClick={() => setBrandsOpen(false)}
-                            className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
+                            className={`block px-3.5 py-2 rounded-lg text-xs transition-colors ${isLight
+                                ? "text-[#1A1D24] hover:bg-[#FAF6EE] hover:text-[#9A6F21]"
+                                : "text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93]"
+                              }`}
                           >
                             {brand}
                           </Link>
@@ -164,15 +195,27 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 key={label}
                 href={href}
                 className={`relative py-1.5 transition-colors ${isActive
-                    ? "text-[#e6c27a]"
-                    : "text-slate-200/90 hover:text-[#f5da93]"
+                    ? isLight
+                      ? "text-[#9A6F21] font-medium"
+                      : "text-[#e6c27a]"
+                    : isLight
+                      ? "text-[#1A1D24]/80 hover:text-[#9A6F21]"
+                      : "text-slate-200/90 hover:text-[#f5da93]"
                   }`}
               >
                 {label}
                 {isActive && (
                   <span className="absolute -bottom-0.5 left-0 right-0 flex items-center justify-center">
-                    <span className="w-full h-px bg-[#d4af63]/70" />
-                    <span className="absolute w-1 h-1 rounded-full bg-[#fce6ae] shadow-[0_0_6px_#fce6ae]" />
+                    <span
+                      className={`w-full h-px ${isLight ? "bg-[#9A6F21]/70" : "bg-[#d4af63]/70"
+                        }`}
+                    />
+                    <span
+                      className={`absolute w-1 h-1 rounded-full ${isLight
+                          ? "bg-[#9A6F21] shadow-[0_0_6px_#9A6F21]"
+                          : "bg-[#fce6ae] shadow-[0_0_6px_#fce6ae]"
+                        }`}
+                    />
                   </span>
                 )}
               </Link>
@@ -197,7 +240,10 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="lg:hidden p-2 rounded-full border border-[#d4af63]/35 text-[#f3d082] hover:bg-[#d4af63]/10 transition-colors cursor-pointer"
+          className={`lg:hidden p-2 rounded-full border transition-colors cursor-pointer ${isLight
+              ? "border-[#C9A45C]/50 text-[#9A6F21] hover:bg-[#C9A45C]/10"
+              : "border-[#d4af63]/35 text-[#f3d082] hover:bg-[#d4af63]/10"
+            }`}
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -205,7 +251,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden mx-5 mt-2 rounded-2xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 p-4 shadow-2xl space-y-3">
+        <div
+          className={`lg:hidden mx-5 mt-2 rounded-2xl backdrop-blur-xl p-4 shadow-2xl space-y-3 ${isLight
+              ? "bg-white/95 border border-[#C9A45C]/35"
+              : "bg-[#111318]/95 border border-[#d4af63]/30"
+            }`}
+        >
           <div className="flex flex-col gap-1">
             {navItems.map(({ label, href }) => {
               const isActive = isNavActive(label, href);
@@ -215,8 +266,12 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   href={href}
                   onClick={() => setMobileOpen(false)}
                   className={`px-3 py-2 rounded-xl text-sm ${isActive
-                      ? "bg-[#d4af63]/15 text-[#e6c27a]"
-                      : "text-slate-200 hover:bg-white/5"
+                      ? isLight
+                        ? "bg-[#FAF6EE] text-[#9A6F21] font-medium"
+                        : "bg-[#d4af63]/15 text-[#e6c27a]"
+                      : isLight
+                        ? "text-[#1A1D24] hover:bg-[#FAF6EE]"
+                        : "text-slate-200 hover:bg-white/5"
                     }`}
                 >
                   {label}
