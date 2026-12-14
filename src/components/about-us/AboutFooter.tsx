@@ -20,22 +20,13 @@ const NAV_LINKS = [
 
 
 const FOOTER_BRANDS = [
-  {
-    name: "Shakespeare Middle East",
-    subtitle: "Café & Patisserie",
-    href: "https://shakespeare.ae/",
-  },
-  {
-    name: "Otantik Café & Restaurant",
-    subtitle: "Middle Eastern & Shisha",
-    href: "https://otantik.ae/",
-  },
-  {
-    name: "Chinese Connection",
-    subtitle: "Contemporary Pan-Asian",
-    href: "https://chineseconnection.ae/",
-  },
-
+  { name: "Shakespeare Middle East", href: "/brands/shakespeare" },
+  { name: "Otantik Café & Restaurant", href: "/brands/otantik" },
+  { name: "Chinese Connection", href: "/brands/chinese-connection" },
+  { name: "Gibran & Co", href: "/brands/gibran" },
+  { name: "Istanbul Tantouni", href: "/brands/istanbul-tantouni" },
+  { name: "Shawarma King", href: "/brands/shawarma-king" },
+  { name: "BOGO", href: "/brands/bogo" },
 ];
 
 export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
@@ -50,7 +41,7 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
       >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Column 1: Logo, Description, Quote & Social Icons */}
-          <div className="lg:col-span-5 space-y-5">
+          <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-block">
               <Image
                 src="/images/logo.png"
@@ -112,33 +103,19 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
           </div>
 
           {/* Column 3: Our Brands */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h3 className="font-serif text-base text-[#f6f1e7] pb-3 mb-4 border-b border-white/10">
               Our Brands
             </h3>
-            <ul className="space-y-3.5">
+            <ul className="grid grid-cols-2 gap-x-5 gap-y-3">
               {FOOTER_BRANDS.map((brand) => (
                 <li key={brand.name}>
-                  {brand.href ? (
-                    <a
-                      href={brand.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
-                    >
-                      {brand.name}
-                    </a>
-                  ) : (
-                    <Link
-                      href="/#our-brands"
-                      className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
-                    >
-                      {brand.name}
-                    </Link>
-                  )}
-                  <span className="block text-[11px] text-slate-400 mt-0.5">
-                    {brand.subtitle}
-                  </span>
+                  <Link
+                    href={brand.href}
+                    className="block text-xs sm:text-[13px] text-slate-200 hover:text-[#f5da93] transition-colors"
+                  >
+                    {brand.name}
+                  </Link>
                 </li>
               ))}
             </ul>
