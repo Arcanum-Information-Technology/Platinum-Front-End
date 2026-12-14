@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRight, Clock, Mail, MapPin } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
 interface HomeContactSectionProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function HomeContactSection({
@@ -52,14 +53,13 @@ export default function HomeContactSection({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onOpenModal("enquire")}
-            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.3)] hover:brightness-105 transition-all cursor-pointer shrink-0"
+          <Link
+            href="/contact-us"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.3)] hover:brightness-105 transition-all shrink-0"
           >
             <span>Start a Conversation</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-          </button>
+          </Link>
         </FadeIn>
       </div>
     </section>

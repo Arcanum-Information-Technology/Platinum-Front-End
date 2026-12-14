@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ArrowUpRight,
   Award,
@@ -13,7 +14,7 @@ import type { ModalMode } from "@/components/Navbar";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
 interface HomeCompanyOverviewProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function HomeCompanyOverview({
@@ -149,14 +150,13 @@ export default function HomeCompanyOverview({
                 collaborations.
               </p>
 
-              <button
-                type="button"
-                onClick={() => onOpenModal("enquire")}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-[11px] font-bold tracking-[0.12em] uppercase shadow-[0_4px_16px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all cursor-pointer"
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-[11px] font-bold tracking-[0.12em] uppercase shadow-[0_4px_16px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all"
               >
                 <span>Connect With Us Anytime</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#0d121c]" />
-              </button>
+              </Link>
             </div>
 
             {/* Bottom Micro-Stats Row */}

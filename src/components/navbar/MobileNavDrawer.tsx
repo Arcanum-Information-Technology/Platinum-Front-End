@@ -7,7 +7,7 @@ import { NAV_ITEMS, type ModalMode } from "./navData";
 interface MobileNavDrawerProps {
   isNavActive: (label: string, href: string) => boolean;
   onClose: () => void;
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function MobileNavDrawer({
@@ -36,17 +36,14 @@ export default function MobileNavDrawer({
           );
         })}
       </div>
-      <button
-        type="button"
-        onClick={() => {
-          onClose();
-          onOpenModal("enquire");
-        }}
+      <Link
+        href="/contact-us"
+        onClick={onClose}
         className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold"
       >
         <span>Enquire Now</span>
         <ArrowRight className="w-3.5 h-3.5" />
-      </button>
+      </Link>
     </div>
   );
 }

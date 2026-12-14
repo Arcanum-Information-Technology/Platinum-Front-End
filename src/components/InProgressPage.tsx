@@ -87,14 +87,13 @@ export default function InProgressPage({
               <span>Back to Home</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setModalMode("enquire")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all cursor-pointer"
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all"
             >
               <span>Enquire Now</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-            </button>
+            </Link>
           </div>
         </FadeIn>
       </section>

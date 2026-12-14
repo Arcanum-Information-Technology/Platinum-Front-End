@@ -1,13 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import type { ModalMode } from "@/components/Navbar";
 import { SlideIn } from "@/components/home/MotionPrimitives";
-
-interface AboutOperationalExcellenceProps {
-  onOpenModal: (mode: ModalMode) => void;
-}
 
 const STANDARDS_INDEX = [
   { label: "Quality Food", value: 89 },
@@ -15,9 +11,7 @@ const STANDARDS_INDEX = [
   { label: "Trusted Consumer", value: 98 },
 ];
 
-export default function AboutOperationalExcellence({
-  onOpenModal,
-}: AboutOperationalExcellenceProps) {
+export default function AboutOperationalExcellence() {
   return (
     <section className="relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -46,14 +40,13 @@ export default function AboutOperationalExcellence({
               long-term profitability across every hospitality venture we lead.
             </p>
 
-            <button
-              type="button"
-              onClick={() => onOpenModal("enquire")}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all cursor-pointer"
+            <Link
+              href="/franchise"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all"
             >
               <span>Partner With Us</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-            </button>
+            </Link>
           </SlideIn>
 
           {/* Right: Operational Standards Index */}

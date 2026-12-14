@@ -24,7 +24,7 @@ export default function AboutUsPage() {
       <AboutPageBanner />
       <AboutLeadershipHeritage />
       <AboutStory />
-      <AboutOperationalExcellence onOpenModal={setModalMode} />
+      <AboutOperationalExcellence />
       <AboutTimeline />
 
       <VisionMissionApproach />

@@ -1,16 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import { MotionConfig, motion } from "framer-motion";
-import Navbar, { type ModalMode } from "@/components/Navbar";
-import ActionModal from "@/components/ActionModal";
+import Navbar from "@/components/Navbar";
 import BrandsPortfolioSection from "@/components/brands/BrandsPortfolioSection";
 import AboutFooter from "@/components/about-us/AboutFooter";
 
 export default function BrandsPage() {
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
@@ -52,7 +48,7 @@ export default function BrandsPage() {
             />
           </svg>
 
-          <Navbar onOpenModal={setModalMode} />
+          <Navbar />
 
           <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
             <motion.div
@@ -93,8 +89,7 @@ export default function BrandsPage() {
 
         <BrandsPortfolioSection />
 
-        <AboutFooter onOpenModal={setModalMode} />
-        <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
+        <AboutFooter />
       </div>
     </MotionConfig>
   );

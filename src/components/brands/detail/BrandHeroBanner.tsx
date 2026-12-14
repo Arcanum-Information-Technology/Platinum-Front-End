@@ -4,18 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
-import Navbar, { type ModalMode } from "@/components/Navbar";
+import Navbar from "@/components/Navbar";
 
 interface BrandHeroBannerProps {
   name: string;
   category: string;
-  onOpenModal: (mode: ModalMode) => void;
 }
 
 export default function BrandHeroBanner({
   name,
   category,
-  onOpenModal,
 }: BrandHeroBannerProps) {
   return (
     <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
@@ -32,7 +30,7 @@ export default function BrandHeroBanner({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,99,0.14),_transparent_65%)]"
       />
-      <Navbar onOpenModal={onOpenModal} />
+      <Navbar />
 
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
         <motion.div

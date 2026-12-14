@@ -1,12 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 import HomeBrandsBar from "@/components/home/HomeBrandsBar";
 
 interface HomeHeroProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function HomeHero({ onOpenModal }: HomeHeroProps) {
@@ -189,16 +190,15 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
             </motion.a>
 
-            <motion.button
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              type="button"
-              onClick={() => onOpenModal("catering")}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0C111B]/55 border border-[#d4af63]/50 backdrop-blur-sm text-slate-100 text-xs font-medium tracking-wide hover:border-[#f5da93] hover:bg-[#d4af63]/15 transition-all cursor-pointer"
-            >
-              <span>Our Catering Services</span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#e4ba64]" />
-            </motion.button>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                href="/catering"
+                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0C111B]/55 border border-[#d4af63]/50 backdrop-blur-sm text-slate-100 text-xs font-medium tracking-wide hover:border-[#f5da93] hover:bg-[#d4af63]/15 transition-all"
+              >
+                <span>Our Catering Services</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#e4ba64]" />
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
       </div>

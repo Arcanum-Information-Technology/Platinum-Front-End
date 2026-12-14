@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2, UtensilsCrossed } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
 interface HomeCateringSectionProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 const CATERING_HIGHLIGHTS = [
@@ -83,15 +84,14 @@ export default function HomeCateringSection({
               ))}
             </ul>
 
-            <button
-              type="button"
-              onClick={() => onOpenModal("catering")}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all cursor-pointer"
+            <Link
+              href="/catering"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
             >
               <UtensilsCrossed className="w-3.5 h-3.5 text-[#0d121c]" />
               <span>Request Catering Proposal</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-            </button>
+            </Link>
           </div>
         </SlideIn>
       </div>

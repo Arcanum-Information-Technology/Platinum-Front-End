@@ -22,7 +22,7 @@ export {
 };
 
 interface NavbarProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function Navbar({ onOpenModal }: NavbarProps) {
@@ -93,8 +93,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                     href="/brands"
                     onClick={() => setBrandsOpen(false)}
                     className={`relative flex items-center gap-1 py-1.5 transition-colors ${isActive
-                        ? "text-[#e6c27a]"
-                        : "text-slate-200/90 hover:text-[#f5da93]"
+                      ? "text-[#e6c27a]"
+                      : "text-slate-200/90 hover:text-[#f5da93]"
                       }`}
                   >
                     <span>Brands</span>
@@ -135,8 +135,8 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                 key={label}
                 href={href}
                 className={`relative py-1.5 transition-colors ${isActive
-                    ? "text-[#e6c27a]"
-                    : "text-slate-200/90 hover:text-[#f5da93]"
+                  ? "text-[#e6c27a]"
+                  : "text-slate-200/90 hover:text-[#f5da93]"
                   }`}
               >
                 {label}
@@ -153,14 +153,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
         {/* Right CTA Button */}
         <div className="hidden md:flex items-center shrink-0">
-          <button
-            type="button"
-            onClick={() => onOpenModal("enquire")}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_4px_20px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all cursor-pointer"
+          <Link
+            href="/contact-us"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_4px_20px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
           >
             <span>Enquire Now</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-          </button>
+          </Link>
         </div>
 
         {/* Mobile Hamburger */}
