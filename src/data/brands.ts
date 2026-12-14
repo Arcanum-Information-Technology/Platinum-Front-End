@@ -114,6 +114,22 @@ export const BRANDS_DATA: BrandItem[] = [
     photo: "/images/brand-otantik.jpg",
     logo: "/images/brand-otantik-logo.jpg",
     href: "https://otantik.ae/",
+    conceptProfile: {
+      eyebrow: "Concept Profile • Otantik Café",
+      heading: "Authentic Turkish Flavors. Timeless Hospitality.",
+      paragraphs: [
+        "Otantik Café & Restaurant brings the essence of traditional Turkish dining to the Middle East. Known for its warm hospitality, artisanal recipes, and culturally inspired interiors, the brand delivers an immersive culinary experience rooted in authenticity and quality.",
+      ],
+      governanceTitle: "Hospitality Management Governance",
+      governanceBody:
+        "Managed under Platinum Hospitality Management, Otantik reflects operational excellence and scalable brand growth.",
+      features: [
+        "Traditional Turkish Dining & Handcrafted Mezzes",
+        "Warm Culturally Inspired Ottoman Interiors",
+        "Charcoal Grilled Kebabs & Artisanal Pide",
+        "Managed Under Platinum Hospitality Governance",
+      ],
+    },
     shortDescription:
       "Authentic charcoal grilled kebabs, rich mezze platters, freshly baked flatbreads, and ambient shisha terrace.",
     description:
@@ -166,6 +182,22 @@ export const BRANDS_DATA: BrandItem[] = [
     photo: "/images/brand-chinese.jpg",
     logo: "/images/brand-chinese-logo.jpg",
     href: "https://chineseconnection.ae/",
+    conceptProfile: {
+      eyebrow: "Concept Profile • Chinese Connection",
+      heading: "Bold Asian Flavors. Modern Dining Energy.",
+      paragraphs: [
+        "Chinese Connection is a contemporary Asian dining concept that brings together authentic Chinese flavors and modern lifestyle hospitality. Designed to cater to today's urban diners, the brand blends vibrant interiors, fast-casual service, and a diverse menu inspired by traditional Chinese cuisine.",
+      ],
+      governanceTitle: "Hospitality Management Governance",
+      governanceBody:
+        "Managed under Platinum Hospitality Management, Chinese Connection operates on standardized systems, ensuring consistent food quality, operational efficiency, and scalable growth potential across locations. The concept appeals to families, young professionals, and casual dining audiences seeking flavorful experiences in a dynamic setting.",
+      features: [
+        "Steamed Bamboo Dim Sum & Handmade Dumplings",
+        "Sizzling High-Flame Wok Specialties & Noodles",
+        "Vibrant Contemporary Pan-Asian Ambience",
+        "Scalable Operations Managed by Platinum Hospitality",
+      ],
+    },
     shortDescription:
       "Sensory Asian gastronomy, steaming bamboo dim sum baskets, sizzling wok beef, and dramatic dining halls.",
     description:
