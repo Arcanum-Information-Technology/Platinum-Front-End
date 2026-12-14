@@ -17,17 +17,17 @@ export default function BrandsPage() {
         {/* Top Hero Banner */}
         <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
           <Image
-            src="/images/about-philosophy-bg.jpg"
+            src="/images/brands-hero-bg.jpg"
             alt=""
             fill
             priority
             unoptimized
             aria-hidden="true"
-            className="pointer-events-none object-cover object-center opacity-40"
+            className="pointer-events-none object-cover object-center opacity-70"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C111B]/80 via-[#0C111B]/75 to-[#0C111B]/95"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0C111B]/70 via-[#0C111B]/55 to-[#0C111B]/85"
           />
 
           {/* Delicate sweeping gold curves */}

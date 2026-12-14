@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${playfair.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-full bg-[#FAF6EE] text-[#1A1D24] font-sans selection:bg-[#d4af63]/30 selection:text-[#1A1D24]">
         <SmoothScroll />

@@ -43,6 +43,7 @@ export default function BrandDetailView({ brand }: { brand: BrandItem }) {
       <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         {/* Top Hero Banner */}
         <section className="relative w-full bg-[#0C111B] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 overflow-hidden">
+          <Image src='/images/brands-hero-bg.jpg' alt="" fill priority unoptimized aria-hidden='true' className="pointer-events-none object-cover oject-center opacity-70" />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,99,0.14),_transparent_65%)]"

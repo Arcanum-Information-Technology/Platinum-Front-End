@@ -31,8 +31,8 @@ export default function BrandsPortfolioSection({
     activeFilter === "All Brands"
       ? BRANDS_DATA
       : BRANDS_DATA.filter((brand) =>
-          brand.filterGroups.includes(activeFilter)
-        );
+        brand.filterGroups.includes(activeFilter)
+      );
 
   return (
     <>
@@ -63,11 +63,10 @@ export default function BrandsPortfolioSection({
                   key={tab}
                   type="button"
                   onClick={() => setActiveFilter(tab)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
-                    isActive
-                      ? "bg-[#12151C] text-white shadow-sm"
-                      : "bg-white text-[#4A4F5A] border border-[#C9A45C]/35 hover:border-[#9A6F21] hover:text-[#1A1D24]"
-                  }`}
+                  className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${isActive
+                    ? "bg-[#12151C] text-white shadow-sm"
+                    : "bg-white text-[#4A4F5A] border border-[#C9A45C]/35 hover:border-[#9A6F21] hover:text-[#1A1D24]"
+                    }`}
                 >
                   {tab}
                 </button>
@@ -150,16 +149,16 @@ export default function BrandsPortfolioSection({
       {/* Bottom Dark CTA Banner — Grow With Us */}
       <section className="relative w-full overflow-hidden bg-[#0C111B] text-white py-14 sm:py-16 border-t border-[#C9A45C]/30">
         <Image
-          src="/images/about-philosophy-bg.jpg"
+          src="/images/brands-hero-bg.jpg"
           alt=""
           fill
           unoptimized
           aria-hidden="true"
-          className="pointer-events-none object-cover object-center opacity-45"
+          className="pointer-events-none object-cover object-center opacity-65"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0E14]/95 via-[#0B0E14]/80 to-[#0B0E14]/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0E14]/92 via-[#0B0E14]/70 to-[#0B0E14]/40"
         />
 
         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
