@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 import { FadeIn } from "@/components/home/MotionPrimitives";
@@ -75,17 +76,31 @@ export default function BrandsPortfolioSection({
           </div>
 
           {/* All Brands Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBrands.map((brand) => {
-              const brandNumber = String(
-                BRANDS_DATA.findIndex((b) => b.slug === brand.slug) + 1
-              ).padStart(2, "0");
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <AnimatePresence mode="popLayout">
+              {filteredBrands.map((brand, idx) => {
+                const brandNumber = String(
+                  BRANDS_DATA.findIndex((b) => b.slug === brand.slug) + 1
+                ).padStart(2, "0");
 
-              return (
-                <div
-                  key={brand.slug}
-                  className="group rounded-2xl border border-[#C9A45C]/30 bg-white overflow-hidden shadow-sm hover:border-[#B38728]/75 hover:shadow-md transition-all flex flex-col"
-                >
+                return (
+                  <motion.div
+                    key={brand.slug}
+                    layout
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    whileHover={{ y: -4 }}
+                    transition={{
+                      duration: 0.4,
+                      delay: idx * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group rounded-2xl border border-[#C9A45C]/30 bg-white overflow-hidden shadow-sm hover:border-[#B38728]/75 hover:shadow-md transition-colors flex flex-col"
+                  >
                   {/* Top Photo with Editorial Number + Overlaid Category & Title */}
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B0D12]">
                     <Image
@@ -139,10 +154,11 @@ export default function BrandsPortfolioSection({
                       </Link>
                     </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                </motion.div>
+                );
+              })}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 
@@ -161,7 +177,7 @@ export default function BrandsPortfolioSection({
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B0E14]/92 via-[#0B0E14]/70 to-[#0B0E14]/40"
         />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <FadeIn className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
             <div className="flex items-center gap-3 mb-2.5">
               <span className="w-7 h-px bg-[#d4af63]/80" />
@@ -178,15 +194,17 @@ export default function BrandsPortfolioSection({
             </p>
           </div>
 
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => onOpenModal("enquire")}
             className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.32)] hover:brightness-105 transition-all cursor-pointer self-start md:self-auto shrink-0"
           >
             <span>Let&apos;s Connect</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
-          </button>
-        </div>
+          </motion.button>
+        </FadeIn>
       </section>
     </>
   );
