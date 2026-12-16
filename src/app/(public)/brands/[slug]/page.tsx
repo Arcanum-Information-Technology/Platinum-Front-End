@@ -1,10 +1,6 @@
 import { notFound } from "next/navigation";
 import BrandDetailView from "@/components/brands/BrandDetailView";
-import { BRANDS_DATA, getBrandBySlug } from "@/data/brands";
-
-export function generateStaticParams() {
-  return BRANDS_DATA.map((brand) => ({ slug: brand.slug }));
-}
+import { fetchBrandBySlug } from "@/lib/api";
 
 export default async function BrandDetailPage({
   params,
@@ -12,7 +8,7 @@ export default async function BrandDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const brand = getBrandBySlug(slug);
+  const brand = await fetchBrandBySlug(slug);
 
   if (!brand) {
     notFound();

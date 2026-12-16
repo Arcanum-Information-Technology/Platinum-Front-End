@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import { createInquiryApi } from "@/lib/api";
 
 const BRAND_OPTIONS = [
   "1. Shakespeare Middle East",
@@ -12,11 +13,41 @@ const BRAND_OPTIONS = [
 ];
 
 export default function FranchiseApplicationSection() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [selectedBrand, setSelectedBrand] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      await createInquiryApi({
+        type: "franchise",
+        name,
+        email,
+        phone,
+        subject: `Franchise Inquiry — ${selectedBrand}`,
+        message,
+        meta: selectedBrand,
+      });
+      setName("");
+      setPhone("");
+      setEmail("");
+      setSelectedBrand("");
+      setMessage("");
+      setSubmitted(true);
+    } catch {
+      setError("Could not submit application right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -63,6 +94,12 @@ export default function FranchiseApplicationSection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {error && (
+                <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                  {error}
+                </p>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-[10.5px] font-semibold tracking-wider uppercase text-[#4A4F5A] mb-1.5">
@@ -71,6 +108,8 @@ export default function FranchiseApplicationSection() {
                   <input
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="Your Full Name"
                     className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]"
                   />
@@ -82,6 +121,8 @@ export default function FranchiseApplicationSection() {
                   <input
                     required
                     type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     placeholder="+971 50 XXX XXXX"
                     className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]"
                   />
@@ -96,6 +137,8 @@ export default function FranchiseApplicationSection() {
                   <input
                     required
                     type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
                     className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]"
                   />
@@ -106,7 +149,8 @@ export default function FranchiseApplicationSection() {
                   </label>
                   <select
                     required
-                    defaultValue=""
+                    value={selectedBrand}
+                    onChange={(e) => setSelectedBrand(e.target.value)}
                     className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] focus:outline-none focus:border-[#9A6F21]"
                   >
                     <option value="" disabled>
@@ -128,6 +172,8 @@ export default function FranchiseApplicationSection() {
                 <textarea
                   required
                   rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share your target city, venue size, investment timeline, and hospitality background..."
                   className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]"
                 />
@@ -135,9 +181,10 @@ export default function FranchiseApplicationSection() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                disabled={submitting}
+                className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Submit Franchise Application</span>
+                <span>{submitting ? "Submitting..." : "Submit Franchise Application"}</span>
                 <ArrowRight className="w-4 h-4 text-[#0d121c]" />
               </button>
             </form>

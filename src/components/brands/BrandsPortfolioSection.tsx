@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
-import { BRANDS_DATA, type BrandFilterGroup } from "@/data/brands";
+import {
+  BRANDS_DATA,
+  type BrandFilterGroup,
+  type BrandItem,
+} from "@/data/brands";
+import { fetchBrands } from "@/lib/api";
 
 const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
   "All Brands",
@@ -17,14 +22,19 @@ const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
 ];
 
 export default function BrandsPortfolioSection() {
+  const [brands, setBrands] = useState<BrandItem[]>(BRANDS_DATA);
   const [activeFilter, setActiveFilter] = useState<
     "All Brands" | BrandFilterGroup
   >("All Brands");
 
+  useEffect(() => {
+    fetchBrands().then(setBrands);
+  }, []);
+
   const filteredBrands =
     activeFilter === "All Brands"
-      ? BRANDS_DATA
-      : BRANDS_DATA.filter((brand) =>
+      ? brands
+      : brands.filter((brand) =>
           brand.filterGroups.includes(activeFilter)
         );
 

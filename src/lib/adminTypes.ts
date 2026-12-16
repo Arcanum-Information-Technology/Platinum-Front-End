@@ -1,0 +1,77 @@
+export type BookingStatus = "pending" | "confirmed" | "cancelled";
+
+export interface AdminBooking {
+  id: string;
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  brandName: string;
+  brandSlug: string;
+  date: string;
+  time: string;
+  partySize: number;
+  status: BookingStatus;
+  specialRequest?: string;
+  createdAt: string;
+}
+
+export type InquiryType = "franchise" | "catering" | "contact";
+export type InquiryStatus = "new" | "in_review" | "responded";
+
+export interface AdminInquiry {
+  id: string;
+  type: InquiryType;
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  message: string;
+  meta: string;
+  status: InquiryStatus;
+  createdAt: string;
+}
+
+export interface CorporateProfile {
+  isLiveAcceptingBookings: boolean;
+  telephone: string;
+  conciergeEmail: string;
+  streetAddress: string;
+  city: string;
+  stateRegion: string;
+  postalCode: string;
+  country: string;
+  latitude: string;
+  longitude: string;
+  priceRange: string;
+  cuisineType: string;
+  tagline: string;
+}
+
+export const EMPTY_CORPORATE_PROFILE: CorporateProfile = {
+  isLiveAcceptingBookings: true,
+  telephone: "",
+  conciergeEmail: "",
+  streetAddress: "",
+  city: "",
+  stateRegion: "",
+  postalCode: "",
+  country: "",
+  latitude: "",
+  longitude: "",
+  priceRange: "",
+  cuisineType: "",
+  tagline: "",
+};
+
+export type PageStatus = "published" | "draft";
+
+export interface CmsPage {
+  id: number;
+  title: string;
+  slug: string;
+  template: string;
+  sectionsCount: number;
+  status: PageStatus;
+  isSystem: boolean;
+  updatedAt?: string;
+}

@@ -3,16 +3,47 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
+import { createInquiryApi } from "@/lib/api";
 
 const INPUT_CLASS =
   "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]";
 
 export default function ContactFormCard() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      await createInquiryApi({
+        type: "contact",
+        name,
+        email,
+        phone,
+        subject,
+        message: message || "(No additional message)",
+        meta: "Contact Page",
+      });
+      setName("");
+      setEmail("");
+      setSubject("");
+      setPhone("");
+      setMessage("");
+      setSubmitted(true);
+    } catch {
+      setError("Could not send message right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -51,6 +82,12 @@ export default function ContactFormCard() {
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
+              {error && (
+                <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                  {error}
+                </p>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[10.5px] font-semibold tracking-wider uppercase text-[#4A4F5A] mb-1.5">
@@ -59,6 +96,8 @@ export default function ContactFormCard() {
                   <input
                     required
                     type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
                     placeholder="Your Full Name"
                     className={INPUT_CLASS}
                   />
@@ -70,6 +109,8 @@ export default function ContactFormCard() {
                   <input
                     required
                     type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@company.com"
                     className={INPUT_CLASS}
                   />
@@ -84,6 +125,8 @@ export default function ContactFormCard() {
                   <input
                     required
                     type="text"
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
                     placeholder="Partnership / Enquiry Subject"
                     className={INPUT_CLASS}
                   />
@@ -94,6 +137,8 @@ export default function ContactFormCard() {
                   </label>
                   <input
                     type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
                     placeholder="+971 50 XXX XXXX"
                     className={INPUT_CLASS}
                   />
@@ -106,6 +151,8 @@ export default function ContactFormCard() {
                 </label>
                 <textarea
                   rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your inquiry or partnership vision..."
                   className={INPUT_CLASS}
                 />
@@ -113,9 +160,10 @@ export default function ContactFormCard() {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                disabled={submitting}
+                className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Send Message</span>
+                <span>{submitting ? "Sending..." : "Send Message"}</span>
                 <ArrowRight className="w-4 h-4 text-[#0d121c]" />
               </button>
             </form>
