@@ -38,11 +38,11 @@ export default function HomeBookingSection({
         </FadeIn>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-7">
-          <OpeningHoursCard />
+          <OpeningHoursCard hours={content.openingHours} />
           <BookingFormCard />
         </div>
 
-        <ConciergeBar />
+        <ConciergeBar content={content} />
       </div>
     </section>
   );

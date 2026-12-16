@@ -64,6 +64,14 @@ export interface HomePageContent {
     titleStart: string;
     titleHighlight: string;
     description: string;
+    formTitle: string;
+    formSubtitle: string;
+    openingHours: Array<{ day: string; hours: string }>;
+    conciergeEyebrow: string;
+    conciergeTitle: string;
+    conciergePhone: string;
+    conciergeEmail: string;
+    conciergeRegion: string;
   };
   newsletter: {
     badge: string;
@@ -149,6 +157,23 @@ export const DEFAULT_HOME_CONTENT: HomePageContent = {
     titleHighlight: "In Online",
     description:
       "Reserve your table across any of our signature venues in Dubai and Abu Dhabi.",
+    formTitle: "Book Your Table",
+    formSubtitle:
+      "Instant reservation inquiry. Our host team will confirm your seating within 30 minutes.",
+    openingHours: [
+      { day: "Monday", hours: "09:00 AM - 07:00 PM" },
+      { day: "Tuesday", hours: "10:00 AM - 08:00 PM" },
+      { day: "Wednesday", hours: "11:00 AM - 08:00 PM" },
+      { day: "Thursday", hours: "11:00 AM - 09:00 PM" },
+      { day: "Friday", hours: "01:00 PM - 09:00 PM" },
+      { day: "Saturday", hours: "09:00 AM - 11:00 PM" },
+      { day: "Sunday", hours: "01:00 PM - 07:00 PM" },
+    ],
+    conciergeEyebrow: "Direct Concierge Service",
+    conciergeTitle: "Dedicated Hospitality Assistance",
+    conciergePhone: "02-555-6900",
+    conciergeEmail: "info@platinumhospitality.ae",
+    conciergeRegion: "United Arab Emirates",
   },
   newsletter: {
     badge: "Newsletter",
@@ -177,7 +202,14 @@ export function mergeHomeContent(
     },
     philosophy: { ...DEFAULT_HOME_CONTENT.philosophy, ...partial.philosophy },
     contact: { ...DEFAULT_HOME_CONTENT.contact, ...partial.contact },
-    booking: { ...DEFAULT_HOME_CONTENT.booking, ...partial.booking },
+    booking: {
+      ...DEFAULT_HOME_CONTENT.booking,
+      ...partial.booking,
+      openingHours:
+        partial.booking?.openingHours && partial.booking.openingHours.length > 0
+          ? partial.booking.openingHours
+          : DEFAULT_HOME_CONTENT.booking.openingHours,
+    },
     newsletter: { ...DEFAULT_HOME_CONTENT.newsletter, ...partial.newsletter },
   };
 }

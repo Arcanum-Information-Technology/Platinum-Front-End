@@ -2,8 +2,13 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
 
-export default function ConciergeBar() {
+export default function ConciergeBar({
+  content = DEFAULT_HOME_CONTENT.booking,
+}: {
+  content?: HomePageContent["booking"];
+}) {
   return (
     <FadeIn
       delay={0.12}
@@ -12,10 +17,10 @@ export default function ConciergeBar() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <p className="text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-1">
-            Direct Concierge Service
+            {content.conciergeEyebrow}
           </p>
           <h3 className="font-serif text-xl text-[#1A1D24]">
-            Dedicated Hospitality Assistance
+            {content.conciergeTitle}
           </h3>
         </div>
 
@@ -29,10 +34,10 @@ export default function ConciergeBar() {
                 Phone
               </p>
               <a
-                href="tel:02-555-6900"
+                href={`tel:${content.conciergePhone}`}
                 className="text-xs sm:text-sm font-medium text-[#1A1D24] hover:text-[#8A631D] transition-colors"
               >
-                02-555-6900
+                {content.conciergePhone}
               </a>
             </div>
           </div>
@@ -46,10 +51,10 @@ export default function ConciergeBar() {
                 Email
               </p>
               <a
-                href="mailto:info@platinumhospitality.ae"
+                href={`mailto:${content.conciergeEmail}`}
                 className="text-xs sm:text-sm font-medium text-[#1A1D24] hover:text-[#8A631D] transition-colors"
               >
-                info@platinumhospitality.ae
+                {content.conciergeEmail}
               </a>
             </div>
           </div>
@@ -63,7 +68,7 @@ export default function ConciergeBar() {
                 Region
               </p>
               <p className="text-xs sm:text-sm font-medium text-[#1A1D24]">
-                United Arab Emirates
+                {content.conciergeRegion}
               </p>
             </div>
           </div>

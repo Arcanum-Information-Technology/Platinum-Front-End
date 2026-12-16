@@ -2,18 +2,13 @@
 
 import { Clock } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
+import { DEFAULT_HOME_CONTENT } from "@/lib/homeContent";
 
-const OPENING_HOURS = [
-  { day: "Monday", hours: "09:00 AM - 07:00 PM" },
-  { day: "Tuesday", hours: "10:00 AM - 08:00 PM" },
-  { day: "Wednesday", hours: "11:00 AM - 08:00 PM" },
-  { day: "Thursday", hours: "11:00 AM - 09:00 PM" },
-  { day: "Friday", hours: "01:00 PM - 09:00 PM" },
-  { day: "Saturday", hours: "09:00 AM - 11:00 PM" },
-  { day: "Sunday", hours: "01:00 PM - 07:00 PM" },
-];
-
-export default function OpeningHoursCard() {
+export default function OpeningHoursCard({
+  hours = DEFAULT_HOME_CONTENT.booking.openingHours,
+}: {
+  hours?: Array<{ day: string; hours: string }>;
+}) {
   return (
     <SlideIn
       direction="left"
@@ -33,14 +28,14 @@ export default function OpeningHoursCard() {
         </div>
 
         <div className="divide-y divide-[#EFE6D5]">
-          {OPENING_HOURS.map(({ day, hours }) => (
+          {hours.map(({ day, hours: slot }) => (
             <div
               key={day}
               className="py-3.5 flex items-center justify-between gap-4 text-xs sm:text-[13px]"
             >
               <span className="font-medium text-[#1A1D24]">{day}</span>
               <span className="font-mono text-xs text-[#8A631D] font-medium">
-                {hours}
+                {slot}
               </span>
             </div>
           ))}

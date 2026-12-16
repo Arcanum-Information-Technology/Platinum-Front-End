@@ -465,10 +465,10 @@ export default function AdminHomePageEditor() {
           <div>
             <label className={labelClass}>Subtitle</label>
             <textarea
-              rows={2}
+              rows={4}
               value={content.platinumStandard.subtitle}
               onChange={(e) => updateSection("platinumStandard", "subtitle", e.target.value)}
-              className={inputClass}
+              className={`${inputClass} min-h-[110px] resize-y`}
             />
           </div>
         </section>
@@ -509,17 +509,17 @@ export default function AdminHomePageEditor() {
           <div>
             <label className={labelClass}>Subtitle</label>
             <textarea
-              rows={2}
+              rows={4}
               value={content.philosophy.subtitle}
               onChange={(e) => updateSection("philosophy", "subtitle", e.target.value)}
-              className={inputClass}
+              className={`${inputClass} min-h-[110px] resize-y`}
             />
           </div>
         </section>
       </div>
 
-      {/* 8. Contact, 9. Booking, 10. Newsletter */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      {/* 8. Contact, 10. Newsletter (2-col), 9. Reservations (Full Width) */}
+      <div className="grid gap-6 lg:grid-cols-2">
         <section className={cardClass}>
           <h2 className="text-lg font-bold text-gray-900 border-b border-[#EFEAE0] pb-3">
             8. Get In Touch
@@ -533,7 +533,7 @@ export default function AdminHomePageEditor() {
               className={inputClass}
             />
           </div>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelClass}>Title Start</label>
               <input
@@ -556,54 +556,10 @@ export default function AdminHomePageEditor() {
           <div>
             <label className={labelClass}>Description</label>
             <textarea
-              rows={2}
+              rows={4}
               value={content.contact.description}
               onChange={(e) => updateSection("contact", "description", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-        </section>
-
-        <section className={cardClass}>
-          <h2 className="text-lg font-bold text-gray-900 border-b border-[#EFEAE0] pb-3">
-            9. Online Reservations
-          </h2>
-          <div>
-            <label className={labelClass}>Badge</label>
-            <input
-              type="text"
-              value={content.booking.badge}
-              onChange={(e) => updateSection("booking", "badge", e.target.value)}
-              className={inputClass}
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div>
-              <label className={labelClass}>Title Start</label>
-              <input
-                type="text"
-                value={content.booking.titleStart}
-                onChange={(e) => updateSection("booking", "titleStart", e.target.value)}
-                className={inputClass}
-              />
-            </div>
-            <div>
-              <label className={labelClass}>Highlight</label>
-              <input
-                type="text"
-                value={content.booking.titleHighlight}
-                onChange={(e) => updateSection("booking", "titleHighlight", e.target.value)}
-                className={inputClass}
-              />
-            </div>
-          </div>
-          <div>
-            <label className={labelClass}>Description</label>
-            <textarea
-              rows={2}
-              value={content.booking.description}
-              onChange={(e) => updateSection("booking", "description", e.target.value)}
-              className={inputClass}
+              className={`${inputClass} min-h-[110px] resize-y`}
             />
           </div>
         </section>
@@ -633,14 +589,124 @@ export default function AdminHomePageEditor() {
           <div>
             <label className={labelClass}>Subtitle</label>
             <textarea
-              rows={2}
+              rows={4}
               value={content.newsletter.subtitle}
               onChange={(e) => updateSection("newsletter", "subtitle", e.target.value)}
-              className={inputClass}
+              className={`${inputClass} min-h-[110px] resize-y`}
             />
           </div>
         </section>
       </div>
+
+      {/* 9. Online Reservations, Hours & Concierge (Full Width) */}
+      <section className={cardClass}>
+        <h2 className="text-lg font-bold text-gray-900 border-b border-[#EFEAE0] pb-3">
+          9. Online Reservations, Hours &amp; Concierge
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label className={labelClass}>Badge</label>
+            <input
+              type="text"
+              value={content.booking.badge}
+              onChange={(e) => updateSection("booking", "badge", e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Title Start</label>
+            <input
+              type="text"
+              value={content.booking.titleStart}
+              onChange={(e) => updateSection("booking", "titleStart", e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass}>Highlight</label>
+            <input
+              type="text"
+              value={content.booking.titleHighlight}
+              onChange={(e) => updateSection("booking", "titleHighlight", e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div className="sm:col-span-3">
+            <label className={labelClass}>Description</label>
+            <textarea
+              rows={4}
+              value={content.booking.description}
+              onChange={(e) => updateSection("booking", "description", e.target.value)}
+              className={`${inputClass} min-h-[110px] resize-y`}
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-2 pt-3 border-t border-[#EFEAE0]">
+          <div className="space-y-2.5">
+            <p className={labelClass}>Opening Hours</p>
+            {content.booking.openingHours.map((item, idx) => (
+              <div key={item.day} className="grid grid-cols-5 gap-2 items-center">
+                <span className="col-span-2 text-xs font-semibold text-gray-700">
+                  {item.day}
+                </span>
+                <input
+                  type="text"
+                  value={item.hours}
+                  onChange={(e) => {
+                    const next = [...content.booking.openingHours];
+                    next[idx] = { ...item, hours: e.target.value };
+                    updateSection("booking", "openingHours", next);
+                  }}
+                  className="col-span-3 rounded-lg border border-gray-300 bg-[#FAF8F4] px-3 py-2 text-xs text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="space-y-3">
+            <p className={labelClass}>Direct Concierge Bar</p>
+            <div>
+              <label className={labelClass}>Concierge Title</label>
+              <input
+                type="text"
+                value={content.booking.conciergeTitle}
+                onChange={(e) => updateSection("booking", "conciergeTitle", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className={labelClass}>Phone</label>
+                <input
+                  type="text"
+                  value={content.booking.conciergePhone}
+                  onChange={(e) => updateSection("booking", "conciergePhone", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label className={labelClass}>Region</label>
+                <input
+                  type="text"
+                  value={content.booking.conciergeRegion}
+                  onChange={(e) => updateSection("booking", "conciergeRegion", e.target.value)}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+            <div>
+              <label className={labelClass}>Email</label>
+              <input
+                type="email"
+                value={content.booking.conciergeEmail}
+                onChange={(e) => updateSection("booking", "conciergeEmail", e.target.value)}
+                className={inputClass}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
     </form>
   );
 }
