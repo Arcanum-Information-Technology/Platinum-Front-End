@@ -4,7 +4,13 @@ import { useState, type FormEvent } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
-export default function HomeNewsletterSection() {
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
+export default function HomeNewsletterSection({
+  content = DEFAULT_HOME_CONTENT.newsletter,
+}: {
+  content?: HomePageContent["newsletter"];
+}) {
   const [subscribed, setSubscribed] = useState(false);
 
   const handleSubmit = (e: FormEvent) => {
@@ -22,16 +28,15 @@ export default function HomeNewsletterSection() {
           {/* Left: Badge, Heading & Subtitle */}
           <div className="max-w-lg">
             <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-              Newsletter
+              {content.badge}
             </span>
 
             <h2 className="font-serif font-bold text-2xl sm:text-3xl tracking-tight text-[#1A1D24] mb-2">
-              Subscribe Our Newsletter
+              {content.title}
             </h2>
 
             <p className="text-xs sm:text-sm text-[#4A4F5A] leading-relaxed">
-              Stay informed with insights, updates, and hospitality industry
-              news.
+              {content.subtitle}
             </p>
           </div>
 

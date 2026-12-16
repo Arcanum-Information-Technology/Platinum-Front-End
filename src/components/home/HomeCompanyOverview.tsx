@@ -13,12 +13,16 @@ import {
 import type { ModalMode } from "@/components/Navbar";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
 interface HomeCompanyOverviewProps {
   onOpenModal?: (mode: ModalMode) => void;
+  content?: HomePageContent["overview"];
 }
 
 export default function HomeCompanyOverview({
   onOpenModal,
+  content = DEFAULT_HOME_CONTENT.overview,
 }: HomeCompanyOverviewProps) {
 
   return (
@@ -93,23 +97,16 @@ export default function HomeCompanyOverview({
           {/* Right: Editorial Content */}
           <SlideIn direction="right" delay={0.1} className="lg:col-span-6">
             <span className="inline-block px-4 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-              Company Overview
+              {content.badge}
             </span>
 
             <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-[#1A1D24] mb-4">
-              Platinum <span className="text-gold-dark">Hospitality</span>
-              <span className="block text-gold-dark">Management</span>
+              {content.titleStart} <span className="text-gold-dark">{content.titleHighlight}</span>
+              <span className="block text-gold-dark">{content.titleLine2}</span>
             </h2>
 
             <p className="text-sm text-[#4A4F5A] leading-relaxed mb-6">
-              Platinum Hospitality Management is a UAE-based food and beverage
-              management company dedicated to creating, operating, and{" "}
-              <span className="font-semibold text-[#8A631D]">
-                elevating exceptional dining concepts.
-              </span>{" "}
-              As a trusted partner in the hospitality industry, we specialize in
-              delivering refined culinary experiences supported by strong
-              operational expertise and sustainable growth strategies.
+              {content.description}
             </p>
 
             {/* Quote Card */}
@@ -119,17 +116,14 @@ export default function HomeCompanyOverview({
                   <Quote className="w-3.5 h-3.5" />
                 </span>
                 <p className="text-xs sm:text-[13px] italic text-[#343942] leading-relaxed">
-                  &ldquo;Great hospitality is built on consistency, strong
-                  systems, and a clear long-term vision. Our focus is on
-                  creating brands that perform sustainably while delivering
-                  memorable guest experiences.&rdquo;
+                  &ldquo;{content.quote}&rdquo;
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#EFE6D5] text-[10.5px]">
                 <span className="font-semibold tracking-[0.12em] uppercase text-[#8A631D]">
-                  CEO &amp; Founder &bull; Platinum Hospitality
+                  {content.quoteAuthor}
                 </span>
-                <span className="text-[#6B717E]">Executive Leadership</span>
+                <span className="text-[#6B717E]">{content.quoteRole}</span>
               </div>
             </div>
 
@@ -140,14 +134,12 @@ export default function HomeCompanyOverview({
                   <ChefHat className="w-4 h-4" strokeWidth={1.6} />
                 </span>
                 <h3 className="font-serif font-semibold text-base text-[#1A1D24]">
-                  Business &amp; Partnership Inquiries
+                  {content.inquiryTitle}
                 </h3>
               </div>
 
               <p className="text-xs sm:text-[13px] text-[#4A4F5A] leading-relaxed mb-4">
-                Reach out to Platinum Hospitality Management for brand
-                partnerships, restaurant management solutions, and hospitality
-                collaborations.
+                {content.inquiryBody}
               </p>
 
               <Link

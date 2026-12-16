@@ -39,7 +39,13 @@ const PILLARS = [
   },
 ];
 
-export default function HomePlatinumStandard() {
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
+export default function HomePlatinumStandard({
+  content = DEFAULT_HOME_CONTENT.platinumStandard,
+}: {
+  content?: HomePageContent["platinumStandard"];
+}) {
   return (
     <section
       id="platinum-standard"
@@ -62,12 +68,12 @@ export default function HomePlatinumStandard() {
         {/* Centered Header */}
         <FadeIn className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#D4AF63]/45 bg-[#14161D]/75 backdrop-blur-md text-[10px] font-semibold tracking-[0.2em] uppercase text-[#E8C374] mb-5">
-            The Platinum Standard
+            {content.badge}
           </span>
 
           <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight text-[#FAF6EE] mb-3">
-            Why Platinum Hospitality
-            <span className="block text-gold-gradient">Management</span>
+            {content.titleLine1}
+            <span className="block text-gold-gradient">{content.titleLine2}</span>
           </h2>
 
           <span
@@ -76,8 +82,7 @@ export default function HomePlatinumStandard() {
           />
 
           <p className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed">
-            A trusted partner delivering excellence across every aspect of
-            hospitality management.
+            {content.subtitle}
           </p>
         </FadeIn>
 

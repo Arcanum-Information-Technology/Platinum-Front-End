@@ -6,11 +6,17 @@ import { ArrowRight } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
 import HomeBrandsBar from "@/components/home/HomeBrandsBar";
 
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
 interface HomeHeroProps {
   onOpenModal?: (mode: ModalMode) => void;
+  content?: HomePageContent["hero"];
 }
 
-export default function HomeHero({ onOpenModal }: HomeHeroProps) {
+export default function HomeHero({
+  onOpenModal,
+  content = DEFAULT_HOME_CONTENT.hero,
+}: HomeHeroProps) {
   return (
     <section className="relative min-h-[92svh] sm:min-h-screen w-full overflow-hidden bg-[#0B0D12] text-white flex flex-col justify-between">
       {/* Background Video + Atmospheric Vignettes */}
@@ -137,7 +143,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
           >
             <span className="w-9 h-px bg-[#d4af63]/80" />
             <span className="text-[10.5px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
-              UAE-Based F&amp;B Management
+              {content.eyebrow}
             </span>
           </motion.div>
 
@@ -149,7 +155,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
                 transition={{ duration: 1.65, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-[#f6f1e7]"
               >
-                Your Strategic Partner
+                {content.titleLine1}
               </motion.span>
             </span>
             <span className="block overflow-hidden">
@@ -159,7 +165,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
                 transition={{ duration: 1.65, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 className="block text-gold-gradient pb-1"
               >
-                in Culinary Excellence
+                {content.titleLine2}
               </motion.span>
             </span>
           </h1>
@@ -170,8 +176,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
             transition={{ duration: 1.6, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-lg mb-8"
           >
-            We refine, optimize, and elevate food &amp; beverage businesses
-            through quality, operational expertise, and sustainable growth.
+            {content.subtitle}
           </motion.p>
 
           <motion.div
@@ -186,7 +191,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
               href="#our-brands"
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_26px_rgba(228,186,100,0.32)] hover:brightness-105 transition-all"
             >
-              <span>Explore Our Brands</span>
+              <span>{content.primaryCta}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
             </motion.a>
 
@@ -195,7 +200,7 @@ export default function HomeHero({ onOpenModal }: HomeHeroProps) {
                 href="/catering"
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0C111B]/55 border border-[#d4af63]/50 backdrop-blur-sm text-slate-100 text-xs font-medium tracking-wide hover:border-[#f5da93] hover:bg-[#d4af63]/15 transition-all"
               >
-                <span>Our Catering Services</span>
+                <span>{content.secondaryCta}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#e4ba64]" />
               </Link>
             </motion.div>

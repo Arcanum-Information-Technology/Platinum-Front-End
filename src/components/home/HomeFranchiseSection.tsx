@@ -47,9 +47,12 @@ const FRANCHISE_ECOSYSTEM = [
   },
 ];
 
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
 export default function HomeFranchiseSection({
   onOpenModal,
-}: HomeFranchiseSectionProps) {
+  content = DEFAULT_HOME_CONTENT.franchise,
+}: HomeFranchiseSectionProps & { content?: HomePageContent["franchise"] }) {
   return (
     <section
       id="franchise"
@@ -70,16 +73,16 @@ export default function HomeFranchiseSection({
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <FadeIn className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-            Partnership Ecosystem
+            {content.badge}
           </span>
 
           <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-2">
-            Your Franchise Journey{" "}
-            <span className="text-gold-dark">Starts Here</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8A631D] mb-3">
-            Comprehensive Support. Proven Systems.
+            {content.subEyebrow}
           </p>
 
           <span
@@ -88,9 +91,7 @@ export default function HomeFranchiseSection({
           />
 
           <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed">
-            Platinum Hospitality Management provides end-to-end franchise
-            support — from concept setup and operational training to marketing
-            strategy and long-term business growth.
+            {content.description}
           </p>
         </FadeIn>
 

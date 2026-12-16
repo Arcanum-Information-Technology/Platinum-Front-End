@@ -5,7 +5,13 @@ import BookingFormCard from "./booking/BookingFormCard";
 import ConciergeBar from "./booking/ConciergeBar";
 import OpeningHoursCard from "./booking/OpeningHoursCard";
 
-export default function HomeBookingSection() {
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
+export default function HomeBookingSection({
+  content = DEFAULT_HOME_CONTENT.booking,
+}: {
+  content?: HomePageContent["booking"];
+}) {
   return (
     <section
       id="reservations"
@@ -14,11 +20,11 @@ export default function HomeBookingSection() {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <FadeIn className="text-center max-w-2xl mx-auto mb-12">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-5">
-            Hospitality Hours &amp; Reservations
+            {content.badge}
           </span>
 
           <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-3">
-            Booking Table <span className="text-gold-dark">In Online</span>
+            {content.titleStart} <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <span
@@ -27,8 +33,7 @@ export default function HomeBookingSection() {
           />
 
           <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed">
-            Reserve your table across any of our signature venues in Dubai and
-            Abu Dhabi.
+            {content.description}
           </p>
         </FadeIn>
 

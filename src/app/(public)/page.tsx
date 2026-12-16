@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import AboutFooter from "@/components/about-us/AboutFooter";
 import HomeHero from "@/components/home/HomeHero";
@@ -12,21 +13,37 @@ import HomePhilosophySection from "@/components/home/HomePhilosophySection";
 import HomeContactSection from "@/components/home/HomeContactSection";
 import HomeBookingSection from "@/components/home/HomeBookingSection";
 import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
+import { fetchPageBySlug } from "@/lib/api";
+import {
+  DEFAULT_HOME_CONTENT,
+  mergeHomeContent,
+  type HomePageContent,
+} from "@/lib/homeContent";
 
 export default function Home() {
+  const [content, setContent] = useState<HomePageContent>(DEFAULT_HOME_CONTENT);
+
+  useEffect(() => {
+    fetchPageBySlug("/").then((page) => {
+      if (page?.sections) {
+        setContent(mergeHomeContent(page.sections));
+      }
+    });
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
-        <HomeHero />
-        <HomeCompanyOverview />
-        <HomeBrandsShowcase />
-        <HomeCateringSection />
-        <HomeFranchiseSection />
-        <HomePlatinumStandard />
-        <HomePhilosophySection />
-        <HomeContactSection />
-        <HomeBookingSection />
-        <HomeNewsletterSection />
+        <HomeHero content={content.hero} />
+        <HomeCompanyOverview content={content.overview} />
+        <HomeBrandsShowcase content={content.brandsShowcase} />
+        <HomeCateringSection content={content.catering} />
+        <HomeFranchiseSection content={content.franchise} />
+        <HomePlatinumStandard content={content.platinumStandard} />
+        <HomePhilosophySection content={content.philosophy} />
+        <HomeContactSection content={content.contact} />
+        <HomeBookingSection content={content.booking} />
+        <HomeNewsletterSection content={content.newsletter} />
         <AboutFooter />
       </main>
     </MotionConfig>

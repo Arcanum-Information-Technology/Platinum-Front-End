@@ -313,22 +313,43 @@ export default function AdminPagesBuilderPage() {
                         >
                           <Eye className="h-4 w-4" />
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(page)}
-                          className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1] cursor-pointer"
-                          title="Configure sections"
-                        >
-                          <LayoutGrid className="h-4 w-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(page)}
-                          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
-                          title="Edit page"
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </button>
+                        {page.slug === "/" ? (
+                          <>
+                            <Link
+                              href="/admin/pages/home"
+                              className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1]"
+                              title="Edit Home sections"
+                            >
+                              <LayoutGrid className="h-4 w-4" />
+                            </Link>
+                            <Link
+                              href="/admin/pages/home"
+                              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                              title="Edit Home content"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </Link>
+                          </>
+                        ) : (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(page)}
+                              className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1] cursor-pointer"
+                              title="Configure sections"
+                            >
+                              <LayoutGrid className="h-4 w-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(page)}
+                              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+                              title="Edit page"
+                            >
+                              <Pencil className="h-4 w-4" />
+                            </button>
+                          </>
+                        )}
                         <button
                           type="button"
                           onClick={() => handleDuplicate(page)}

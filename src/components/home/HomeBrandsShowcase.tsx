@@ -17,8 +17,13 @@ import { FEATURED_BRANDS } from "./brands-showcase/brandsData";
 import FeaturedBrandCard from "./brands-showcase/FeaturedBrandCard";
 import MobileBrandsStrip from "./brands-showcase/MobileBrandsStrip";
 import SemiCircleCard from "./brands-showcase/SemiCircleCard";
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
 
-export default function HomeBrandsShowcase() {
+export default function HomeBrandsShowcase({
+  content = DEFAULT_HOME_CONTENT.brandsShowcase,
+}: {
+  content?: HomePageContent["brandsShowcase"];
+}) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -111,16 +116,15 @@ export default function HomeBrandsShowcase() {
             <div>
               <span className="inline-flex items-center gap-2.5 px-4 py-1 rounded-full border border-[#C99A3D]/40 bg-[#FFF9F0]/90 shadow-[0_2px_12px_rgba(156,112,36,0.08)] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9C7024] mb-2">
                 <span className="w-3.5 h-px bg-[#C99A3D]" />
-                Our Portfolio
+                {content.badge}
                 <span className="w-3.5 h-px bg-[#C99A3D]" />
               </span>
               <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight text-[#0C0C10]">
-                A Diverse Family of{" "}
-                <span className="gold-text">Culinary Brands</span>
+                {content.titleStart}{" "}
+                <span className="gold-text">{content.titleHighlight}</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#5E584E] mt-1">
-                From signature kitchens to beloved dining spots, explore our
-                family of brands.
+                {content.subtitle}
               </p>
             </div>
 

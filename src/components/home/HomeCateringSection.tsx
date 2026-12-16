@@ -16,9 +16,12 @@ const CATERING_HIGHLIGHTS = [
   "Full-Service Culinary & Hospitality Staffing",
 ];
 
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
 export default function HomeCateringSection({
   onOpenModal,
-}: HomeCateringSectionProps) {
+  content = DEFAULT_HOME_CONTENT.catering,
+}: HomeCateringSectionProps & { content?: HomePageContent["catering"] }) {
   return (
     <section
       id="catering"
@@ -53,23 +56,21 @@ export default function HomeCateringSection({
             <div className="flex items-center gap-3.5 mb-4">
               <span className="w-8 h-px bg-[#B38728]" />
               <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
-                Catering &amp; Events
+                {content.eyebrow}
               </span>
             </div>
 
             <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight mb-5">
               <span className="block text-[#1A1D24]">
-                Bespoke Culinary Craft
+                {content.titleLine1}
               </span>
               <span className="block text-gold-dark">
-                For Every Occasion.
+                {content.titleLine2}
               </span>
             </h2>
 
             <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed mb-6">
-              From executive summits to grand private celebrations across the
-              UAE, our catering division delivers curated menus, seamless
-              logistics, and white-glove service.
+              {content.description}
             </p>
 
             <ul className="space-y-3 mb-8">

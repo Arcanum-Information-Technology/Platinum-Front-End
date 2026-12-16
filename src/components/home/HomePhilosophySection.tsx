@@ -3,7 +3,13 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
-export default function HomePhilosophySection() {
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
+export default function HomePhilosophySection({
+  content = DEFAULT_HOME_CONTENT.philosophy,
+}: {
+  content?: HomePageContent["philosophy"];
+}) {
   return (
     <section
       id="core-philosophy"
@@ -28,17 +34,16 @@ export default function HomePhilosophySection() {
       <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
         <FadeIn>
           <span className="inline-block px-5 py-1.5 rounded-full border border-[#C99A3D]/45 bg-[#FFF9F0]/90 shadow-[0_2px_12px_rgba(156,112,36,0.08)] text-[10px] font-semibold tracking-[0.22em] uppercase text-[#9C7024] mb-5">
-            Our Core Philosophy
+            {content.badge}
           </span>
 
           <h2 className="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#1A1D24] mb-3.5">
-            Where Expertise Meets{" "}
-            <span className="gold-text">Excellence.</span>
+            {content.titleStart}{" "}
+            <span className="gold-text">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-[15px] text-[#4A453D] leading-relaxed max-w-2xl mx-auto mb-10 sm:mb-12">
-            We don&apos;t just support F&amp;B businesses — we refine, optimize,
-            and elevate them.
+            {content.subtitle}
           </p>
         </FadeIn>
 

@@ -257,6 +257,19 @@ export async function fetchPages(): Promise<CmsPage[]> {
   }
 }
 
+export async function fetchPageBySlug(slug: string): Promise<CmsPage | null> {
+  try {
+    const res = await fetch(
+      `${API_URL}/api/pages/by-slug?slug=${encodeURIComponent(slug)}`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    return (await res.json()) as CmsPage;
+  } catch {
+    return null;
+  }
+}
+
 export async function createPageApi(payload: {
   title: string;
   slug: string;

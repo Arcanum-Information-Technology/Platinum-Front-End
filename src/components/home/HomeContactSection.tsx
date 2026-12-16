@@ -5,12 +5,16 @@ import { ArrowRight, Clock, Mail, MapPin } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
+import { DEFAULT_HOME_CONTENT, type HomePageContent } from "@/lib/homeContent";
+
 interface HomeContactSectionProps {
   onOpenModal?: (mode: ModalMode) => void;
+  content?: HomePageContent["contact"];
 }
 
 export default function HomeContactSection({
   onOpenModal,
+  content = DEFAULT_HOME_CONTENT.contact,
 }: HomeContactSectionProps) {
   return (
     <section
@@ -23,18 +27,17 @@ export default function HomeContactSection({
             <div className="flex items-center gap-3.5 mb-3">
               <span className="w-8 h-px bg-[#B38728]" />
               <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
-                Get In Touch
+                {content.eyebrow}
               </span>
             </div>
 
             <h2 className="font-serif font-normal text-3xl sm:text-4xl tracking-tight mb-3">
-              <span className="text-[#1A1D24]">Ready to Elevate </span>
-              <span className="text-gold-dark">Your F&amp;B Vision?</span>
+              <span className="text-[#1A1D24]">{content.titleStart} </span>
+              <span className="text-gold-dark">{content.titleHighlight}</span>
             </h2>
 
             <p className="text-sm text-[#4A4F5A] leading-relaxed mb-6">
-              Connect with our UAE management, catering, and franchise advisory
-              team to discuss your next culinary venture.
+              {content.description}
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#2C313A]">
