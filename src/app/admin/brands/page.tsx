@@ -173,27 +173,43 @@ export default function AdminBrandsPage() {
           {filteredBrands.map((brand) => (
           <div
             key={brand.slug}
-            className="group flex flex-col justify-between rounded-2xl border border-[#E6DFD3] bg-white p-5 shadow-2xs hover:border-[#C99A3D]/60 transition-all"
+            className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#E6DFD3] bg-white shadow-2xs hover:border-[#C99A3D]/60 transition-all"
           >
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <span className="inline-block rounded-md bg-[#FAF2E1] border border-[#C99A3D]/30 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#855D19]">
-                    {brand.category}
-                  </span>
-                  <h2 className="mt-2 text-lg font-bold text-gray-900">
-                    {brand.name}
-                  </h2>
+            {/* Brand Image Banner */}
+            <div className="relative h-44 w-full bg-stone-100 overflow-hidden">
+              <img
+                src={brand.photo}
+                alt={brand.name}
+                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              {brand.logo && (
+                <div className="absolute bottom-3 left-3 h-10 w-10 overflow-hidden rounded-lg border border-white/80 bg-white shadow-md">
+                  <img
+                    src={brand.logo}
+                    alt={`${brand.name} logo`}
+                    className="h-full w-full object-cover"
+                  />
                 </div>
+              )}
+              <Link
+                href={`/brands/${brand.slug}`}
+                target="_blank"
+                className="absolute top-3 right-3 rounded-lg border border-white/60 bg-white/90 p-1.5 text-stone-700 hover:text-[#9C7024] shadow-xs transition-colors"
+                title="View public brand page"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            </div>
 
-                <Link
-                  href={brand.href}
-                  target="_blank"
-                  className="rounded-lg border border-stone-200 p-1.5 text-stone-400 hover:border-[#C99A3D]/60 hover:text-[#9C7024] transition-colors"
-                  title="View public brand page"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </Link>
+            <div className="flex flex-1 flex-col justify-between p-5">
+            <div>
+              <div>
+                <span className="inline-block rounded-md bg-[#FAF2E1] border border-[#C99A3D]/30 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#855D19]">
+                  {brand.category}
+                </span>
+                <h2 className="mt-2 text-lg font-bold text-gray-900">
+                  {brand.name}
+                </h2>
               </div>
 
               <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-gray-600">
@@ -236,6 +252,7 @@ export default function AdminBrandsPage() {
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
+            </div>
             </div>
           </div>
         ))}
