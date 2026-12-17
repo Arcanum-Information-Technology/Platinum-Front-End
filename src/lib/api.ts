@@ -67,6 +67,20 @@ export async function updateBrandApi(
   return (await res.json()) as BrandItem;
 }
 
+export async function createBrandApi(payload: BrandItem): Promise<BrandItem> {
+  const res = await fetch(`${API_URL}/api/brands`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to create brand");
+  }
+  return (await res.json()) as BrandItem;
+}
+
 export async function fetchCorporateProfile(): Promise<CorporateProfile | null> {
   try {
     const res = await fetch(`${API_URL}/api/corporate`, { cache: "no-store" });

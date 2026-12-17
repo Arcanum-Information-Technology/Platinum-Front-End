@@ -42,10 +42,26 @@ const CONTACT_STATUS_OPTIONS: Array<{ value: InquiryStatus; label: string }> = [
   { value: "archived", label: "Archived" },
 ];
 
-function getStatusOptions(type: InquiryType) {
-  if (type === "franchise") return FRANCHISE_STAGE_OPTIONS;
-  if (type === "contact") return CONTACT_STATUS_OPTIONS;
-  return GENERAL_STATUS_OPTIONS;
+function getStatusOptions(type: InquiryType, currentStatus?: InquiryStatus) {
+  const base =
+    type === "franchise"
+      ? FRANCHISE_STAGE_OPTIONS
+      : type === "contact"
+      ? CONTACT_STATUS_OPTIONS
+      : GENERAL_STATUS_OPTIONS;
+
+  if (currentStatus && !base.some((o) => o.value === currentStatus)) {
+    return [
+      ...base,
+      {
+        value: currentStatus,
+        label: currentStatus
+          .replace("_", " ")
+          .replace(/\b\w/g, (c) => c.toUpperCase()),
+      },
+    ];
+  }
+  return base;
 }
 
 function InquiriesContent() {
@@ -286,7 +302,7 @@ function InquiriesContent() {
                         }
                         className="rounded-lg border border-gray-300 bg-[#FAF8F4] px-2.5 py-1.5 text-xs font-semibold text-gray-800 outline-none focus:border-[#C99A3D] focus:bg-white cursor-pointer"
                       >
-                        {getStatusOptions(inq.type).map((opt) => (
+                        {getStatusOptions(inq.type, inq.status).map((opt) => (
                           <option key={opt.value} value={opt.value}>
                             {opt.label}
                           </option>

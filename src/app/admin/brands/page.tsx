@@ -115,14 +115,13 @@ export default function AdminBrandsPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => brands[0] && openEditor(brands[0])}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#C99A3D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9C7024] transition-colors cursor-pointer shadow-2xs"
+        <Link
+          href="/admin/brands/new"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#C99A3D] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#9C7024] transition-colors shadow-2xs"
         >
           <Plus className="h-3.5 w-3.5" />
           Add New Brand
-        </button>
+        </Link>
       </div>
 
       {/* Search & Filter Bar */}
