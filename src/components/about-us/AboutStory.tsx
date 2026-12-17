@@ -4,7 +4,13 @@ import Image from "next/image";
 import { Leaf } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
-export default function AboutStory() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function AboutStory({
+  content = DEFAULT_ABOUT_CONTENT.story,
+}: {
+  content?: AboutPageContent["story"];
+}) {
   return (
     <section
       id="our-story"
@@ -39,30 +45,25 @@ export default function AboutStory() {
             <div className="flex items-center gap-3.5 mb-4">
               <span className="w-8 h-px bg-[#B38728]" />
               <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
-                Who We Are
+                {content.eyebrow}
               </span>
             </div>
 
             <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight mb-5">
               <span className="block text-[#1A1D24]">
-                More Than Hospitality.
+                {content.titleLine1}
               </span>
-              <span className="block text-gold-dark">We Build Brands.</span>
+              <span className="block text-gold-dark">{content.titleLine2}</span>
             </h2>
 
             <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed mb-8">
-              Platinum Hospitality is a UAE-based F&amp;B management company
-              powering successful brands like Shakespeare, Otantik Cafe &amp;
-              Restaurant, Chinese Connection, Gibran &amp; Co, Istanbul
-              Tantouni, Shawarma King, and BOGO. With decades of experience, we
-              deliver tailored strategies that enhance quality, streamline
-              efficiency, and drive sustainable growth.
+              {content.description}
             </p>
 
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#C9A45C]/45 bg-white shadow-sm">
               <Leaf className="w-3.5 h-3.5 text-[#9A6F21]" strokeWidth={1.6} />
               <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#8A631D]">
-                UAE-Based F&amp;B Management
+                {content.pillText}
               </span>
             </div>
           </div>

@@ -1,12 +1,37 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { MotionConfig, motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import BrandsPortfolioSection from "@/components/brands/BrandsPortfolioSection";
 import AboutFooter from "@/components/about-us/AboutFooter";
+import { fetchPageBySlug } from "@/lib/api";
+import {
+  DEFAULT_BRANDS_PAGE_CONTENT,
+  type BrandsPageContent,
+} from "@/lib/subpageContent";
 
 export default function BrandsPage() {
+  const [content, setContent] = useState<BrandsPageContent>(
+    DEFAULT_BRANDS_PAGE_CONTENT
+  );
+
+  useEffect(() => {
+    fetchPageBySlug("/brands").then((page) => {
+      const sec = page?.sections as Partial<BrandsPageContent> | undefined;
+      if (sec) {
+        setContent({
+          hero: { ...DEFAULT_BRANDS_PAGE_CONTENT.hero, ...sec.hero },
+          portfolio: {
+            ...DEFAULT_BRANDS_PAGE_CONTENT.portfolio,
+            ...sec.portfolio,
+          },
+        });
+      }
+    });
+  }, []);
+  const { hero, portfolio } = content;
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
@@ -59,7 +84,7 @@ export default function BrandsPage() {
             >
               <span className="w-8 h-px bg-[#d4af63]/75" />
               <span className="text-[10.5px] font-medium tracking-[0.24em] uppercase text-[#e6cf9f]">
-                Our Portfolio
+                {hero.eyebrow}
               </span>
               <span className="w-8 h-px bg-[#d4af63]/75" />
             </motion.div>
@@ -70,8 +95,8 @@ export default function BrandsPage() {
               transition={{ duration: 1.05, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] tracking-tight leading-[1.1] mb-4"
             >
-              <span className="text-[#f6f1e7]">Our </span>
-              <span className="text-gold-gradient">Brands</span>
+              <span className="text-[#f6f1e7]">{hero.titleStart} </span>
+              <span className="text-gold-gradient">{hero.titleHighlight}</span>
             </motion.h1>
 
             <motion.p
@@ -80,14 +105,12 @@ export default function BrandsPage() {
               transition={{ duration: 1.0, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto"
             >
-              Distinctive hospitality concepts united by operational expertise,
-              culinary authenticity, and sustainable long-term growth across the
-              UAE.
+              {hero.subtitle}
             </motion.p>
           </div>
         </section>
 
-        <BrandsPortfolioSection />
+        <BrandsPortfolioSection content={portfolio} />
 
         <AboutFooter />
       </div>

@@ -118,7 +118,7 @@ export default function AdminSidebar({
   return (
     <>
       {/* Desktop Fixed Sidebar */}
-      <aside className="hidden lg:block lg:w-64 lg:shrink-0">
+      <aside className="hidden lg:block lg:w-72 lg:shrink-0">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -129,7 +129,7 @@ export default function AdminSidebar({
             className="fixed inset-0 bg-stone-900/40 backdrop-blur-xs"
             onClick={onCloseMobile}
           />
-          <div className="relative z-10 w-68 max-w-[85vw] h-full shadow-xl">
+          <div className="relative z-10 w-72 max-w-[85vw] h-full shadow-xl">
             {sidebarContent}
           </div>
         </div>

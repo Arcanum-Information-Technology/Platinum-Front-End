@@ -12,6 +12,10 @@ import {
   type BrandItem,
 } from "@/data/brands";
 import { fetchBrands } from "@/lib/api";
+import {
+  DEFAULT_BRANDS_PAGE_CONTENT,
+  type BrandsPageContent,
+} from "@/lib/subpageContent";
 
 const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
   "All Brands",
@@ -21,7 +25,11 @@ const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
   "International Cuisine",
 ];
 
-export default function BrandsPortfolioSection() {
+export default function BrandsPortfolioSection({
+  content = DEFAULT_BRANDS_PAGE_CONTENT.portfolio,
+}: {
+  content?: BrandsPageContent["portfolio"];
+}) {
   const [brands, setBrands] = useState<BrandItem[]>(BRANDS_DATA);
   const [activeFilter, setActiveFilter] = useState<
     "All Brands" | BrandFilterGroup
@@ -60,16 +68,15 @@ export default function BrandsPortfolioSection() {
             <div className="flex items-center justify-center gap-4 mb-2.5">
               <span className="h-px w-16 sm:w-28 bg-gradient-to-r from-transparent to-[#C9A45C]/60" />
               <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#9A6F21]">
-                Our Portfolio
+                {content.eyebrow}
               </span>
               <span className="h-px w-16 sm:w-28 bg-gradient-to-l from-transparent to-[#C9A45C]/60" />
             </div>
             <h2 className="font-serif font-normal text-2xl sm:text-3xl lg:text-[36px] tracking-tight text-[#1A1D24] mb-2">
-              A Collection of Distinctive Experiences
+              {content.title}
             </h2>
             <p className="text-xs sm:text-sm text-[#4A4F5A] leading-relaxed">
-              From timeless cafés to contemporary dining destinations, explore
-              our diverse hospitality concepts.
+              {content.subtitle}
             </p>
           </FadeIn>
 

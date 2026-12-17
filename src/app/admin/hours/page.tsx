@@ -32,7 +32,9 @@ export default function AdminHoursPage() {
     if (!pageId) return;
     setSaving(true);
     try {
-      await updatePageApi(pageId, { sections: content });
+      await updatePageApi(pageId, {
+        sections: content as unknown as Record<string, unknown>,
+      });
       setSavedToast(true);
       setTimeout(() => setSavedToast(false), 3000);
     } finally {

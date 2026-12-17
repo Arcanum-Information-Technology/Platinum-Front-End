@@ -26,7 +26,7 @@ export default function Home() {
   useEffect(() => {
     fetchPageBySlug("/").then((page) => {
       if (page?.sections) {
-        setContent(mergeHomeContent(page.sections));
+        setContent(mergeHomeContent(page.sections as Partial<HomePageContent>));
       }
     });
   }, []);

@@ -244,16 +244,29 @@ export async function deleteInquiryApi(code: string): Promise<void> {
   if (!res.ok) throw new Error("Failed to delete inquiry");
 }
 
+const DEFAULT_CMS_PAGES: CmsPage[] = [
+  { id: 1, title: "Home", slug: "/", template: "Home", sectionsCount: 8, status: "published", isSystem: true },
+  { id: 2, title: "About Us", slug: "/about-us", template: "About", sectionsCount: 7, status: "published", isSystem: true },
+  { id: 3, title: "Brands", slug: "/brands", template: "Brands", sectionsCount: 4, status: "published", isSystem: true },
+  { id: 4, title: "Franchise", slug: "/franchise", template: "Franchise", sectionsCount: 3, status: "published", isSystem: true },
+  { id: 5, title: "Contact Us", slug: "/contact-us", template: "Contact", sectionsCount: 2, status: "published", isSystem: true },
+  { id: 6, title: "Catering", slug: "/catering", template: "Catering", sectionsCount: 3, status: "published", isSystem: true },
+  { id: 7, title: "Shakespeare Middle East", slug: "/brands/shakespeare", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 8, title: "Otantik Café & Restaurant", slug: "/brands/otantik", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 9, title: "Chinese Connection", slug: "/brands/chinese-connection", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+];
+
 export async function fetchPages(): Promise<CmsPage[]> {
   try {
     const res = await fetch(`${API_URL}/api/pages`, {
       cache: "no-store",
       credentials: "include",
     });
-    if (!res.ok) return [];
-    return (await res.json()) as CmsPage[];
+    if (!res.ok) return DEFAULT_CMS_PAGES;
+    const rows = (await res.json()) as CmsPage[];
+    return rows.length > 0 ? rows : DEFAULT_CMS_PAGES;
   } catch {
-    return [];
+    return DEFAULT_CMS_PAGES;
   }
 }
 

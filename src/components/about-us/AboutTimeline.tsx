@@ -33,7 +33,13 @@ const MILESTONES = [
   },
 ];
 
-export default function AboutTimeline() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function AboutTimeline({
+  content = DEFAULT_ABOUT_CONTENT.timeline,
+}: {
+  content?: AboutPageContent["timeline"];
+}) {
   return (
     <section className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -41,24 +47,23 @@ export default function AboutTimeline() {
           <div className="flex items-center justify-center gap-3.5 mb-3">
             <span className="w-8 h-px bg-[#B38728]" />
             <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#8A631D]">
-              Our Historical Trajectory
+              {content.eyebrow}
             </span>
             <span className="w-8 h-px bg-[#B38728]" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight mb-3">
-            <span className="text-[#1A1D24]">Milestones That </span>
-            <span className="text-gold-dark">Define Us</span>
+            <span className="text-[#1A1D24]">{content.titleStart} </span>
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed">
-            From artisanal beginnings to regional multi-brand hospitality
-            leadership.
+            {content.subtitle}
           </p>
         </FadeIn>
 
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {MILESTONES.map((item) => (
+          {content.milestones.map((item) => (
             <StaggerCard
               key={item.year}
               className="rounded-2xl border border-[#C9A45C]/35 bg-white p-6 shadow-sm hover:border-[#B38728]/70 transition-colors flex flex-col"

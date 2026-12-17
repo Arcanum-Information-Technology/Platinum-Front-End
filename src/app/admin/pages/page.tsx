@@ -32,6 +32,17 @@ const TEMPLATE_OPTIONS = [
   "Landing",
 ];
 
+function getPageEditorHref(slug: string): string | null {
+  if (slug === "/") return "/admin/pages/home";
+  if (slug === "/about-us") return "/admin/pages/about-us";
+  if (slug === "/brands") return "/admin/pages/brands";
+  if (slug === "/franchise") return "/admin/pages/franchise";
+  if (slug === "/contact-us") return "/admin/pages/contact-us";
+  if (slug === "/catering") return "/admin/pages/catering";
+  if (slug.startsWith("/brands/")) return slug.replace("/brands/", "/admin/brands/");
+  return null;
+}
+
 export default function AdminPagesBuilderPage() {
   const [pages, setPages] = useState<CmsPage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -170,23 +181,20 @@ export default function AdminPagesBuilderPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#855D19]">
-            Website CMS
-          </p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
             Pages &amp; Page Builder
           </h1>
           <p className="mt-1 text-sm text-gray-600">
-            Manage CMS pages, custom landing pages, and section layouts.
+            Manage CMS pages, custom landing pages, and section layouts
           </p>
         </div>
 
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 rounded-xl bg-[#C99A3D] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#9C7024] transition-colors cursor-pointer shadow-2xs"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#D4AF37] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-gray-950 hover:bg-[#C99A3D] hover:text-white transition-colors cursor-pointer shadow-xs"
         >
           <Plus className="h-4 w-4" />
           Create New Page
@@ -313,43 +321,46 @@ export default function AdminPagesBuilderPage() {
                         >
                           <Eye className="h-4 w-4" />
                         </Link>
-                        {page.slug === "/" ? (
-                          <>
-                            <Link
-                              href="/admin/pages/home"
-                              className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1]"
-                              title="Edit Home sections"
-                            >
-                              <LayoutGrid className="h-4 w-4" />
-                            </Link>
-                            <Link
-                              href="/admin/pages/home"
-                              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-                              title="Edit Home content"
-                            >
-                              <Pencil className="h-4 w-4" />
-                            </Link>
-                          </>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => openEditModal(page)}
-                              className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1] cursor-pointer"
-                              title="Configure sections"
-                            >
-                              <LayoutGrid className="h-4 w-4" />
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => openEditModal(page)}
-                              className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
-                              title="Edit page"
-                            >
-                              <Pencil className="h-4 w-4" />
-                            </button>
-                          </>
-                        )}
+                        {(() => {
+                          const editorHref = getPageEditorHref(page.slug);
+                          return editorHref ? (
+                            <>
+                              <Link
+                                href={editorHref}
+                                className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1]"
+                                title={`Edit ${page.title} sections`}
+                              >
+                                <LayoutGrid className="h-4 w-4" />
+                              </Link>
+                              <Link
+                                href={editorHref}
+                                className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                                title={`Edit ${page.title} content`}
+                              >
+                                <Pencil className="h-4 w-4" />
+                              </Link>
+                            </>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(page)}
+                                className="rounded-lg p-1.5 text-[#855D19] hover:bg-[#FAF2E1] cursor-pointer"
+                                title="Configure sections"
+                              >
+                                <LayoutGrid className="h-4 w-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => openEditModal(page)}
+                                className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
+                                title="Edit page"
+                              >
+                                <Pencil className="h-4 w-4" />
+                              </button>
+                            </>
+                          );
+                        })()}
                         <button
                           type="button"
                           onClick={() => handleDuplicate(page)}

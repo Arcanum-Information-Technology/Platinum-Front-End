@@ -235,14 +235,13 @@ export default function AdminBrandsPage() {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => openEditor(brand)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-[#1A1D24] hover:border-[#C99A3D] hover:text-[#9C7024] transition-colors cursor-pointer"
+                <Link
+                  href={`/admin/brands/${brand.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-[#FAF8F4] px-3 py-1.5 text-xs font-medium text-[#1A1D24] hover:border-[#C99A3D] hover:text-[#9C7024] transition-colors"
                 >
                   <Pencil className="h-3 w-3" />
                   Edit
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={() => handleDeleteBrand(brand.slug)}

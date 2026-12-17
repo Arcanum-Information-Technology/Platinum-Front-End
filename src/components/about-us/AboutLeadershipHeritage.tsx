@@ -3,7 +3,13 @@
 import Image from "next/image";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
-export default function AboutLeadershipHeritage() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function AboutLeadershipHeritage({
+  content = DEFAULT_ABOUT_CONTENT.leadershipHeritage,
+}: {
+  content?: AboutPageContent["leadershipHeritage"];
+}) {
   return (
     <section className="relative w-full overflow-hidden bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <Image
@@ -23,20 +29,15 @@ export default function AboutLeadershipHeritage() {
           {/* Left: Leadership Heritage & Executive Vision */}
           <SlideIn direction="left" className="lg:col-span-6">
             <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-white text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-              Leadership Heritage
+              {content.badge}
             </span>
 
             <h2 className="font-serif font-bold text-2xl sm:text-3xl lg:text-[34px] leading-[1.15] tracking-tight text-[#1A1D24] mb-4">
-              Platinum Hospitality Management
+              {content.title}
             </h2>
 
             <p className="text-xs sm:text-sm text-[#4A4F5A] leading-relaxed mb-7">
-              Platinum Hospitality Management is a UAE-based food and beverage
-              management company dedicated to creating, operating, and elevating
-              exceptional dining concepts. As a trusted partner in the
-              hospitality industry, we specialize in delivering refined culinary
-              experiences supported by strong operational expertise and
-              sustainable growth strategies.
+              {content.description}
             </p>
 
             {/* Executive Vision Card */}
@@ -47,18 +48,16 @@ export default function AboutLeadershipHeritage() {
                 </div>
                 <div>
                   <p className="font-serif text-sm font-semibold text-[#1A1D24]">
-                    Executive Vision
+                    {content.visionTitle}
                   </p>
                   <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#8A631D] mt-0.5">
-                    CEO &amp; Founder Platinum Hospitality
+                    {content.visionAuthor}
                   </p>
                 </div>
               </div>
 
               <blockquote className="border-l-2 border-[#B38728] pl-3.5 italic text-xs sm:text-[13px] text-[#343942] leading-relaxed">
-                &ldquo;We believe hospitality goes beyond food. It&apos;s about
-                consistency, experience, and long-term value — delivered through
-                thoughtful management and refined execution.&rdquo;
+                &ldquo;{content.quote}&rdquo;
               </blockquote>
             </div>
           </SlideIn>
@@ -80,8 +79,7 @@ export default function AboutLeadershipHeritage() {
                 />
                 <div className="absolute inset-x-3 bottom-3 rounded-xl bg-[#121620]/85 backdrop-blur-md border border-white/15 px-4 py-2.5">
                   <p className="font-serif text-xs text-[#FAF6EE]">
-                    Artisanal Panini with spinach leaves, tomatoes &amp; melted
-                    cheese
+                    {content.imageCaption}
                   </p>
                 </div>
               </div>

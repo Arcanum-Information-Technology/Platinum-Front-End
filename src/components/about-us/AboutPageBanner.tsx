@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
-export default function AboutPageBanner() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function AboutPageBanner({
+  content = DEFAULT_ABOUT_CONTENT.banner,
+}: {
+  content?: AboutPageContent["banner"];
+}) {
   return (
     <section className="relative w-full bg-[#FAF6EE] py-14 sm:py-18 border-t border-[#C9A45C]/25">
       <FadeIn className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10 text-center">
@@ -24,20 +30,19 @@ export default function AboutPageBanner() {
         {/* Pill Badge */}
         <div className="mb-5">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D]">
-            Our Identity &amp; Purpose
+            {content.badge}
           </span>
         </div>
 
         {/* Headline */}
         <h2 className="font-serif font-bold text-3xl sm:text-5xl leading-[1.1] tracking-tight text-[#1A1D24] mb-4">
-          About Platinum Hospitality
-          <span className="block text-gold-dark">Management</span>
+          {content.titleLine1}
+          <span className="block text-gold-dark">{content.titleLine2}</span>
         </h2>
 
         {/* Subtitle */}
         <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed max-w-2xl mx-auto">
-          A premier UAE-based food and beverage management company dedicated to
-          creating, operating, and elevating exceptional dining concepts.
+          {content.subtitle}
         </p>
       </FadeIn>
     </section>

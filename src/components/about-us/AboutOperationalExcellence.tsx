@@ -11,7 +11,13 @@ const STANDARDS_INDEX = [
   { label: "Trusted Consumer", value: 98 },
 ];
 
-export default function AboutOperationalExcellence() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function AboutOperationalExcellence({
+  content = DEFAULT_ABOUT_CONTENT.operationalExcellence,
+}: {
+  content?: AboutPageContent["operationalExcellence"];
+}) {
   return (
     <section className="relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -21,30 +27,26 @@ export default function AboutOperationalExcellence() {
             <div className="flex items-center gap-3.5 mb-3">
               <span className="w-8 h-px bg-[#B38728]" />
               <span className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-                Decades of Hospitality Management Excellence
+                {content.eyebrow}
               </span>
             </div>
 
             <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] tracking-tight mb-5">
-              <span className="block text-[#1A1D24]">Strategic Expertise.</span>
+              <span className="block text-[#1A1D24]">{content.titleLine1}</span>
               <span className="block text-gold-dark">
-                Operational Precision.
+                {content.titleLine2}
               </span>
             </h2>
 
             <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed mb-8">
-              With decades of combined industry experience, Platinum Hospitality
-              Management specializes in building, managing, and scaling
-              high-performing food and beverage brands. From concept development
-              to daily operations, our team ensures consistency, efficiency, and
-              long-term profitability across every hospitality venture we lead.
+              {content.description}
             </p>
 
             <Link
               href="/franchise"
               className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all"
             >
-              <span>Partner With Us</span>
+              <span>{content.ctaText}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
             </Link>
           </SlideIn>
@@ -53,10 +55,10 @@ export default function AboutOperationalExcellence() {
           <SlideIn direction="right" delay={0.1} className="lg:col-span-5">
             <div className="rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-8 shadow-sm">
               <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#8A631D] mb-2">
-                Performance Benchmarks
+                {content.indexEyebrow}
               </p>
               <h3 className="font-serif text-2xl text-[#1A1D24] mb-6">
-                Operational Standards Index
+                {content.indexTitle}
               </h3>
 
               <div className="space-y-6">

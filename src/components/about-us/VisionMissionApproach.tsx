@@ -48,7 +48,27 @@ const APPROACH_ITEMS = [
   },
 ];
 
-export default function VisionMissionApproach() {
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
+
+export default function VisionMissionApproach({
+  content = DEFAULT_ABOUT_CONTENT.visionMission,
+}: {
+  content?: AboutPageContent["visionMission"];
+}) {
+  const visionMissionItems = [
+    {
+      eyebrow: "01 • VISION",
+      title: content.visionTitle,
+      description: content.visionDescription,
+      Icon: Eye,
+    },
+    {
+      eyebrow: "02 • MISSION",
+      title: content.missionTitle,
+      description: content.missionDescription,
+      Icon: Target,
+    },
+  ];
   return (
     <section className="relative w-full overflow-hidden border-t border-[#C9A45C]/30 bg-[#120F0B] py-16 sm:py-24 text-white">
       {/* Background Restaurant Interior Image */}
@@ -70,28 +90,23 @@ export default function VisionMissionApproach() {
         <FadeIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
           <div className="inline-flex items-center justify-center rounded-full border border-[#D4AF63]/45 bg-[#1B1712]/65 backdrop-blur-md px-4 py-1.5 mb-5">
             <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#E8C374]">
-              Philosophy &amp; Purpose
+              {content.badge}
             </span>
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[46px] tracking-tight leading-[1.12] mb-4">
-            <span className="text-[#FAF6EE]">Where Expertise </span>
-            <span className="text-gold-gradient">Meets Excellence.</span>
+            <span className="text-[#FAF6EE]">{content.titleStart} </span>
+            <span className="text-gold-gradient">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-[15px] text-white/85 leading-relaxed">
-            We don&apos;t just support F&amp;B businesses — we refine, optimize{" "}
-            <strong className="font-semibold text-white">
-              and elevate them.
-            </strong>{" "}
-            From high-quality culinary solutions to seamless management, we
-            ensure consistency, efficiency and profitability at every step.
+            {content.subtitle}
           </p>
         </FadeIn>
 
         {/* Vision & Mission Glass Cards */}
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {VISION_MISSION_ITEMS.map(({ eyebrow, title, description, Icon }) => (
+          {visionMissionItems.map(({ eyebrow, title, description, Icon }) => (
             <StaggerCard
               key={eyebrow}
               className="rounded-2xl border border-[#D4AF63]/35 bg-[#191510]/55 backdrop-blur-md px-6 py-7 sm:px-8 sm:py-8 shadow-[0_18px_50px_rgba(0,0,0,0.35)] flex items-center gap-5 sm:gap-6 hover:border-[#E8C374]/65 transition-colors"

@@ -4,12 +4,17 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import Navbar, { type ModalMode } from "@/components/Navbar";
+import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
 
 interface AboutHeroProps {
   onOpenModal: (mode: ModalMode) => void;
+  content?: AboutPageContent["hero"];
 }
 
-export default function AboutHero({ onOpenModal }: AboutHeroProps) {
+export default function AboutHero({
+  onOpenModal,
+  content = DEFAULT_ABOUT_CONTENT.hero,
+}: AboutHeroProps) {
   return (
     <section className="relative min-h-[600px] lg:min-h-[660px] w-full flex flex-col justify-between overflow-hidden bg-[#0C111B] text-white">
       {/* Hero Background Image & Vignettes */}
@@ -85,7 +90,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
           >
             <span className="w-9 h-px bg-[#d4af63]/80" />
             <span className="text-[11px] font-medium tracking-[0.26em] uppercase text-[#e6cf9f]">
-              Who We Are
+              {content.eyebrow}
             </span>
           </motion.div>
 
@@ -97,7 +102,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
               transition={{ duration: 1.4, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="block text-[#f6f1e7]"
             >
-              Where Expertise Meets
+              {content.titleLine1}
             </motion.span>
             <motion.span
               initial={{ opacity: 0, y: 32 }}
@@ -105,7 +110,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
               transition={{ duration: 1.4, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="block text-gold-gradient pb-1"
             >
-              Culinary Excellence
+              {content.titleLine2}
             </motion.span>
           </h1>
 
@@ -116,8 +121,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
             transition={{ duration: 1.3, delay: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="text-sm sm:text-[15px] text-slate-300/90 leading-relaxed max-w-md mb-8"
           >
-            A UAE-based F&amp;B management company powering distinctive brands
-            through quality, operational expertise and sustainable growth.
+            {content.subtitle}
           </motion.p>
 
           {/* Discover our story link */}
@@ -131,7 +135,7 @@ export default function AboutHero({ onOpenModal }: AboutHeroProps) {
             <span className="w-8 h-8 rounded-full border border-[#d4af63]/60 flex items-center justify-center group-hover:border-[#f5da93] group-hover:bg-[#d4af63]/10 transition-all">
               <ArrowDown className="w-3.5 h-3.5 text-[#e4ba64] group-hover:translate-y-0.5 transition-transform" />
             </span>
-            <span>Discover our story</span>
+            <span>{content.ctaText}</span>
           </motion.a>
         </div>
       </div>

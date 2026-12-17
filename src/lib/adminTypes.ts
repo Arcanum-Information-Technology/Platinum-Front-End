@@ -63,8 +63,6 @@ export const EMPTY_CORPORATE_PROFILE: CorporateProfile = {
   tagline: "",
 };
 
-import type { HomePageContent } from "./homeContent";
-
 export type PageStatus = "published" | "draft";
 
 export interface CmsPage {
@@ -73,7 +71,7 @@ export interface CmsPage {
   slug: string;
   template: string;
   sectionsCount: number;
-  sections?: Partial<HomePageContent>;
+  sections?: Record<string, unknown>;
   status: PageStatus;
   isSystem: boolean;
   updatedAt?: string;
