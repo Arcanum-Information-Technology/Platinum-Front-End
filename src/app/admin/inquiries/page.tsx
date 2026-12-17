@@ -248,10 +248,15 @@ function InquiriesContent() {
                   <Mail className="h-3.5 w-3.5" />
                   {selected.email}
                 </a>
-                <span className="inline-flex items-center gap-1.5">
-                  <Phone className="h-3.5 w-3.5 text-[#855D19]" />
-                  {selected.phone}
-                </span>
+                {selected.phone && (
+                  <a
+                    href={`tel:${selected.phone}`}
+                    className="inline-flex items-center gap-1.5 font-medium text-[#855D19] underline hover:text-[#9C7024]"
+                  >
+                    <Phone className="h-3.5 w-3.5" />
+                    {selected.phone}
+                  </a>
+                )}
               </div>
               {selected.meta && (
                 <p className="text-xs font-medium text-[#855D19]">

@@ -1,4 +1,9 @@
-export type BookingStatus = "pending" | "confirmed" | "cancelled";
+export type BookingStatus =
+  | "pending"
+  | "contacted"
+  | "confirmed"
+  | "completed"
+  | "cancelled";
 
 export interface AdminBooking {
   id: string;

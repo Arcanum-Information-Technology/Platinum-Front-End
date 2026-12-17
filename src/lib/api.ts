@@ -126,7 +126,7 @@ export async function fetchBookings(): Promise<AdminBooking[]> {
       partySize: r.partySize,
       status: r.status,
       specialRequest: r.specialRequest ?? undefined,
-      createdAt: new Date(r.createdAt).toLocaleDateString(),
+      createdAt: r.createdAt,
     }));
   } catch {
     return [];
