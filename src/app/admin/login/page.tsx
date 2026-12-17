@@ -2,14 +2,16 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
+import { CheckCircle2, Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { loginAdminApi } from "@/lib/api";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -18,10 +20,10 @@ export default function AdminLoginPage() {
     setLoading(true);
     try {
       await loginAdminApi(email, password);
-      router.replace("/admin");
+      setSuccess(true);
+      setTimeout(() => router.replace("/admin"), 800);
     } catch (err) {
       setError((err as Error).message || "Invalid credentials");
-    } finally {
       setLoading(false);
     }
   };
@@ -45,6 +47,12 @@ export default function AdminLoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          {success && (
+            <p className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+              Logged in successfully! Redirecting...
+            </p>
+          )}
           {error && (
             <p className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
               {error}
@@ -76,21 +84,33 @@ export default function AdminLoginPage() {
               <Lock className="h-4 w-4 text-gray-500 shrink-0" />
               <input
                 required
-                type="password"
+                type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full bg-transparent text-sm outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="text-gray-500 hover:text-gray-800 cursor-pointer shrink-0"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
           </div>
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || success}
             className="w-full rounded-xl bg-[#9C7024] py-3 text-sm font-semibold text-white hover:bg-[#825B1A] disabled:opacity-60 transition-colors cursor-pointer"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {success ? "Logged in!" : loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
       </div>

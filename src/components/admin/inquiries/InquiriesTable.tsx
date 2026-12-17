@@ -68,6 +68,8 @@ export function InquiriesTable({
                               inq.status === "approved" ||
                               inq.status === "resolved"
                             ? "bg-emerald-500"
+                            : inq.status === "declined"
+                            ? "bg-red-500"
                             : "bg-sky-500"
                         }`}
                       />
@@ -126,7 +128,11 @@ export function InquiriesTable({
                       onChange={(e) =>
                         onStatusChange(inq.id, e.target.value as InquiryStatus)
                       }
-                      className="rounded-lg border border-gray-300 bg-[#FAF8F4] px-2.5 py-1.5 text-xs font-semibold text-gray-800 outline-none focus:border-[#C99A3D] focus:bg-white cursor-pointer"
+                      className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold outline-none cursor-pointer ${
+                        inq.status === "declined"
+                          ? "border-red-300 bg-red-50 text-red-700 focus:border-red-500"
+                          : "border-gray-300 bg-[#FAF8F4] text-gray-800 focus:border-[#C99A3D] focus:bg-white"
+                      }`}
                     >
                       {getInquiryStatusOptions(inq.type, inq.status).map(
                         (opt) => (

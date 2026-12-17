@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -21,8 +22,11 @@ export default function AdminTopbar({
   onOpenMobileMenu,
 }: AdminTopbarProps) {
   const router = useRouter();
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
 
   const handleLogout = async () => {
+    setSigningOut(true);
     await logoutAdminApi();
     router.replace("/admin/login");
   };
@@ -30,7 +34,8 @@ export default function AdminTopbar({
   const initial = (user.name || user.email || "A").charAt(0).toUpperCase();
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E6DFD3] bg-white/90 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E6DFD3] bg-white/90 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -93,7 +98,7 @@ export default function AdminTopbar({
 
         <button
           type="button"
-          onClick={handleLogout}
+          onClick={() => setConfirmOpen(true)}
           title="Sign out"
           className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
         >
@@ -101,6 +106,46 @@ export default function AdminTopbar({
           <span className="hidden sm:inline">Sign Out</span>
         </button>
       </div>
-    </header>
+      </header>
+
+      {confirmOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-xs">
+          <div className="w-full max-w-sm rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-xl">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+                <LogOut className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="text-base font-bold text-gray-900">
+                  Sign Out
+                </h2>
+                <p className="text-xs text-gray-600">
+                  Would you like to log out of the admin panel?
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center justify-end gap-2.5">
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={() => setConfirmOpen(false)}
+                className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={signingOut}
+                onClick={handleLogout}
+                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-60 cursor-pointer"
+              >
+                {signingOut ? "Signing out..." : "Yes, Log Out"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
