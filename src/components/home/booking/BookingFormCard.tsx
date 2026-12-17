@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Calendar, CheckCircle2 } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
+import { createBookingApi } from "@/lib/api";
 
 const VENUES = [
   "Shakespeare Middle East",
@@ -24,12 +25,22 @@ const SLUG_TO_VENUE: Record<string, string> = {
   bogo: "BOGO",
 };
 
+const VENUE_TO_SLUG: Record<string, string> = Object.fromEntries(
+  Object.entries(SLUG_TO_VENUE).map(([slug, name]) => [name, slug])
+);
+
 const INPUT_CLASS =
   "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]";
 
 export default function BookingFormCard() {
-  const [submitted, setSubmitted] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const [guestPhone, setGuestPhone] = useState("");
+  const [guestEmail, setGuestEmail] = useState("");
   const [selectedVenue, setSelectedVenue] = useState(VENUES[0]);
+  const [specialRequest, setSpecialRequest] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -39,9 +50,29 @@ export default function BookingFormCard() {
     }
   }, []);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      await createBookingApi({
+        guestName,
+        guestEmail,
+        guestPhone,
+        brandSlug: VENUE_TO_SLUG[selectedVenue] ?? "shakespeare",
+        specialRequest: specialRequest || undefined,
+      });
+      setGuestName("");
+      setGuestPhone("");
+      setGuestEmail("");
+      setSpecialRequest("");
+      setSubmitted(true);
+    } catch {
+      setError("Could not submit reservation right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -79,6 +110,12 @@ export default function BookingFormCard() {
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            {error && (
+              <p className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+                {error}
+              </p>
+            )}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[10.5px] font-semibold tracking-wider uppercase text-[#4A4F5A] mb-1.5">
@@ -87,6 +124,8 @@ export default function BookingFormCard() {
                 <input
                   required
                   type="text"
+                  value={guestName}
+                  onChange={(e) => setGuestName(e.target.value)}
                   placeholder="Your Full Name"
                   className={INPUT_CLASS}
                 />
@@ -98,6 +137,8 @@ export default function BookingFormCard() {
                 <input
                   required
                   type="tel"
+                  value={guestPhone}
+                  onChange={(e) => setGuestPhone(e.target.value)}
                   placeholder="+971 50 XXX XXXX"
                   className={INPUT_CLASS}
                 />
@@ -112,6 +153,8 @@ export default function BookingFormCard() {
                 <input
                   required
                   type="email"
+                  value={guestEmail}
+                  onChange={(e) => setGuestEmail(e.target.value)}
                   placeholder="name@company.com"
                   className={INPUT_CLASS}
                 />
@@ -141,6 +184,8 @@ export default function BookingFormCard() {
               </label>
               <textarea
                 rows={3}
+                value={specialRequest}
+                onChange={(e) => setSpecialRequest(e.target.value)}
                 placeholder="Number of guests, preferred seating time, private dining requests, or dietary accommodations..."
                 className={INPUT_CLASS}
               />
@@ -148,10 +193,13 @@ export default function BookingFormCard() {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+              disabled={submitting}
+              className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <Calendar className="w-4 h-4 text-[#0d121c]" />
-              <span>Confirm Table Reservation</span>
+              <span>
+                {submitting ? "Submitting..." : "Confirm Table Reservation"}
+              </span>
             </button>
           </form>
         </>

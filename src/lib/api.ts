@@ -236,6 +236,24 @@ export async function deleteBookingApi(code: string): Promise<void> {
   if (!res.ok) throw new Error("Failed to delete booking");
 }
 
+export async function createBookingApi(payload: {
+  guestName: string;
+  guestEmail: string;
+  guestPhone: string;
+  brandSlug: string;
+  date?: string;
+  time?: string;
+  partySize?: number;
+  specialRequest?: string;
+}): Promise<void> {
+  const res = await fetch(`${API_URL}/api/bookings`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("Failed to submit reservation");
+}
+
 export async function deleteInquiryApi(code: string): Promise<void> {
   const res = await fetch(`${API_URL}/api/inquiries/${code}`, {
     method: "DELETE",
