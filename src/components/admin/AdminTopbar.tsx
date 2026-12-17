@@ -1,22 +1,36 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ExternalLink,
   Image as ImageIcon,
+  LogOut,
   Menu,
   Search,
-  ChevronDown,
 } from "lucide-react";
+import { logoutAdminApi, type AdminUser } from "@/lib/api";
 
 interface AdminTopbarProps {
+  user: AdminUser;
   onOpenMobileMenu: () => void;
 }
 
-export default function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
+export default function AdminTopbar({
+  user,
+  onOpenMobileMenu,
+}: AdminTopbarProps) {
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    await logoutAdminApi();
+    router.replace("/admin/login");
+  };
+
+  const initial = (user.name || user.email || "A").charAt(0).toUpperCase();
+
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-[#E6DFD3] bg-white/90 px-4 sm:px-6 lg:px-8 backdrop-blur-md">
-      {/* Left: Mobile Trigger + Live Status */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
@@ -36,7 +50,6 @@ export default function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
         </div>
       </div>
 
-      {/* Center/Right: Quick Search + Actions */}
       <div className="flex items-center gap-2.5 sm:gap-3">
         <div className="hidden md:flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-50 px-3 py-1.5 text-sm text-gray-700 w-56 focus-within:border-[#C99A3D] focus-within:bg-white transition-colors">
           <Search className="h-4 w-4 shrink-0 text-gray-500" />
@@ -69,17 +82,23 @@ export default function AdminTopbar({ onOpenMobileMenu }: AdminTopbarProps) {
 
         <div className="h-5 w-px bg-stone-200 hidden sm:block" />
 
-        <button
-          type="button"
-          className="flex items-center gap-2 rounded-full border border-stone-200 bg-[#FAF8F4] py-1 pl-1.5 pr-2.5 hover:border-[#C99A3D]/50 transition-colors"
-        >
+        <div className="flex items-center gap-2 rounded-full border border-stone-200 bg-[#FAF8F4] py-1 pl-1.5 pr-3">
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#C99A3D] text-[11px] font-bold text-white">
-            A
+            {initial}
           </span>
           <span className="hidden sm:inline text-xs font-medium text-[#1A1D24]">
-            Administrator
+            {user.name}
           </span>
-          <ChevronDown className="h-3.5 w-3.5 text-stone-400" />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+          title="Sign out"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition-colors cursor-pointer"
+        >
+          <LogOut className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Sign Out</span>
         </button>
       </div>
     </header>

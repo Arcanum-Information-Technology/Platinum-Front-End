@@ -31,3 +31,9 @@ export {
   deletePageApi,
 } from "./api/pages";
 export { fetchActivityLogs } from "./api/activityLogs";
+export {
+  loginAdminApi,
+  logoutAdminApi,
+  fetchCurrentAdmin,
+  type AdminUser,
+} from "./api/auth";
