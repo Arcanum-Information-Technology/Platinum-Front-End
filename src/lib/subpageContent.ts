@@ -35,6 +35,24 @@ export interface FranchisePageContent {
     titleHighlight: string;
     subtitle: string;
   };
+  application: {
+    badge: string;
+    titleStart: string;
+    titleHighlight: string;
+    subtitle: string;
+    ctaText: string;
+  };
+  ecosystem: {
+    badge: string;
+    eyebrow: string;
+    titleStart: string;
+    titleHighlight: string;
+    description: string;
+    pillars: Array<{
+      title: string;
+      description: string;
+    }>;
+  };
 }
 
 export const DEFAULT_FRANCHISE_PAGE_CONTENT: FranchisePageContent = {
@@ -45,7 +63,66 @@ export const DEFAULT_FRANCHISE_PAGE_CONTENT: FranchisePageContent = {
     subtitle:
       "Join hands with Platinum Hospitality Management to build and grow successful hospitality brands.",
   },
+  application: {
+    badge: "Franchise Onboarding",
+    titleStart: "Submit Franchise",
+    titleHighlight: "Application",
+    subtitle:
+      "Our franchise development team will review your application and schedule a private discovery call.",
+    ctaText: "Submit Franchise Application",
+  },
+  ecosystem: {
+    badge: "Partnership Ecosystem",
+    eyebrow: "Your Franchise Journey Starts Here",
+    titleStart: "Comprehensive Support.",
+    titleHighlight: "Proven Systems.",
+    description:
+      "Platinum Hospitality Management provides end-to-end franchise support — from concept setup and operational training to marketing strategy and long-term business growth.",
+    pillars: [
+      {
+        title: "Turnkey Architecture & Design",
+        description:
+          "Complete layout engineering, luxury interior design schematics, and equipment procurement tailored to your venue footprint.",
+      },
+      {
+        title: "Centralized Supply Chain",
+        description:
+          "Direct access to verified international food suppliers, standardized ingredient bulk-pricing, and specialized packaging.",
+      },
+      {
+        title: "Master Chef & Service Training",
+        description:
+          "Comprehensive front-of-house hospitality training, back-of-house culinary SOPs, and ongoing head chef certifications.",
+      },
+      {
+        title: "Omnichannel Marketing & CRM",
+        description:
+          "Regional brand campaigns, localized digital advertising, social media playbooks, and loyalty program integration.",
+      },
+    ],
+  },
 };
+
+export function mergeFranchiseContent(
+  partial?: Partial<FranchisePageContent> | null
+): FranchisePageContent {
+  if (!partial) return DEFAULT_FRANCHISE_PAGE_CONTENT;
+  return {
+    hero: { ...DEFAULT_FRANCHISE_PAGE_CONTENT.hero, ...partial.hero },
+    application: {
+      ...DEFAULT_FRANCHISE_PAGE_CONTENT.application,
+      ...partial.application,
+    },
+    ecosystem: {
+      ...DEFAULT_FRANCHISE_PAGE_CONTENT.ecosystem,
+      ...partial.ecosystem,
+      pillars:
+        partial.ecosystem?.pillars && partial.ecosystem.pillars.length > 0
+          ? partial.ecosystem.pillars
+          : DEFAULT_FRANCHISE_PAGE_CONTENT.ecosystem.pillars,
+    },
+  };
+}
 
 export interface ContactPageContent {
   hero: {

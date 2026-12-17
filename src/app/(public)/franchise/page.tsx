@@ -12,18 +12,22 @@ import AboutFooter from "@/components/about-us/AboutFooter";
 import { fetchPageBySlug } from "@/lib/api";
 import {
   DEFAULT_FRANCHISE_PAGE_CONTENT,
+  mergeFranchiseContent,
   type FranchisePageContent,
 } from "@/lib/subpageContent";
 
 export default function FranchisePage() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
-  const [hero, setHero] = useState(DEFAULT_FRANCHISE_PAGE_CONTENT.hero);
+  const [content, setContent] = useState<FranchisePageContent>(
+    DEFAULT_FRANCHISE_PAGE_CONTENT
+  );
 
   useEffect(() => {
     fetchPageBySlug("/franchise").then((page) => {
-      const sec = page?.sections as Partial<FranchisePageContent> | undefined;
-      if (sec?.hero) {
-        setHero({ ...DEFAULT_FRANCHISE_PAGE_CONTENT.hero, ...sec.hero });
+      if (page?.sections) {
+        setContent(
+          mergeFranchiseContent(page.sections as Partial<FranchisePageContent>)
+        );
       }
     });
   }, []);
@@ -31,9 +35,9 @@ export default function FranchisePage() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
-        <FranchiseHero onOpenModal={setModalMode} content={hero} />
-        <FranchiseApplicationSection />
-        <FranchiseEcosystemSection />
+        <FranchiseHero onOpenModal={setModalMode} content={content.hero} />
+        <FranchiseApplicationSection content={content.application} />
+        <FranchiseEcosystemSection content={content.ecosystem} />
         <HomeNewsletterSection />
         <AboutFooter onOpenModal={setModalMode} />
         <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />

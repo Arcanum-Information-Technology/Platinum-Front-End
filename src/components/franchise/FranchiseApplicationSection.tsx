@@ -4,6 +4,10 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import { createInquiryApi } from "@/lib/api";
+import {
+  DEFAULT_FRANCHISE_PAGE_CONTENT,
+  type FranchisePageContent,
+} from "@/lib/subpageContent";
 
 const BRAND_OPTIONS = [
   "1. Shakespeare Middle East",
@@ -12,7 +16,11 @@ const BRAND_OPTIONS = [
   "4. Multi-Brand Portfolio Expansion",
 ];
 
-export default function FranchiseApplicationSection() {
+export default function FranchiseApplicationSection({
+  content = DEFAULT_FRANCHISE_PAGE_CONTENT.application,
+}: {
+  content?: FranchisePageContent["application"];
+}) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -58,17 +66,16 @@ export default function FranchiseApplicationSection() {
       <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
         <FadeIn className="text-center max-w-2xl mx-auto mb-10">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-            Franchise Onboarding
+            {content.badge}
           </span>
 
           <h2 className="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-[#1A1D24] mb-3">
-            Submit Franchise{" "}
-            <span className="text-gold-dark">Application</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-sm text-[#4A4F5A] leading-relaxed">
-            Our franchise development team will review your application and
-            schedule a private discovery call.
+            {content.subtitle}
           </p>
         </FadeIn>
 
@@ -184,7 +191,7 @@ export default function FranchiseApplicationSection() {
                 disabled={submitting}
                 className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{submitting ? "Submitting..." : "Submit Franchise Application"}</span>
+                <span>{submitting ? "Submitting..." : content.ctaText}</span>
                 <ArrowRight className="w-4 h-4 text-[#0d121c]" />
               </button>
             </form>
