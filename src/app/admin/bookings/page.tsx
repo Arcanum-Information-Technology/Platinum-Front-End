@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Calendar, Check, CheckCircle2, Search, Trash2, X } from "lucide-react";
+import { Calendar, Check, CheckCircle2, Mail, Search, Trash2, X } from "lucide-react";
 import type { AdminBooking, BookingStatus } from "@/lib/adminTypes";
 import {
   deleteBookingApi,
@@ -104,33 +104,30 @@ export default function AdminBookingsPage() {
           <button
             type="button"
             onClick={() => setStatusFilter("all")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
-              statusFilter === "all"
-                ? "bg-[#D4AF37] text-gray-950 shadow-xs"
-                : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-            }`}
+            className={`rounded-xl px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${statusFilter === "all"
+              ? "bg-[#D4AF37] text-gray-950 shadow-xs"
+              : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              }`}
           >
             All ({counts.all})
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter("pending")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              statusFilter === "pending"
-                ? "bg-[#D4AF37] text-gray-950 shadow-xs"
-                : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-            }`}
+            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${statusFilter === "pending"
+              ? "bg-[#D4AF37] text-gray-950 shadow-xs"
+              : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              }`}
           >
             New / Unread ({counts.pending})
           </button>
           <button
             type="button"
             onClick={() => setStatusFilter("confirmed")}
-            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-              statusFilter === "confirmed"
-                ? "bg-[#D4AF37] text-gray-950 shadow-xs"
-                : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
-            }`}
+            className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${statusFilter === "confirmed"
+              ? "bg-[#D4AF37] text-gray-950 shadow-xs"
+              : "border border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              }`}
           >
             Confirmed ({counts.confirmed})
           </button>
@@ -197,7 +194,15 @@ export default function AdminBookingsPage() {
                         {b.guestName}
                       </p>
                       <p className="text-xs text-gray-600">
-                        {b.guestPhone} • {b.guestEmail}
+                        {b.guestPhone} •{" "}
+                        <a
+                          href={`mailto:${b.guestEmail}?subject=${encodeURIComponent(
+                            `Table Reservation — ${b.brandName}`
+                          )}`}
+                          className="text-[#855D19] underline hover:text-[#9C7024]"
+                        >
+                          {b.guestEmail}
+                        </a>
                       </p>
                     </td>
                     <td className="px-5 py-4 font-medium text-gray-800">
@@ -218,19 +223,36 @@ export default function AdminBookingsPage() {
                     </td>
                     <td className="px-5 py-4">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${
-                          b.status === "confirmed"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
-                            : b.status === "pending"
+                        className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${b.status === "confirmed"
+                          ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                          : b.status === "pending"
                             ? "bg-[#FAF2E1] text-[#7A5312] border border-[#C99A3D]/40"
                             : "bg-rose-50 text-rose-800 border border-rose-200"
-                        }`}
+                          }`}
                       >
                         {b.status === "pending" ? "New" : b.status}
                       </span>
                     </td>
                     <td className="px-5 py-4 text-right">
                       <div className="inline-flex items-center gap-1.5">
+                        <a
+                          href={`mailto:${b.guestEmail}?subject=${encodeURIComponent(
+                            `Table Reservation — ${b.brandName}`
+                          )}`}
+                          className="rounded-lg border border-[#C99A3D]/40 bg-[#FAF2E1] p-1.5 text-[#855D19] hover:bg-[#EFE2C6]"
+                          title={`Email ${b.guestEmail}`}
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                        </a>
+                        <a
+                          href={`mailto:${b.guestEmail}?subject=${encodeURIComponent(
+                            `Table Reservation — ${b.brandName}`
+                          )}`}
+                          className="rounded-lg border border-[#C99A3D]/40 bg-[#FAF2E1] p-1.5 text-[#855D19] hover:bg-[#EFE2C6]"
+                          title={`Email ${b.guestEmail}`}
+                        >
+                          <Mail className="h-3.5 w-3.5" />
+                        </a>
                         {b.status !== "confirmed" && (
                           <button
                             type="button"

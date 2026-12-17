@@ -160,7 +160,17 @@ function InquiriesContent() {
                     {inq.subject}
                   </p>
                   <p className="text-xs text-gray-600 truncate">
-                    {inq.name} ({inq.email}) {inq.meta ? `• ${inq.meta}` : ""}
+                    {inq.name} (
+                    <a
+                      href={`mailto:${inq.email}?subject=${encodeURIComponent(
+                        `Re: ${inq.subject}`
+                      )}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-[#855D19] underline hover:text-[#9C7024]"
+                    >
+                      {inq.email}
+                    </a>
+                    ) {inq.meta ? `• ${inq.meta}` : ""}
                   </p>
                 </div>
 
@@ -176,6 +186,16 @@ function InquiriesContent() {
                   >
                     {inq.status.replace("_", " ")}
                   </span>
+                  <a
+                    href={`mailto:${inq.email}?subject=${encodeURIComponent(
+                      `Re: ${inq.subject}`
+                    )}`}
+                    onClick={(e) => e.stopPropagation()}
+                    className="rounded-lg border border-[#C99A3D]/40 bg-[#FAF2E1] p-1.5 text-[#855D19] hover:bg-[#EFE2C6]"
+                    title={`Email ${inq.email}`}
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                  </a>
                   <button
                     type="button"
                     onClick={(e) => {
@@ -219,10 +239,15 @@ function InquiriesContent() {
             <div className="space-y-3 text-sm text-gray-700">
               <p className="font-semibold text-gray-900">{selected.name}</p>
               <div className="flex flex-wrap gap-4 text-xs text-gray-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <Mail className="h-3.5 w-3.5 text-[#855D19]" />
+                <a
+                  href={`mailto:${selected.email}?subject=${encodeURIComponent(
+                    `Re: ${selected.subject}`
+                  )}`}
+                  className="inline-flex items-center gap-1.5 text-[#855D19] underline hover:text-[#9C7024]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
                   {selected.email}
-                </span>
+                </a>
                 <span className="inline-flex items-center gap-1.5">
                   <Phone className="h-3.5 w-3.5 text-[#855D19]" />
                   {selected.phone}
@@ -261,14 +286,25 @@ function InquiriesContent() {
                     )
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleDelete(selected.id)}
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`mailto:${selected.email}?subject=${encodeURIComponent(
+                      `Re: ${selected.subject}`
+                    )}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C99A3D]/45 bg-[#FAF2E1] px-3 py-1.5 text-xs font-semibold text-[#855D19] hover:bg-[#EFE2C6]"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Send Email
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(selected.id)}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 cursor-pointer"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   Delete
                 </button>
+                </div>
               </div>
             </div>
           </div>

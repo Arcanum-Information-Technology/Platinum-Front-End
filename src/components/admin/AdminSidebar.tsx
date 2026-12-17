@@ -1,7 +1,8 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { ADMIN_NAV_SECTIONS } from "./adminNav";
 
@@ -10,18 +11,80 @@ interface AdminSidebarProps {
   onCloseMobile: () => void;
 }
 
-export default function AdminSidebar({
-  mobileOpen,
-  onCloseMobile,
-}: AdminSidebarProps) {
+function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const currentTab = searchParams.get("tab");
 
   const isItemActive = (href: string) => {
-    const cleanHref = href.split("?")[0];
+    const [cleanHref, queryPart] = href.split("?");
+    if (queryPart) {
+      const targetTab = new URLSearchParams(queryPart).get("tab");
+      return pathname === cleanHref && currentTab === targetTab;
+    }
     if (cleanHref === "/admin") return pathname === "/admin";
     return pathname === cleanHref || pathname.startsWith(`${cleanHref}/`);
   };
 
+  return (
+    <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      {ADMIN_NAV_SECTIONS.map((section, idx) => (
+        <div key={section.title ?? `section-${idx}`}>
+          {section.title && (
+            <p className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500">
+              {section.title}
+            </p>
+          )}
+          <ul className="space-y-0.5">
+            {section.items.map((item) => {
+              const Icon = item.icon;
+              const active = isItemActive(item.href);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={onCloseMobile}
+                    className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-all ${
+                      active
+                        ? "bg-[#FAF2E1] text-[#7A5312] border border-[#C99A3D]/45 font-semibold"
+                        : "text-gray-700 font-medium border border-transparent hover:bg-gray-100 hover:text-gray-900"
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5 truncate">
+                      <Icon
+                        className={`h-4 w-4 shrink-0 ${
+                          active ? "text-[#855D19]" : "text-gray-500"
+                        }`}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {item.badge && (
+                      <span
+                        className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ${
+                          active
+                            ? "bg-[#855D19] text-white"
+                            : "bg-gray-100 text-[#855D19] border border-gray-200"
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+export default function AdminSidebar({
+  mobileOpen,
+  onCloseMobile,
+}: AdminSidebarProps) {
   const sidebarContent = (
     <div className="flex h-full flex-col bg-white border-r border-[#E6DFD3] text-[#1A1D24]">
       {/* Brand Header */}
@@ -55,57 +118,9 @@ export default function AdminSidebar({
       </div>
 
       {/* Navigation Sections */}
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-        {ADMIN_NAV_SECTIONS.map((section, idx) => (
-          <div key={section.title ?? `section-${idx}`}>
-            {section.title && (
-              <p className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500">
-                {section.title}
-              </p>
-            )}
-            <ul className="space-y-0.5">
-              {section.items.map((item) => {
-                const Icon = item.icon;
-                const active = isItemActive(item.href);
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={onCloseMobile}
-                      className={`flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-all ${
-                        active
-                          ? "bg-[#FAF2E1] text-[#7A5312] border border-[#C99A3D]/45 font-semibold"
-                          : "text-gray-700 font-medium border border-transparent hover:bg-gray-100 hover:text-gray-900"
-                      }`}
-                    >
-                      <span className="flex items-center gap-2.5 truncate">
-                        <Icon
-                          className={`h-4 w-4 shrink-0 ${
-                            active ? "text-[#855D19]" : "text-gray-500"
-                          }`}
-                        />
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      {item.badge && (
-                        <span
-                          className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ${
-                            active
-                              ? "bg-[#855D19] text-white"
-                              : "bg-gray-100 text-[#855D19] border border-gray-200"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </nav>
+      <Suspense fallback={<div className="flex-1 px-3 py-4" />}>
+        <SidebarNav onCloseMobile={onCloseMobile} />
+      </Suspense>
 
       {/* Footer Version */}
       <div className="border-t border-[#EFEAE0] px-5 py-3 text-xs text-gray-500 flex items-center justify-between">
