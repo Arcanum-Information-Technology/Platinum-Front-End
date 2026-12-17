@@ -4,7 +4,6 @@ import {
   FileText,
   Navigation,
   CalendarCheck,
-  Building2,
   UtensilsCrossed,
   MessageSquare,
   Briefcase,
@@ -55,7 +54,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
     title: "Brands & Portfolio",
     items: [
-      { label: "Corporate Overview", href: "/admin/corporate-overview", icon: Building2 },
       { label: "Portfolio Brands", href: "/admin/brands", icon: Layers },
       { label: "Signature Dishes", href: "/admin/dishes", icon: UtensilsCrossed },
       { label: "Opening Hours", href: "/admin/hours", icon: Clock },

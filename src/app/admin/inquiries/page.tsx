@@ -86,6 +86,7 @@ function InquiriesContent() {
     }
     try {
       await updateInquiryStatusApi(id, status);
+      window.dispatchEvent(new Event("admin-counts-updated"));
     } catch {
       // Keep UI state if request fails
     }
@@ -96,6 +97,7 @@ function InquiriesContent() {
     if (selected?.id === id) setSelected(null);
     try {
       await deleteInquiryApi(id);
+      window.dispatchEvent(new Event("admin-counts-updated"));
     } catch {
       // Ignore if already deleted
     }

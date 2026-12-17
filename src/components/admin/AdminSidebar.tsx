@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { ADMIN_NAV_SECTIONS } from "./adminNav";
+import { fetchBookings, fetchInquiries } from "@/lib/api";
 
 interface AdminSidebarProps {
   mobileOpen: boolean;
@@ -15,6 +16,38 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab");
+  const [counts, setCounts] = useState<Record<string, number>>({});
+
+  const loadCounts = useCallback(async () => {
+    const [bookings, inquiries] = await Promise.all([
+      fetchBookings(),
+      fetchInquiries(),
+    ]);
+
+    setCounts({
+      "/admin/bookings": bookings.filter((b) => b.status === "pending").length,
+      "/admin/inquiries?tab=franchise": inquiries.filter(
+        (i) => i.type === "franchise" && i.status === "new"
+      ).length,
+      "/admin/inquiries?tab=catering": inquiries.filter(
+        (i) => i.type === "catering" && i.status === "new"
+      ).length,
+      "/admin/inquiries?tab=contact": inquiries.filter(
+        (i) => i.type === "contact" && i.status === "new"
+      ).length,
+    });
+  }, []);
+
+  useEffect(() => {
+    loadCounts();
+    const interval = setInterval(loadCounts, 15000);
+    const onUpdate = () => loadCounts();
+    window.addEventListener("admin-counts-updated", onUpdate);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("admin-counts-updated", onUpdate);
+    };
+  }, [loadCounts, pathname, currentTab]);
 
   const isItemActive = (href: string) => {
     const [cleanHref, queryPart] = href.split("?");
@@ -39,6 +72,7 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
             {section.items.map((item) => {
               const Icon = item.icon;
               const active = isItemActive(item.href);
+              const badgeCount = counts[item.href] ?? 0;
 
               return (
                 <li key={item.href}>
@@ -59,15 +93,15 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
                       />
                       <span className="truncate">{item.label}</span>
                     </span>
-                    {item.badge && (
+                    {badgeCount > 0 && (
                       <span
-                        className={`ml-2 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none ${
+                        className={`ml-2 flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold leading-none ${
                           active
-                            ? "bg-[#855D19] text-white"
-                            : "bg-gray-100 text-[#855D19] border border-gray-200"
+                            ? "bg-[#9C7024] text-white"
+                            : "bg-[#D4AF37] text-gray-950"
                         }`}
                       >
-                        {item.badge}
+                        {badgeCount}
                       </span>
                     )}
                   </Link>

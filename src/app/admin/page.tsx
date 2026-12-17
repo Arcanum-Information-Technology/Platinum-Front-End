@@ -1,33 +1,32 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
-  Building2,
   CalendarCheck,
   Clock,
+  FileText,
   Layers,
   MessageSquare,
-  Sparkles,
 } from "lucide-react";
 import {
   fetchBookings,
   fetchBrands,
-  fetchCorporateProfile,
   fetchInquiries,
+  fetchPages,
 } from "@/lib/api";
 
 export default async function AdminDashboardPage() {
-  const [brands, bookings, inquiries, corporate] = await Promise.all([
+  const [brands, bookings, inquiries, pages] = await Promise.all([
     fetchBrands(),
     fetchBookings(),
     fetchInquiries(),
-    fetchCorporateProfile(),
+    fetchPages(),
   ]);
 
   const pendingBookings = bookings.filter(
     (b) => b.status === "pending"
   ).length;
   const openInquiries = inquiries.filter(
-    (i) => i.status !== "responded"
+    (i) => i.status === "new" || i.status === "in_review"
   ).length;
 
   const stats = [
@@ -53,11 +52,11 @@ export default async function AdminDashboardPage() {
       href: "/admin/inquiries",
     },
     {
-      label: "Corporate Status",
-      value: corporate?.isLiveAcceptingBookings ? "Live" : "Paused",
-      sub: corporate?.city ? `${corporate.city} HQ` : "Profile configured",
-      icon: Building2,
-      href: "/admin/corporate-overview",
+      label: "CMS Pages",
+      value: pages.length.toString(),
+      sub: "Published & editable",
+      icon: FileText,
+      href: "/admin/pages",
     },
   ];
 
@@ -79,11 +78,11 @@ export default async function AdminDashboardPage() {
 
         <div className="flex items-center gap-2.5">
           <Link
-            href="/admin/corporate-overview"
+            href="/admin/pages"
             className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:border-[#C99A3D] hover:text-[#855D19] transition-colors shadow-2xs"
           >
-            <Sparkles className="h-4 w-4 text-[#855D19]" />
-            Edit Corporate Profile
+            <FileText className="h-4 w-4 text-[#855D19]" />
+            Pages &amp; Sections
           </Link>
           <Link
             href="/admin/brands"
@@ -181,7 +180,7 @@ export default async function AdminDashboardPage() {
                         : "bg-rose-50 text-rose-800 border border-rose-200"
                     }`}
                   >
-                    {booking.status}
+                    {booking.status === "pending" ? "New" : booking.status}
                   </span>
                 </div>
               ))

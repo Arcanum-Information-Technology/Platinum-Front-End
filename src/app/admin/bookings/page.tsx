@@ -60,6 +60,7 @@ export default function AdminBookingsPage() {
     }
     try {
       await updateBookingStatusApi(id, status);
+      window.dispatchEvent(new Event("admin-counts-updated"));
     } catch {
       // Keep optimistic UI state if backend is offline
     }
@@ -72,6 +73,7 @@ export default function AdminBookingsPage() {
     setTimeout(() => setNotice(null), 3500);
     try {
       await deleteBookingApi(id);
+      window.dispatchEvent(new Event("admin-counts-updated"));
     } catch {
       // Ignore if already deleted
     }
