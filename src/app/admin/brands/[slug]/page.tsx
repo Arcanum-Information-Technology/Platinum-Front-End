@@ -3,9 +3,15 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, ExternalLink, Save } from "lucide-react";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ExternalLink,
+  Save,
+  Upload,
+} from "lucide-react";
 import type { BrandFilterGroup, BrandItem } from "@/data/brands";
-import { fetchBrandBySlug, updateBrandApi } from "@/lib/api";
+import { fetchBrandBySlug, updateBrandApi, uploadImageApi } from "@/lib/api";
 import {
   EDITOR_LABEL_CLASS,
   EditorCard,
@@ -27,6 +33,9 @@ export default function AdminBrandDetailEditor() {
   const [brand, setBrand] = useState<BrandItem | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingField, setUploadingField] = useState<"photo" | "logo" | null>(
+    null
+  );
   const [savedToast, setSavedToast] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -56,6 +65,25 @@ export default function AdminBrandDetailEditor() {
       ? brand.filterGroups.filter((g) => g !== group)
       : [...brand.filterGroups, group];
     if (next.length > 0) updateField("filterGroups", next);
+  };
+
+  const handleImageUpload = async (
+    field: "photo" | "logo",
+    file: File | undefined
+  ) => {
+    if (!file) return;
+    setUploadingField(field);
+    setErrorMsg(null);
+    try {
+      const url = await uploadImageApi(file);
+      updateField(field, url);
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : "Failed to upload image."
+      );
+    } finally {
+      setUploadingField(null);
+    }
   };
 
   const handleSave = async (e: FormEvent) => {
@@ -193,11 +221,32 @@ export default function AdminBrandDetailEditor() {
           <EditorCard title="3. Media Assets">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-3">
-                <EditorInput
-                  label="Card / Hero Photo Path"
-                  value={brand.photo}
-                  onChange={(v) => updateField("photo", v)}
-                />
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <EditorInput
+                      label="Card / Hero Photo Path"
+                      value={brand.photo}
+                      onChange={(v) => updateField("photo", v)}
+                    />
+                  </div>
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-xs font-semibold text-gray-800 hover:border-[#C99A3D] hover:text-[#855D19] transition-colors cursor-pointer shrink-0">
+                    <Upload className="h-3.5 w-3.5 text-[#855D19]" />
+                    <span>
+                      {uploadingField === "photo" ? "Uploading..." : "Upload"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingField !== null}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = "";
+                        handleImageUpload("photo", file);
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
                 {brand.photo && (
                   <div className="h-44 overflow-hidden rounded-xl border border-[#EFEAE0] bg-stone-100">
                     <img
@@ -209,11 +258,32 @@ export default function AdminBrandDetailEditor() {
                 )}
               </div>
               <div className="space-y-3">
-                <EditorInput
-                  label="Brand Logo Path"
-                  value={brand.logo}
-                  onChange={(v) => updateField("logo", v)}
-                />
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <EditorInput
+                      label="Brand Logo Path"
+                      value={brand.logo}
+                      onChange={(v) => updateField("logo", v)}
+                    />
+                  </div>
+                  <label className="inline-flex items-center gap-1.5 rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-xs font-semibold text-gray-800 hover:border-[#C99A3D] hover:text-[#855D19] transition-colors cursor-pointer shrink-0">
+                    <Upload className="h-3.5 w-3.5 text-[#855D19]" />
+                    <span>
+                      {uploadingField === "logo" ? "Uploading..." : "Upload"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      disabled={uploadingField !== null}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        e.target.value = "";
+                        handleImageUpload("logo", file);
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
                 {brand.logo && (
                   <div className="flex h-44 items-center justify-center overflow-hidden rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4">
                     <img
