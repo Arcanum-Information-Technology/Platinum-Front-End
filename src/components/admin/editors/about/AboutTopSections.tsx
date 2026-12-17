@@ -1,4 +1,5 @@
 import type { AboutPageContent } from "@/lib/aboutContent";
+import { AboutOperationalExcellenceCard } from "./AboutOperationalExcellenceCard";
 import { EditorCard, EditorInput, EditorTextarea } from "../EditorFields";
 
 type UpdateAboutSection = <
@@ -164,38 +165,12 @@ export function AboutTopSections({
           />
         </EditorCard>
 
-        <EditorCard title="5. Operational Excellence">
-          <EditorInput
-            label="Eyebrow"
-            value={content.operationalExcellence.eyebrow}
-            onChange={(v) =>
-              updateSection("operationalExcellence", "eyebrow", v)
-            }
-          />
-          <div className="grid grid-cols-2 gap-3">
-            <EditorInput
-              label="Title Line 1"
-              value={content.operationalExcellence.titleLine1}
-              onChange={(v) =>
-                updateSection("operationalExcellence", "titleLine1", v)
-              }
-            />
-            <EditorInput
-              label="Title Line 2 (Gold)"
-              value={content.operationalExcellence.titleLine2}
-              onChange={(v) =>
-                updateSection("operationalExcellence", "titleLine2", v)
-              }
-            />
-          </div>
-          <EditorTextarea
-            label="Description"
-            value={content.operationalExcellence.description}
-            onChange={(v) =>
-              updateSection("operationalExcellence", "description", v)
-            }
-          />
-        </EditorCard>
+        <AboutOperationalExcellenceCard
+          data={content.operationalExcellence}
+          onUpdate={(field, value) =>
+            updateSection("operationalExcellence", field, value)
+          }
+        />
       </div>
     </>
   );

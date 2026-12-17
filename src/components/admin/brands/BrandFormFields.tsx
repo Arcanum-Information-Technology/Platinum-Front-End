@@ -6,6 +6,7 @@ import {
   EditorInput,
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
+import { BrandDetailSectionsFields } from "./BrandDetailSectionsFields";
 
 const ALL_FILTER_GROUPS: BrandFilterGroup[] = [
   "Cafés",
@@ -186,6 +187,8 @@ export function BrandFormFields({
           </div>
         </div>
       </EditorCard>
+
+      <BrandDetailSectionsFields brand={brand} onUpdateField={onUpdateField} />
     </>
   );
 }

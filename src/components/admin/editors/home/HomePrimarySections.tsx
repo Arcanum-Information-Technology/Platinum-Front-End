@@ -1,4 +1,5 @@
 import type { HomePageContent } from "@/lib/homeContent";
+import { HomeFranchiseCard } from "./HomeFranchiseCard";
 import { EditorCard, EditorInput, EditorTextarea } from "../EditorFields";
 
 type UpdateHomeSection = <
@@ -175,36 +176,10 @@ export function HomePrimarySections({
       </EditorCard>
 
       {/* 5. Franchise Section */}
-      <EditorCard title="5. Franchise Section">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <EditorInput
-            label="Badge"
-            value={content.franchise.badge}
-            onChange={(v) => updateSection("franchise", "badge", v)}
-          />
-          <EditorInput
-            label="Sub-Eyebrow"
-            value={content.franchise.subEyebrow}
-            onChange={(v) => updateSection("franchise", "subEyebrow", v)}
-          />
-          <EditorInput
-            label="Title Start"
-            value={content.franchise.titleStart}
-            onChange={(v) => updateSection("franchise", "titleStart", v)}
-          />
-          <EditorInput
-            label="Title Highlight (Gold)"
-            value={content.franchise.titleHighlight}
-            onChange={(v) => updateSection("franchise", "titleHighlight", v)}
-          />
-          <EditorTextarea
-            className="sm:col-span-2"
-            label="Description"
-            value={content.franchise.description}
-            onChange={(v) => updateSection("franchise", "description", v)}
-          />
-        </div>
-      </EditorCard>
+      <HomeFranchiseCard
+        franchise={content.franchise}
+        onUpdate={(field, value) => updateSection("franchise", field, value)}
+      />
     </>
   );
 }

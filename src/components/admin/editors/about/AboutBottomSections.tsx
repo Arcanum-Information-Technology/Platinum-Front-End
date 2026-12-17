@@ -1,4 +1,5 @@
 import type { AboutPageContent } from "@/lib/aboutContent";
+import { AboutFoundersCard } from "./AboutFoundersCard";
 import { EditorCard, EditorInput, EditorTextarea } from "../EditorFields";
 
 type UpdateAboutSection = <
@@ -145,65 +146,10 @@ export function AboutBottomSections({
       </EditorCard>
 
       {/* 8. Meet Our Founders */}
-      <EditorCard title="8. Meet Our Founders">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <EditorInput
-            label="Badge"
-            value={content.founders.badge}
-            onChange={(v) => updateSection("founders", "badge", v)}
-          />
-          <EditorInput
-            label="Heading"
-            value={content.founders.title}
-            onChange={(v) => updateSection("founders", "title", v)}
-          />
-          <EditorInput
-            label="Subtitle"
-            value={content.founders.subtitle}
-            onChange={(v) => updateSection("founders", "subtitle", v)}
-          />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 pt-2">
-          {content.founders.members.map((member, idx) => (
-            <div
-              key={`${member.name}-${idx}`}
-              className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4 space-y-3"
-            >
-              <div className="grid grid-cols-2 gap-2">
-                <EditorInput
-                  label="Name"
-                  value={member.name}
-                  onChange={(v) => {
-                    const next = [...content.founders.members];
-                    next[idx] = { ...member, name: v };
-                    updateSection("founders", "members", next);
-                  }}
-                />
-                <EditorInput
-                  label="Role"
-                  value={member.role}
-                  onChange={(v) => {
-                    const next = [...content.founders.members];
-                    next[idx] = { ...member, role: v };
-                    updateSection("founders", "members", next);
-                  }}
-                />
-              </div>
-              <EditorTextarea
-                rows={3}
-                label="Bio"
-                value={member.bio}
-                onChange={(v) => {
-                  const next = [...content.founders.members];
-                  next[idx] = { ...member, bio: v };
-                  updateSection("founders", "members", next);
-                }}
-              />
-            </div>
-          ))}
-        </div>
-      </EditorCard>
+      <AboutFoundersCard
+        founders={content.founders}
+        onUpdate={(field, value) => updateSection("founders", field, value)}
+      />
     </>
   );
 }

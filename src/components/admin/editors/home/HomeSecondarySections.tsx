@@ -1,4 +1,5 @@
 import type { HomePageContent } from "@/lib/homeContent";
+import { HomeBookingCard } from "./HomeBookingCard";
 import {
   EDITOR_LABEL_CLASS,
   EditorCard,
@@ -128,81 +129,10 @@ export function HomeSecondarySections({
       </div>
 
       {/* 9. Online Reservations, Hours & Concierge */}
-      <EditorCard title="9. Online Reservations, Hours & Concierge">
-        <div className="grid gap-4 sm:grid-cols-3">
-          <EditorInput
-            label="Badge"
-            value={content.booking.badge}
-            onChange={(v) => updateSection("booking", "badge", v)}
-          />
-          <EditorInput
-            label="Title Start"
-            value={content.booking.titleStart}
-            onChange={(v) => updateSection("booking", "titleStart", v)}
-          />
-          <EditorInput
-            label="Highlight"
-            value={content.booking.titleHighlight}
-            onChange={(v) => updateSection("booking", "titleHighlight", v)}
-          />
-          <EditorTextarea
-            className="sm:col-span-3"
-            label="Description"
-            value={content.booking.description}
-            onChange={(v) => updateSection("booking", "description", v)}
-          />
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-2 pt-3 border-t border-[#EFEAE0]">
-          <div className="space-y-2.5">
-            <p className={EDITOR_LABEL_CLASS}>Opening Hours</p>
-            {content.booking.openingHours.map((item, idx) => (
-              <div key={item.day} className="grid grid-cols-5 gap-2 items-center">
-                <span className="col-span-2 text-xs font-semibold text-gray-700">
-                  {item.day}
-                </span>
-                <input
-                  type="text"
-                  value={item.hours}
-                  onChange={(e) => {
-                    const next = [...content.booking.openingHours];
-                    next[idx] = { ...item, hours: e.target.value };
-                    updateSection("booking", "openingHours", next);
-                  }}
-                  className="col-span-3 rounded-lg border border-gray-300 bg-[#FAF8F4] px-3 py-2 text-xs text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white"
-                />
-              </div>
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            <p className={EDITOR_LABEL_CLASS}>Direct Concierge Bar</p>
-            <EditorInput
-              label="Concierge Title"
-              value={content.booking.conciergeTitle}
-              onChange={(v) => updateSection("booking", "conciergeTitle", v)}
-            />
-            <div className="grid grid-cols-2 gap-3">
-              <EditorInput
-                label="Phone"
-                value={content.booking.conciergePhone}
-                onChange={(v) => updateSection("booking", "conciergePhone", v)}
-              />
-              <EditorInput
-                label="Region"
-                value={content.booking.conciergeRegion}
-                onChange={(v) => updateSection("booking", "conciergeRegion", v)}
-              />
-            </div>
-            <EditorInput
-              type="email"
-              label="Email"
-              value={content.booking.conciergeEmail}
-              onChange={(v) => updateSection("booking", "conciergeEmail", v)}
-            />
-          </div>
-        </div>
-      </EditorCard>
+      <HomeBookingCard
+        booking={content.booking}
+        onUpdate={(field, value) => updateSection("booking", field, value)}
+      />
     </>
   );
 }

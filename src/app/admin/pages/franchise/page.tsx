@@ -13,6 +13,7 @@ import {
   EditorInput,
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
+import { FranchiseEcosystemCard } from "@/components/admin/editors/franchise/FranchiseEcosystemCard";
 
 export default function AdminFranchisePageEditor() {
   const [pageId, setPageId] = useState<number | null>(null);
@@ -145,65 +146,10 @@ export default function AdminFranchisePageEditor() {
       </EditorCard>
 
       {/* 3. Partnership Ecosystem & 4 Pillars */}
-      <EditorCard title="3. Partnership Ecosystem & Pillars">
-        <div className="grid gap-4 sm:grid-cols-2">
-          <EditorInput
-            label="Badge"
-            value={content.ecosystem.badge}
-            onChange={(v) => updateSection("ecosystem", "badge", v)}
-          />
-          <EditorInput
-            label="Eyebrow"
-            value={content.ecosystem.eyebrow}
-            onChange={(v) => updateSection("ecosystem", "eyebrow", v)}
-          />
-          <EditorInput
-            label="Title Start"
-            value={content.ecosystem.titleStart}
-            onChange={(v) => updateSection("ecosystem", "titleStart", v)}
-          />
-          <EditorInput
-            label="Title Highlight (Gold)"
-            value={content.ecosystem.titleHighlight}
-            onChange={(v) => updateSection("ecosystem", "titleHighlight", v)}
-          />
-          <EditorTextarea
-            className="sm:col-span-2"
-            label="Description"
-            value={content.ecosystem.description}
-            onChange={(v) => updateSection("ecosystem", "description", v)}
-          />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 pt-2">
-          {content.ecosystem.pillars.map((pillar, idx) => (
-            <div
-              key={`pillar-${idx}`}
-              className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4 space-y-3"
-            >
-              <EditorInput
-                label={`Pillar ${idx + 1} Title`}
-                value={pillar.title}
-                onChange={(v) => {
-                  const next = [...content.ecosystem.pillars];
-                  next[idx] = { ...pillar, title: v };
-                  updateSection("ecosystem", "pillars", next);
-                }}
-              />
-              <EditorTextarea
-                rows={3}
-                label="Description"
-                value={pillar.description}
-                onChange={(v) => {
-                  const next = [...content.ecosystem.pillars];
-                  next[idx] = { ...pillar, description: v };
-                  updateSection("ecosystem", "pillars", next);
-                }}
-              />
-            </div>
-          ))}
-        </div>
-      </EditorCard>
+      <FranchiseEcosystemCard
+        ecosystem={content.ecosystem}
+        onUpdate={(field, value) => updateSection("ecosystem", field, value)}
+      />
     </PageEditorShell>
   );
 }

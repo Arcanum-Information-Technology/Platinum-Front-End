@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { FormSubmittedNotice } from "@/components/ui/FormSubmittedNotice";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import { createInquiryApi } from "@/lib/api";
 import {
@@ -81,24 +82,12 @@ export default function FranchiseApplicationSection({
 
         <FadeIn delay={0.12} className="rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-10 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
           {submitted ? (
-            <div className="py-10 text-center space-y-3">
-              <CheckCircle2 className="w-12 h-12 text-[#9A6F21] mx-auto" />
-              <h3 className="font-serif text-2xl text-[#1A1D24]">
-                Application Submitted
-              </h3>
-              <p className="text-sm text-[#4A4F5A] max-w-md mx-auto leading-relaxed">
-                Thank you for your interest in partnering with Platinum
-                Hospitality Management. Our franchise team will reach out
-                shortly to schedule your discovery call.
-              </p>
-              <button
-                type="button"
-                onClick={() => setSubmitted(false)}
-                className="mt-2 px-6 py-2.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-wider uppercase cursor-pointer"
-              >
-                Submit Another Application
-              </button>
-            </div>
+            <FormSubmittedNotice
+              title="Application Submitted"
+              description="Thank you for your interest in partnering with Platinum Hospitality Management. Our franchise team will reach out shortly to schedule your discovery call."
+              buttonLabel="Submit Another Application"
+              onReset={() => setSubmitted(false)}
+            />
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               {error && (
