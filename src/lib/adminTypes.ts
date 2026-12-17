@@ -90,3 +90,13 @@ export interface CmsPage {
   isSystem: boolean;
   updatedAt?: string;
 }
+
+export interface AdminActivityLog {
+  id: number;
+  actorName: string;
+  actorEmail: string | null;
+  action: string;
+  description: string;
+  ipAddress: string;
+  createdAt: string;
+}

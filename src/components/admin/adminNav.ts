@@ -15,6 +15,7 @@ import {
   Search,
   Users,
   Settings,
+  Activity,
 } from "lucide-react";
 
 export interface AdminNavItem {
@@ -82,6 +83,7 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
     title: "System",
     items: [
+      { label: "Activity Logs", href: "/admin/activity-logs", icon: Activity },
       { label: "System Settings", href: "/admin/settings", icon: Settings },
     ],
   },

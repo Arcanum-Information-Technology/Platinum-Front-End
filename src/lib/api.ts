@@ -30,3 +30,4 @@ export {
   updatePageApi,
   deletePageApi,
 } from "./api/pages";
+export { fetchActivityLogs } from "./api/activityLogs";
