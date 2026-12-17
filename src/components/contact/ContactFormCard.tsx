@@ -4,11 +4,19 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 import { createInquiryApi } from "@/lib/api";
+import {
+  DEFAULT_CONTACT_PAGE_CONTENT,
+  type ContactPageContent,
+} from "@/lib/subpageContent";
 
 const INPUT_CLASS =
   "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]";
 
-export default function ContactFormCard() {
+export default function ContactFormCard({
+  content = DEFAULT_CONTACT_PAGE_CONTENT.form,
+}: {
+  content?: ContactPageContent["form"];
+}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -74,11 +82,10 @@ export default function ContactFormCard() {
         ) : (
           <>
             <h3 className="font-serif text-2xl font-bold text-[#1A1D24] mb-1.5">
-              Send Us A Message
+              {content.title}
             </h3>
             <p className="text-xs sm:text-[13px] text-[#5C6270] mb-6">
-              Fill out the inquiry form below and our partnerships desk will
-              respond promptly.
+              {content.subtitle}
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -163,7 +170,7 @@ export default function ContactFormCard() {
                 disabled={submitting}
                 className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 disabled:opacity-60 transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{submitting ? "Sending..." : "Send Message"}</span>
+                <span>{submitting ? "Sending..." : content.ctaText}</span>
                 <ArrowRight className="w-4 h-4 text-[#0d121c]" />
               </button>
             </form>

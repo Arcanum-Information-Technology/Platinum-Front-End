@@ -11,18 +11,22 @@ import AboutFooter from "@/components/about-us/AboutFooter";
 import { fetchPageBySlug } from "@/lib/api";
 import {
   DEFAULT_CONTACT_PAGE_CONTENT,
+  mergeContactContent,
   type ContactPageContent,
 } from "@/lib/subpageContent";
 
 export default function ContactUsPage() {
   const [modalMode, setModalMode] = useState<ModalMode>(null);
-  const [hero, setHero] = useState(DEFAULT_CONTACT_PAGE_CONTENT.hero);
+  const [content, setContent] = useState<ContactPageContent>(
+    DEFAULT_CONTACT_PAGE_CONTENT
+  );
 
   useEffect(() => {
     fetchPageBySlug("/contact-us").then((page) => {
-      const sec = page?.sections as Partial<ContactPageContent> | undefined;
-      if (sec?.hero) {
-        setHero({ ...DEFAULT_CONTACT_PAGE_CONTENT.hero, ...sec.hero });
+      if (page?.sections) {
+        setContent(
+          mergeContactContent(page.sections as Partial<ContactPageContent>)
+        );
       }
     });
   }, []);
@@ -30,8 +34,8 @@ export default function ContactUsPage() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
-        <ContactHero onOpenModal={setModalMode} content={hero} />
-        <ContactMainSection />
+        <ContactHero onOpenModal={setModalMode} content={content.hero} />
+        <ContactMainSection info={content.info} form={content.form} />
         <HomeNewsletterSection />
         <AboutFooter onOpenModal={setModalMode} />
         <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />

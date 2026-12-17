@@ -2,6 +2,10 @@
 
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SlideIn } from "@/components/home/MotionPrimitives";
+import {
+  DEFAULT_CONTACT_PAGE_CONTENT,
+  type ContactPageContent,
+} from "@/lib/subpageContent";
 
 const SOCIAL_LINKS = [
   { label: "Facebook", symbol: "f" },
@@ -10,24 +14,25 @@ const SOCIAL_LINKS = [
   { label: "X", symbol: "𝕏" },
 ];
 
-export default function ContactInfoColumn() {
+export default function ContactInfoColumn({
+  content = DEFAULT_CONTACT_PAGE_CONTENT.info,
+}: {
+  content?: ContactPageContent["info"];
+}) {
   return (
     <SlideIn direction="left" className="lg:col-span-5 space-y-7">
       <div>
         <span className="inline-block px-3.5 py-1 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
-          Business &amp; Partnership Enquiries
+          {content.badge}
         </span>
 
         <h2 className="font-serif font-bold text-3xl sm:text-4xl leading-[1.15] tracking-tight text-[#1A1D24] mb-4">
-          Connect Directly With Our{" "}
-          <span className="text-gold-dark">Corporate Team</span>
+          {content.titleStart}{" "}
+          <span className="text-gold-dark">{content.titleHighlight}</span>
         </h2>
 
         <p className="text-sm text-[#4A4F5A] leading-relaxed">
-          Connect with Platinum Hospitality Management for franchise
-          opportunities, brand partnerships, and hospitality management
-          solutions. Our team is ready to assist you with strategic guidance and
-          collaboration discussions.
+          {content.description}
         </p>
       </div>
 
@@ -41,7 +46,7 @@ export default function ContactInfoColumn() {
               Location
             </p>
             <p className="text-sm font-medium text-[#1A1D24] mt-0.5">
-              United Arab Emirates
+              {content.location}
             </p>
           </div>
         </div>
@@ -55,10 +60,10 @@ export default function ContactInfoColumn() {
               Phone
             </p>
             <a
-              href="tel:02-555-6900"
+              href={`tel:${content.phone}`}
               className="text-sm font-medium text-[#1A1D24] hover:text-[#8A631D] transition-colors mt-0.5 block"
             >
-              02-555-6900
+              {content.phone}
             </a>
           </div>
         </div>
@@ -72,10 +77,10 @@ export default function ContactInfoColumn() {
               Email
             </p>
             <a
-              href="mailto:info@platinumhospitality.ae"
+              href={`mailto:${content.email}`}
               className="text-sm font-medium text-[#1A1D24] hover:text-[#8A631D] transition-colors mt-0.5 block"
             >
-              info@platinumhospitality.ae
+              {content.email}
             </a>
           </div>
         </div>
