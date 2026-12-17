@@ -245,15 +245,19 @@ export async function deleteInquiryApi(code: string): Promise<void> {
 }
 
 const DEFAULT_CMS_PAGES: CmsPage[] = [
-  { id: 1, title: "Home", slug: "/", template: "Home", sectionsCount: 8, status: "published", isSystem: true },
-  { id: 2, title: "About Us", slug: "/about-us", template: "About", sectionsCount: 7, status: "published", isSystem: true },
+  { id: 1, title: "Home", slug: "/", template: "Home", sectionsCount: 10, status: "published", isSystem: true },
+  { id: 2, title: "About Us", slug: "/about-us", template: "About", sectionsCount: 8, status: "published", isSystem: true },
   { id: 3, title: "Brands", slug: "/brands", template: "Brands", sectionsCount: 4, status: "published", isSystem: true },
   { id: 4, title: "Franchise", slug: "/franchise", template: "Franchise", sectionsCount: 3, status: "published", isSystem: true },
-  { id: 5, title: "Contact Us", slug: "/contact-us", template: "Contact", sectionsCount: 2, status: "published", isSystem: true },
+  { id: 5, title: "Contact Us", slug: "/contact-us", template: "Contact", sectionsCount: 3, status: "published", isSystem: true },
   { id: 6, title: "Catering", slug: "/catering", template: "Catering", sectionsCount: 3, status: "published", isSystem: true },
-  { id: 7, title: "Shakespeare Middle East", slug: "/brands/shakespeare", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 7, title: "Shakespeare", slug: "/brands/shakespeare", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
   { id: 8, title: "Otantik Café & Restaurant", slug: "/brands/otantik", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
   { id: 9, title: "Chinese Connection", slug: "/brands/chinese-connection", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 10, title: "Gibran & Co", slug: "/brands/gibran", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 11, title: "Istanbul Tantouni", slug: "/brands/istanbul-tantouni", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 12, title: "Shawarma King", slug: "/brands/shawarma-king", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
+  { id: 13, title: "BOGO", slug: "/brands/bogo", template: "Brand", sectionsCount: 6, status: "published", isSystem: false },
 ];
 
 export async function fetchPages(): Promise<CmsPage[]> {
