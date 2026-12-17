@@ -28,6 +28,48 @@ const CONTACT_STATUS_OPTIONS: Array<{ value: InquiryStatus; label: string }> = [
   { value: "archived", label: "Archived" },
 ];
 
+export const INQUIRY_STATUS_STYLES: Record<
+  InquiryStatus,
+  { dot: string; select: string }
+> = {
+  new: {
+    dot: "bg-[#D4AF37]",
+    select: "border-[#C99A3D]/60 bg-[#FAF2E1] text-[#7A5312] focus:border-[#9C7024]",
+  },
+  in_review: {
+    dot: "bg-sky-500",
+    select: "border-sky-300 bg-sky-50 text-sky-700 focus:border-sky-500",
+  },
+  contacted: {
+    dot: "bg-sky-500",
+    select: "border-sky-300 bg-sky-50 text-sky-700 focus:border-sky-500",
+  },
+  discovery_call: {
+    dot: "bg-purple-500",
+    select: "border-purple-300 bg-purple-50 text-purple-700 focus:border-purple-500",
+  },
+  responded: {
+    dot: "bg-emerald-500",
+    select: "border-emerald-300 bg-emerald-50 text-emerald-700 focus:border-emerald-500",
+  },
+  approved: {
+    dot: "bg-emerald-500",
+    select: "border-emerald-300 bg-emerald-50 text-emerald-700 focus:border-emerald-500",
+  },
+  resolved: {
+    dot: "bg-emerald-500",
+    select: "border-emerald-300 bg-emerald-50 text-emerald-700 focus:border-emerald-500",
+  },
+  declined: {
+    dot: "bg-red-500",
+    select: "border-red-300 bg-red-50 text-red-700 focus:border-red-500",
+  },
+  archived: {
+    dot: "bg-slate-400",
+    select: "border-slate-300 bg-slate-100 text-slate-700 focus:border-slate-500",
+  },
+};
+
 export function getInquiryStatusOptions(
   type: InquiryType,
   currentStatus?: InquiryStatus

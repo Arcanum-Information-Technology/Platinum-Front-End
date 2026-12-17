@@ -2,6 +2,7 @@ import { Calendar, Trash2 } from "lucide-react";
 import type { AdminBooking, BookingStatus } from "@/lib/adminTypes";
 import {
   BOOKING_STATUS_OPTIONS,
+  BOOKING_STATUS_STYLES,
   formatBookingDateParts,
 } from "./bookingHelpers";
 
@@ -69,13 +70,7 @@ export function BookingsTable({
                       <div className="flex items-center gap-2.5">
                         <span
                           className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                            b.status === "pending"
-                              ? "bg-[#D4AF37]"
-                              : b.status === "confirmed"
-                              ? "bg-emerald-500"
-                              : b.status === "cancelled"
-                              ? "bg-red-500"
-                              : "bg-gray-300"
+                            BOOKING_STATUS_STYLES[b.status]?.dot ?? "bg-gray-300"
                           }`}
                         />
                         <div>
@@ -130,9 +125,8 @@ export function BookingsTable({
                           onStatusChange(b.id, e.target.value as BookingStatus)
                         }
                         className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold outline-none cursor-pointer ${
-                          b.status === "cancelled"
-                            ? "border-red-300 bg-red-50 text-red-700 focus:border-red-500"
-                            : "border-gray-300 bg-[#FAF8F4] text-gray-800 focus:border-[#C99A3D] focus:bg-white"
+                          BOOKING_STATUS_STYLES[b.status]?.select ??
+                          "border-gray-300 bg-[#FAF8F4] text-gray-800"
                         }`}
                       >
                         {BOOKING_STATUS_OPTIONS.map((opt) => (
