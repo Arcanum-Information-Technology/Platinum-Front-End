@@ -21,7 +21,16 @@ export interface AdminBooking {
 }
 
 export type InquiryType = "franchise" | "catering" | "contact";
-export type InquiryStatus = "new" | "in_review" | "responded";
+export type InquiryStatus =
+  | "new"
+  | "in_review"
+  | "responded"
+  | "discovery_call"
+  | "approved"
+  | "declined"
+  | "contacted"
+  | "resolved"
+  | "archived";
 
 export interface AdminInquiry {
   id: string;
