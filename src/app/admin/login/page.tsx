@@ -27,8 +27,11 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F7F5F0] px-4 text-[#1A1D24]">
-      <div className="w-full max-w-md rounded-2xl border border-[#E6DFD3] bg-white p-8 shadow-sm">
+    <div
+      className="relative flex min-h-screen items-center justify-center bg-[#F7F5F0] bg-cover bg-center bg-no-repeat px-4 text-[#1A1D24]"
+      style={{ backgroundImage: "url('/images/admin-login-bg.jpg')" }}
+    >
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#E6DFD3]/90 bg-white/90 p-8 shadow-xl backdrop-blur-md">
         <div className="mb-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9C7024]">
             Platinum Hospitality
