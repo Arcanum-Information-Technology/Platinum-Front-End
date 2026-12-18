@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import AdminSidebar from "./AdminSidebar";
 import AdminTopbar from "./AdminTopbar";
+import { AdminAuthProvider } from "./AdminAuthContext";
 import { fetchCurrentAdmin, type AdminUser } from "@/lib/api";
 
 export default function AdminShell({
@@ -46,20 +47,22 @@ export default function AdminShell({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F7F5F0] text-[#1A1D24]">
-      <AdminSidebar
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />
-      <div className="flex flex-1 flex-col min-w-0">
-        <AdminTopbar
-          user={user}
-          onOpenMobileMenu={() => setMobileOpen(true)}
+    <AdminAuthProvider value={user}>
+      <div className="flex min-h-screen bg-[#F7F5F0] text-[#1A1D24]">
+        <AdminSidebar
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
         />
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
-        </main>
+        <div className="flex flex-1 flex-col min-w-0">
+          <AdminTopbar
+            user={user}
+            onOpenMobileMenu={() => setMobileOpen(true)}
+          />
+          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+            <div className="mx-auto max-w-6xl">{children}</div>
+          </main>
+        </div>
       </div>
-    </div>
+    </AdminAuthProvider>
   );
 }

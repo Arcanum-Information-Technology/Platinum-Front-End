@@ -5,6 +5,9 @@ export interface AdminUser {
   name: string;
   email: string;
   role: string;
+  roles?: string[];
+  permissions?: string[];
+  isActive?: boolean;
 }
 
 export async function loginAdminApi(

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { ADMIN_NAV_SECTIONS } from "./adminNav";
+import { useAdminAuth } from "./AdminAuthContext";
+import { hasAnyPermission } from "@/lib/rbac";
 import { fetchBookings, fetchInquiries } from "@/lib/api";
 
 interface AdminSidebarProps {
@@ -13,6 +15,7 @@ interface AdminSidebarProps {
 }
 
 function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
+  const user = useAdminAuth();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const currentTab = searchParams.get("tab");
@@ -61,15 +64,20 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
 
   return (
     <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-      {ADMIN_NAV_SECTIONS.map((section, idx) => (
-        <div key={section.title ?? `section-${idx}`}>
-          {section.title && (
-            <p className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500">
-              {section.title}
-            </p>
-          )}
-          <ul className="space-y-0.5">
-            {section.items.map((item) => {
+      {ADMIN_NAV_SECTIONS.map((section, idx) => {
+        const visibleItems = section.items.filter((item) =>
+          hasAnyPermission(user, item.requiredPermissions)
+        );
+        if (visibleItems.length === 0) return null;
+        return (
+          <div key={section.title ?? `section-${idx}`}>
+            {section.title && (
+              <p className="px-3 mb-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-gray-500">
+                {section.title}
+              </p>
+            )}
+            <ul className="space-y-0.5">
+              {visibleItems.map((item) => {
               const Icon = item.icon;
               const active = isItemActive(item.href);
               const badgeCount = counts[item.href] ?? 0;
@@ -109,8 +117,9 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
               );
             })}
           </ul>
-        </div>
-      ))}
+          </div>
+        );
+      })}
     </nav>
   );
 }
