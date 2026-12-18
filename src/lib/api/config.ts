@@ -1,9 +1,13 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-export async function uploadImageApi(file: File): Promise<string> {
+export async function uploadImageApi(
+  file: File,
+  scope?: "library"
+): Promise<string> {
   const formData = new FormData();
   formData.append("file", file);
+  if (scope) formData.append("scope", scope);
 
   const res = await fetch("/api/upload", {
     method: "POST",

@@ -51,12 +51,12 @@ async function scanDirectory(
 
 export async function GET() {
   const pubDir = path.join(process.cwd(), "public");
-  const [uploadedImages, uploadedVideos] = await Promise.all([
-    scanDirectory(path.join(pubDir, "images", "uploads"), "/images/uploads", "image", true),
+  const [libraryImages, libraryVideos] = await Promise.all([
+    scanDirectory(path.join(pubDir, "media", "images"), "/media/images", "image", true),
     scanDirectory(path.join(pubDir, "media", "videos"), "/media/videos", "video", true),
   ]);
 
-  const all = [...uploadedVideos, ...uploadedImages].sort(
+  const all = [...libraryVideos, ...libraryImages].sort(
     (a, b) => new Date(b.modifiedAt).getTime() - new Date(a.modifiedAt).getTime()
   );
   return NextResponse.json(all);
@@ -66,11 +66,11 @@ export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
   const url = searchParams.get("url") || "";
 
-  const isUploadedImage = url.startsWith("/images/uploads/");
-  const isUploadedVideo = url.startsWith("/media/videos/");
-  if (!isUploadedImage && !isUploadedVideo) {
+  const isLibraryImage = url.startsWith("/media/images/");
+  const isLibraryVideo = url.startsWith("/media/videos/");
+  if (!isLibraryImage && !isLibraryVideo) {
     return NextResponse.json(
-      { error: "Core site images cannot be deleted" },
+      { error: "Only Media Library files can be deleted" },
       { status: 400 }
     );
   }

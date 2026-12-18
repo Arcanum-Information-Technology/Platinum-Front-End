@@ -37,7 +37,7 @@ export default function AdminMediaPage() {
     setError(null);
     try {
       for (const file of Array.from(files)) {
-        await uploadImageApi(file);
+        await uploadImageApi(file, "library");
       }
       await loadMedia();
     } catch (err) {

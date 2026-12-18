@@ -23,6 +23,7 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
+    const scope = formData.get("scope");
 
     if (!(file instanceof File)) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
@@ -58,8 +59,11 @@ export async function POST(request: Request) {
       .slice(0, 40);
 
     const fileName = `${baseName || "media"}-${Date.now()}${ext}`;
+    const isLibrary = scope === "library";
     const relativeDir = isVideo
       ? path.join("media", "videos")
+      : isLibrary
+      ? path.join("media", "images")
       : path.join("images", "uploads");
     const uploadDir = path.join(process.cwd(), "public", relativeDir);
     await mkdir(uploadDir, { recursive: true });
@@ -67,6 +71,8 @@ export async function POST(request: Request) {
 
     const url = isVideo
       ? `/media/videos/${fileName}`
+      : isLibrary
+      ? `/media/images/${fileName}`
       : `/images/uploads/${fileName}`;
 
     return NextResponse.json({
