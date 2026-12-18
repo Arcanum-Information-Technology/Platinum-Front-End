@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 
-const ALLOWED_TYPES = new Set([
+const IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
@@ -10,7 +10,14 @@ const ALLOWED_TYPES = new Set([
   "image/avif",
 ]);
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5MB
+const VIDEO_TYPES = new Set([
+  "video/mp4",
+  "video/webm",
+  "video/quicktime",
+]);
+
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // 10MB
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50MB
 
 export async function POST(request: Request) {
   try {
@@ -18,22 +25,23 @@ export async function POST(request: Request) {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
+      return NextResponse.json({ error: "No file provided" }, { status: 400 });
+    }
+
+    const isImage = IMAGE_TYPES.has(file.type);
+    const isVideo = VIDEO_TYPES.has(file.type);
+
+    if (!isImage && !isVideo) {
       return NextResponse.json(
-        { error: "No image file provided" },
+        { error: "Unsupported format. Upload JPG, PNG, WebP, SVG, MP4, WebM, or MOV." },
         { status: 400 }
       );
     }
 
-    if (!ALLOWED_TYPES.has(file.type)) {
+    const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES;
+    if (file.size > maxBytes) {
       return NextResponse.json(
-        { error: "Unsupported image format" },
-        { status: 400 }
-      );
-    }
-
-    if (file.size > MAX_BYTES) {
-      return NextResponse.json(
-        { error: "Image must be 5MB or smaller" },
+        { error: `File must be ${isVideo ? "50MB" : "10MB"} or smaller` },
         { status: 400 }
       );
     }
@@ -41,7 +49,7 @@ export async function POST(request: Request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const ext = path.extname(file.name) || ".jpg";
+    const ext = path.extname(file.name) || (isVideo ? ".mp4" : ".jpg");
     const baseName = path
       .basename(file.name, ext)
       .toLowerCase()
@@ -49,16 +57,28 @@ export async function POST(request: Request) {
       .replace(/-+/g, "-")
       .slice(0, 40);
 
-    const fileName = `${baseName || "brand-image"}-${Date.now()}${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "images", "uploads");
+    const fileName = `${baseName || "media"}-${Date.now()}${ext}`;
+    const relativeDir = isVideo
+      ? path.join("media", "videos")
+      : path.join("images", "uploads");
+    const uploadDir = path.join(process.cwd(), "public", relativeDir);
     await mkdir(uploadDir, { recursive: true });
     await writeFile(path.join(uploadDir, fileName), buffer);
 
-    return NextResponse.json({ url: `/images/uploads/${fileName}` });
+    const url = isVideo
+      ? `/media/videos/${fileName}`
+      : `/images/uploads/${fileName}`;
+
+    return NextResponse.json({
+      url,
+      kind: isVideo ? "video" : "image",
+      name: fileName,
+      size: file.size,
+    });
   } catch (err) {
     console.error("Upload failed:", err);
     return NextResponse.json(
-      { error: "Failed to upload image" },
+      { error: "Failed to upload media" },
       { status: 500 }
     );
   }

@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   LayoutDashboard,
   FileText,
-  Navigation,
   CalendarCheck,
   UtensilsCrossed,
   MessageSquare,
@@ -40,7 +39,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     title: "Website CMS",
     items: [
       { label: "Pages & Sections", href: "/admin/pages", icon: FileText },
-      { label: "Navigation Menus", href: "/admin/navigation", icon: Navigation },
     ],
   },
   {
