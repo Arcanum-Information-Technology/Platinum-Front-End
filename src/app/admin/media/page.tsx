@@ -48,7 +48,9 @@ export default function AdminMediaPage() {
   };
 
   const handleCopy = (url: string) => {
-    navigator.clipboard.writeText(url);
+    const fullUrl =
+      typeof window !== "undefined" ? `${window.location.origin}${url}` : url;
+    navigator.clipboard.writeText(fullUrl);
     setCopiedUrl(url);
     setTimeout(() => setCopiedUrl(null), 1500);
   };

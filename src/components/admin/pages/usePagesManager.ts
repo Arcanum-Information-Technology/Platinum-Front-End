@@ -45,7 +45,7 @@ export function usePagesManager() {
   const openCreateModal = () => {
     setEditingPage(null);
     setFormTitle("");
-    setFormSlug("/");
+    setFormSlug("");
     setFormTemplate("Landing");
     setFormSectionsCount(1);
     setFormStatus("published");
@@ -82,9 +82,17 @@ export function usePagesManager() {
           prev.map((p) => (p.id === updated.id ? updated : p))
         );
       } else {
+        const autoSlug =
+          formSlug.trim() ||
+          "/" +
+          formTitle
+            .trim()
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/(^-|-$)/g, "");
         const created = await createPageApi({
           title: formTitle,
-          slug: formSlug,
+          slug: autoSlug,
           template: formTemplate,
           sectionsCount: Number(formSectionsCount),
           status: formStatus,

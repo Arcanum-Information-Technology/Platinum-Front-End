@@ -1,4 +1,11 @@
-import { Check, Copy, Film, Image as ImageIcon, Trash2 } from "lucide-react";
+import {
+  Check,
+  Copy,
+  ExternalLink,
+  Film,
+  Image as ImageIcon,
+  Trash2,
+} from "lucide-react";
 import type { MediaAssetItem } from "@/app/api/media/route";
 
 interface MediaGridProps {
@@ -104,11 +111,21 @@ export function MediaGrid({
                   )}
                 </button>
 
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open media in new tab"
+                  className="rounded-lg border border-gray-300 bg-white p-1.5 text-gray-700 hover:border-[#C99A3D] hover:text-[#855D19] transition-colors"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+
                 {item.deletable && (
                   <button
                     type="button"
                     onClick={() => onDelete(item)}
-                    title="Delete uploaded file"
+                    title="Delete uploaded media"
                     className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100 transition-colors cursor-pointer"
                   >
                     <Trash2 className="h-3.5 w-3.5" />

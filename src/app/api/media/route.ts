@@ -71,7 +71,7 @@ export async function DELETE(request: Request) {
   const isUploadedVideo = url.startsWith("/media/videos/");
   if (!isUploadedImage && !isUploadedVideo) {
     return NextResponse.json(
-      { error: "Only uploaded media files can be deleted" },
+      { error: "Core site images cannot be deleted" },
       { status: 400 }
     );
   }

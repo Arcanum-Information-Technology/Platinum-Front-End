@@ -2,17 +2,17 @@ import Link from "next/link";
 import { Copy, Eye, LayoutGrid, Layers, Pencil, Trash2 } from "lucide-react";
 import type { CmsPage } from "@/lib/adminTypes";
 
-export function getPageEditorHref(slug: string): string | null {
-  if (slug === "/") return "/admin/pages/home";
-  if (slug === "/about-us") return "/admin/pages/about-us";
-  if (slug === "/brands") return "/admin/pages/brands";
-  if (slug === "/franchise") return "/admin/pages/franchise";
-  if (slug === "/contact-us") return "/admin/pages/contact-us";
-  if (slug === "/catering") return "/admin/pages/catering";
-  if (slug.startsWith("/brands/")) {
-    return slug.replace("/brands/", "/admin/brands/");
+export function getPageEditorHref(page: CmsPage): string {
+  if (page.slug === "/") return "/admin/pages/home";
+  if (page.slug === "/about-us") return "/admin/pages/about-us";
+  if (page.slug === "/brands") return "/admin/pages/brands";
+  if (page.slug === "/franchise") return "/admin/pages/franchise";
+  if (page.slug === "/contact-us") return "/admin/pages/contact-us";
+  if (page.slug === "/catering") return "/admin/pages/catering";
+  if (page.slug.startsWith("/brands/")) {
+    return page.slug.replace("/brands/", "/admin/brands/");
   }
-  return null;
+  return `/admin/pages/${page.id}`;
 }
 
 interface PagesTableProps {
@@ -67,7 +67,7 @@ export function PagesTable({
               </tr>
             ) : (
               pages.map((page) => {
-                const editorHref = getPageEditorHref(page.slug);
+                const editorHref = getPageEditorHref(page);
                 return (
                   <tr
                     key={page.id}
