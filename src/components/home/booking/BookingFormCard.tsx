@@ -1,34 +1,15 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Calendar } from "lucide-react";
+import { Calendar, PauseCircle } from "lucide-react";
 import { FormSubmittedNotice } from "@/components/ui/FormSubmittedNotice";
 import { SlideIn } from "@/components/home/MotionPrimitives";
-import { createBookingApi } from "@/lib/api";
-
-const VENUES = [
-  "Shakespeare Middle East",
-  "Otantik Café & Restaurant",
-  "Chinese Connection",
-  "Gibran & Co",
-  "Istanbul Tantouni",
-  "Shawarma King",
-  "BOGO",
-];
-
-const SLUG_TO_VENUE: Record<string, string> = {
-  shakespeare: "Shakespeare Middle East",
-  otantik: "Otantik Café & Restaurant",
-  "chinese-connection": "Chinese Connection",
-  gibran: "Gibran & Co",
-  "istanbul-tantouni": "Istanbul Tantouni",
-  "shawarma-king": "Shawarma King",
-  bogo: "BOGO",
-};
-
-const VENUE_TO_SLUG: Record<string, string> = Object.fromEntries(
-  Object.entries(SLUG_TO_VENUE).map(([slug, name]) => [name, slug])
-);
+import { createBookingApi, fetchCorporateProfile } from "@/lib/api";
+import {
+  BOOKING_VENUES,
+  SLUG_TO_VENUE,
+  VENUE_TO_SLUG,
+} from "./bookingConstants";
 
 const INPUT_CLASS =
   "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#8E939E] focus:outline-none focus:border-[#9A6F21]";
@@ -37,11 +18,12 @@ export default function BookingFormCard() {
   const [guestName, setGuestName] = useState("");
   const [guestPhone, setGuestPhone] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
-  const [selectedVenue, setSelectedVenue] = useState(VENUES[0]);
+  const [selectedVenue, setSelectedVenue] = useState(BOOKING_VENUES[0]);
   const [specialRequest, setSpecialRequest] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [bookingsPaused, setBookingsPaused] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -49,6 +31,9 @@ export default function BookingFormCard() {
     if (venueSlug && SLUG_TO_VENUE[venueSlug]) {
       setSelectedVenue(SLUG_TO_VENUE[venueSlug]);
     }
+    fetchCorporateProfile().then((p) => {
+      if (p && !p.isLiveAcceptingBookings) setBookingsPaused(true);
+    });
   }, []);
 
   const handleSubmit = async (e: FormEvent) => {
@@ -69,8 +54,11 @@ export default function BookingFormCard() {
       setGuestEmail("");
       setSpecialRequest("");
       setSubmitted(true);
-    } catch {
-      setError("Could not submit reservation right now. Please try again.");
+    } catch (err) {
+      setError(
+        (err as Error).message ||
+          "Could not submit reservation right now. Please try again."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -82,7 +70,18 @@ export default function BookingFormCard() {
       delay={0.1}
       className="lg:col-span-7 rounded-2xl border border-[#C9A45C]/35 bg-white p-6 sm:p-8 shadow-sm"
     >
-      {submitted ? (
+      {bookingsPaused ? (
+        <div className="h-full min-h-[340px] flex flex-col items-center justify-center text-center space-y-3 py-8">
+          <PauseCircle className="w-12 h-12 text-amber-600" />
+          <h3 className="font-serif text-2xl text-[#1A1D24]">
+            Online Reservations Paused
+          </h3>
+          <p className="text-sm text-[#4A4F5A] max-w-md leading-relaxed">
+            Online table bookings are temporarily paused. Please reach out to
+            our direct concierge line or email for immediate assistance.
+          </p>
+        </div>
+      ) : submitted ? (
         <FormSubmittedNotice
           title="Reservation Inquiry Received"
           description="Thank you for booking with Platinum Hospitality. Our host team will confirm your seating within 30 minutes."
@@ -160,7 +159,7 @@ export default function BookingFormCard() {
                   onChange={(e) => setSelectedVenue(e.target.value)}
                   className="w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-3.5 py-2.5 text-sm text-[#1A1D24] focus:outline-none focus:border-[#9A6F21]"
                 >
-                  {VENUES.map((venue) => (
+                  {BOOKING_VENUES.map((venue) => (
                     <option key={venue} value={venue}>
                       {venue}
                     </option>

@@ -70,7 +70,10 @@ export async function createBookingApi(payload: {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Failed to submit reservation");
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to submit reservation");
+  }
 }
 
 export async function deleteBookingApi(code: string): Promise<void> {
