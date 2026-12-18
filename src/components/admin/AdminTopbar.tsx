@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -10,7 +10,11 @@ import {
   Menu,
   Search,
 } from "lucide-react";
-import { logoutAdminApi, type AdminUser } from "@/lib/api";
+import {
+  fetchCorporateProfile,
+  logoutAdminApi,
+  type AdminUser,
+} from "@/lib/api";
 
 interface AdminTopbarProps {
   user: AdminUser;
@@ -24,6 +28,19 @@ export default function AdminTopbar({
   const router = useRouter();
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [isLiveBookings, setIsLiveBookings] = useState(true);
+
+  useEffect(() => {
+    const loadStatus = () => {
+      fetchCorporateProfile().then((p) => {
+        if (p) setIsLiveBookings(p.isLiveAcceptingBookings);
+      });
+    };
+    loadStatus();
+    window.addEventListener("corporate-settings-updated", loadStatus);
+    return () =>
+      window.removeEventListener("corporate-settings-updated", loadStatus);
+  }, []);
 
   const handleLogout = async () => {
     setSigningOut(true);
@@ -46,13 +63,29 @@ export default function AdminTopbar({
           <Menu className="h-4 w-4" />
         </button>
 
-        <div className="hidden sm:flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs">
-          <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
-          <span className="text-gray-600 font-medium">Restaurant Status:</span>
-          <span className="font-semibold text-emerald-800">
-            Live &amp; Accepting Bookings
-          </span>
-        </div>
+          <div
+            className={`hidden sm:flex items-center gap-2 rounded-full border px-3 py-1 text-xs ${
+              isLiveBookings
+                ? "border-emerald-200 bg-emerald-50"
+                : "border-amber-200 bg-amber-50"
+            }`}
+          >
+            <span
+              className={`h-2 w-2 rounded-full ${
+                isLiveBookings
+                  ? "bg-emerald-600 animate-pulse"
+                  : "bg-amber-500"
+              }`}
+            />
+            <span className="text-gray-600 font-medium">Restaurant Status:</span>
+            <span
+              className={`font-semibold ${
+                isLiveBookings ? "text-emerald-800" : "text-amber-800"
+              }`}
+            >
+              {isLiveBookings ? "Live & Accepting Bookings" : "Bookings Paused"}
+            </span>
+          </div>
       </div>
 
       <div className="flex items-center gap-2.5 sm:gap-3">

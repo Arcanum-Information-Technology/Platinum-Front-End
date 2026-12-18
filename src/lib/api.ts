@@ -35,5 +35,6 @@ export {
   loginAdminApi,
   logoutAdminApi,
   fetchCurrentAdmin,
+  changeAdminPasswordApi,
   type AdminUser,
 } from "./api/auth";

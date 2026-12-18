@@ -45,3 +45,19 @@ export async function fetchCurrentAdmin(): Promise<AdminUser | null> {
     return null;
   }
 }
+
+export async function changeAdminPasswordApi(
+  currentPassword: string,
+  newPassword: string
+): Promise<void> {
+  const res = await fetch(`${API_URL}/api/auth/password`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ currentPassword, newPassword }),
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || "Failed to update password");
+  }
+}
