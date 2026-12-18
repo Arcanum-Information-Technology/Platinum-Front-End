@@ -92,9 +92,12 @@ export default function AdminHoursPage() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#E6DFD3] bg-white px-6 py-2 shadow-2xs divide-y divide-[#F2EDE4]">
+      <div className="mx-auto max-w-2xl rounded-2xl border border-[#E6DFD3] bg-white px-6 py-2 shadow-2xs divide-y divide-[#F2EDE4]">
         {rows.map((row, idx) => (
-          <div key={row.day} className="py-4 flex flex-wrap items-center gap-4">
+          <div
+            key={row.day}
+            className="py-4 flex flex-wrap items-center justify-between gap-4"
+          >
             <div className="flex items-center gap-2.5 w-32 shrink-0">
               <span className="h-2.5 w-2.5 rounded-full bg-[#D4AF37]" />
               <span className="text-base font-bold text-gray-900">
