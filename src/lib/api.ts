@@ -44,3 +44,9 @@ export {
   updateTestimonialApi,
   deleteTestimonialApi,
 } from "./api/testimonials";
+export {
+  fetchFaqs,
+  createFaqApi,
+  updateFaqApi,
+  deleteFaqApi,
+} from "./api/faqs";

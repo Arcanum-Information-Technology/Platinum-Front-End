@@ -31,7 +31,7 @@ export function TestimonialFormModal({
   const [quote, setQuote] = useState(initial?.quote ?? "");
   const [rating, setRating] = useState(initial?.rating ?? 5);
   const [avatar, setAvatar] = useState(
-    initial?.avatar ?? "/images/brand-shakespeare-logo.jpg"
+    initial?.avatar ?? "/images/default-avatar.jpg"
   );
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? true);
   const [uploading, setUploading] = useState(false);

@@ -113,3 +113,13 @@ export interface TestimonialItem {
   isPublished: boolean;
   createdAt?: string;
 }
+
+export interface FaqItem {
+  id: number;
+  question: string;
+  answer: string;
+  category: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt?: string;
+}
