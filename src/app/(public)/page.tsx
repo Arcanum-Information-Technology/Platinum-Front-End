@@ -10,6 +10,7 @@ import HomeCateringSection from "@/components/home/HomeCateringSection";
 import HomeFranchiseSection from "@/components/home/HomeFranchiseSection";
 import HomePlatinumStandard from "@/components/home/HomePlatinumStandard";
 import HomePhilosophySection from "@/components/home/HomePhilosophySection";
+import HomeTestimonialsSection from "@/components/home/HomeTestimonialsSection";
 import HomeContactSection from "@/components/home/HomeContactSection";
 import HomeBookingSection from "@/components/home/HomeBookingSection";
 import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
@@ -41,6 +42,7 @@ export default function Home() {
         <HomeFranchiseSection content={content.franchise} />
         <HomePlatinumStandard content={content.platinumStandard} />
         <HomePhilosophySection content={content.philosophy} />
+        <HomeTestimonialsSection />
         <HomeContactSection content={content.contact} />
         <HomeBookingSection content={content.booking} />
         <HomeNewsletterSection content={content.newsletter} />

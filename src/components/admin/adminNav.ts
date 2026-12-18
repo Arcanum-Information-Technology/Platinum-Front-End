@@ -54,7 +54,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     title: "Brands & Portfolio",
     items: [
       { label: "Portfolio Brands", href: "/admin/brands", icon: Layers },
-      { label: "Signature Dishes", href: "/admin/dishes", icon: UtensilsCrossed },
       { label: "Opening Hours", href: "/admin/hours", icon: Clock },
     ],
   },

@@ -38,3 +38,9 @@ export {
   changeAdminPasswordApi,
   type AdminUser,
 } from "./api/auth";
+export {
+  fetchTestimonials,
+  createTestimonialApi,
+  updateTestimonialApi,
+  deleteTestimonialApi,
+} from "./api/testimonials";

@@ -100,3 +100,16 @@ export interface AdminActivityLog {
   ipAddress: string;
   createdAt: string;
 }
+
+export interface TestimonialItem {
+  id: number;
+  name: string;
+  role: string;
+  badge: string;
+  location: string;
+  quote: string;
+  rating: number;
+  avatar: string;
+  isPublished: boolean;
+  createdAt?: string;
+}
