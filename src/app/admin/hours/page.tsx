@@ -94,81 +94,30 @@ export default function AdminHoursPage() {
 
       <div className="rounded-2xl border border-[#E6DFD3] bg-white px-6 py-2 shadow-2xs divide-y divide-[#F2EDE4]">
         {rows.map((row, idx) => (
-          <div key={row.day} className="py-5 space-y-3">
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2.5 w-32 shrink-0">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    row.closed ? "bg-rose-500" : "bg-[#D4AF37]"
-                  }`}
-                />
-                <span className="text-base font-bold text-gray-900">
-                  {row.day}
-                </span>
-              </div>
-
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-gray-700 cursor-pointer mr-2">
-                <input
-                  type="checkbox"
-                  checked={row.closed}
-                  onChange={(e) => updateRow(idx, { closed: e.target.checked })}
-                  className="h-4 w-4 rounded border-gray-300 accent-[#9C7024]"
-                />
-                Closed This Day
-              </label>
-
-              <div className="flex flex-wrap items-center gap-3 flex-1">
-                <div className="inline-flex items-center gap-2 rounded-xl border border-[#E6DFD3] bg-[#FAF8F4] px-3 py-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-                    Slot 1:
-                  </span>
-                  <input
-                    type="time"
-                    disabled={row.closed}
-                    value={row.slot1Start}
-                    onChange={(e) => updateRow(idx, { slot1Start: e.target.value })}
-                    className="bg-transparent text-xs font-semibold text-gray-900 outline-none disabled:opacity-40"
-                  />
-                  <span className="text-gray-400">–</span>
-                  <input
-                    type="time"
-                    disabled={row.closed}
-                    value={row.slot1End}
-                    onChange={(e) => updateRow(idx, { slot1End: e.target.value })}
-                    className="bg-transparent text-xs font-semibold text-gray-900 outline-none disabled:opacity-40"
-                  />
-                </div>
-
-                <div className="inline-flex items-center gap-2 rounded-xl border border-[#E6DFD3] bg-[#FAF8F4] px-3 py-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-                    Slot 2:
-                  </span>
-                  <input
-                    type="time"
-                    disabled={row.closed}
-                    value={row.slot2Start}
-                    onChange={(e) => updateRow(idx, { slot2Start: e.target.value })}
-                    className="bg-transparent text-xs font-semibold text-gray-900 outline-none disabled:opacity-40"
-                  />
-                  <span className="text-gray-400">–</span>
-                  <input
-                    type="time"
-                    disabled={row.closed}
-                    value={row.slot2End}
-                    onChange={(e) => updateRow(idx, { slot2End: e.target.value })}
-                    className="bg-transparent text-xs font-semibold text-gray-900 outline-none disabled:opacity-40"
-                  />
-                </div>
-              </div>
+          <div key={row.day} className="py-4 flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2.5 w-32 shrink-0">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#D4AF37]" />
+              <span className="text-base font-bold text-gray-900">
+                {row.day}
+              </span>
             </div>
 
-            <div className="sm:pl-36">
+            <div className="inline-flex items-center gap-2 rounded-xl border border-[#E6DFD3] bg-[#FAF8F4] px-3 py-1.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
+                Hours:
+              </span>
               <input
-                type="text"
-                value={row.note}
-                onChange={(e) => updateRow(idx, { note: e.target.value })}
-                placeholder="Service note (e.g., Breakfast, Lunch & Corporate Dining)"
-                className="w-full rounded-xl border border-[#E6DFD3] bg-[#FAF8F4] px-4 py-2 text-xs text-gray-800 outline-none focus:border-[#C99A3D] focus:bg-white"
+                type="time"
+                value={row.startTime}
+                onChange={(e) => updateRow(idx, { startTime: e.target.value })}
+                className="bg-transparent text-xs font-semibold text-gray-900 outline-none"
+              />
+              <span className="text-gray-400">–</span>
+              <input
+                type="time"
+                value={row.endTime}
+                onChange={(e) => updateRow(idx, { endTime: e.target.value })}
+                className="bg-transparent text-xs font-semibold text-gray-900 outline-none"
               />
             </div>
           </div>
