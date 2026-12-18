@@ -100,13 +100,16 @@ export default function HomeTestimonialsSection() {
 
           <div className="flex items-center justify-between gap-4 pt-6 border-t border-[#EFEAE0]">
             <div className="flex items-center gap-3.5">
-              <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[#C9A45C]/50 shrink-0 bg-[#FAF8F4]">
+              <div className="relative h-12 w-12 shrink-0">
                 <img
-                  src={current.avatar}
+                  src={current.avatar || "/images/default-avatar.jpg"}
                   alt={current.name}
-                  className="h-full w-full object-cover"
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/default-avatar.jpg";
+                  }}
+                  className="h-full w-full rounded-full object-cover border border-[#C9A45C]/50 bg-[#FAF8F4]"
                 />
-                <CheckCircle2 className="absolute -bottom-0.5 -right-0.5 h-4 w-4 text-[#9C7024] bg-white rounded-full" />
+                <CheckCircle2 className="absolute -bottom-0.5 -right-0.5 h-4 w-4 text-[#9C7024] bg-white rounded-full shadow-2xs" />
               </div>
               <div>
                 <p className="text-sm font-semibold text-[#1A1D24]">
@@ -136,8 +139,11 @@ export default function HomeTestimonialsSection() {
                 }`}
               >
                 <img
-                  src={item.avatar}
+                  src={item.avatar || "/images/default-avatar.jpg"}
                   alt={item.name}
+                  onError={(e) => {
+                    e.currentTarget.src = "/images/default-avatar.jpg";
+                  }}
                   className="h-5 w-5 rounded-full object-cover border border-[#E6DFD3]"
                 />
                 <span>{item.name}</span>

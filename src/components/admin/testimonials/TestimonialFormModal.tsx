@@ -154,8 +154,11 @@ export function TestimonialFormModal({
 
           <div className="flex items-center gap-3 pt-1">
             <img
-              src={avatar}
+              src={avatar || "/images/default-avatar.jpg"}
               alt="Avatar preview"
+              onError={(e) => {
+                e.currentTarget.src = "/images/default-avatar.jpg";
+              }}
               className="h-12 w-12 rounded-full object-cover border border-[#E6DFD3]"
             />
             <label className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-gray-800 hover:border-[#C99A3D] cursor-pointer">

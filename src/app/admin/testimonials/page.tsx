@@ -108,8 +108,11 @@ export default function AdminTestimonialsPage() {
               <div className="flex items-center justify-between gap-3 pt-3 border-t border-[#EFEAE0]">
                 <div className="flex items-center gap-3 min-w-0">
                   <img
-                    src={item.avatar}
+                    src={item.avatar || "/images/default-avatar.jpg"}
                     alt={item.name}
+                    onError={(e) => {
+                      e.currentTarget.src = "/images/default-avatar.jpg";
+                    }}
                     className="h-10 w-10 rounded-full object-cover border border-[#E6DFD3] shrink-0"
                   />
                   <div className="min-w-0">

@@ -51,13 +51,12 @@ async function scanDirectory(
 
 export async function GET() {
   const pubDir = path.join(process.cwd(), "public");
-  const [uploadedImages, siteImages, uploadedVideos] = await Promise.all([
+  const [uploadedImages, uploadedVideos] = await Promise.all([
     scanDirectory(path.join(pubDir, "images", "uploads"), "/images/uploads", "image", true),
-    scanDirectory(path.join(pubDir, "images"), "/images", "image", false),
     scanDirectory(path.join(pubDir, "media", "videos"), "/media/videos", "video", true),
   ]);
 
-  const all = [...uploadedVideos, ...uploadedImages, ...siteImages].sort(
+  const all = [...uploadedVideos, ...uploadedImages].sort(
     (a, b) => new Date(b.modifiedAt).getTime() - new Date(a.modifiedAt).getTime()
   );
   return NextResponse.json(all);
