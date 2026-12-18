@@ -18,12 +18,8 @@ import {
   type BrandsPageContent,
 } from "@/lib/subpageContent";
 
-const FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
-  "All Brands",
-  "Cafés",
-  "Fine Dining",
-  "Casual Dining",
-  "International Cuisine",
+const DEFAULT_FILTER_TABS: ("All Brands" | BrandFilterGroup)[] = [
+  "All Brands", "Cafés", "Fine Dining", "Casual Dining", "International Cuisine",
 ];
 
 export default function BrandsPortfolioSection({
@@ -39,6 +35,13 @@ export default function BrandsPortfolioSection({
   useEffect(() => {
     fetchBrands().then(setBrands);
   }, []);
+
+  const FILTER_TABS = Array.from(
+    new Set([
+      ...DEFAULT_FILTER_TABS,
+      ...brands.flatMap((brand) => brand.filterGroups),
+    ])
+  );
 
   const filteredBrands =
     activeFilter === "All Brands"

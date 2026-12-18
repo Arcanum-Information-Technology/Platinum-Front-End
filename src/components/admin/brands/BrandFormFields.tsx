@@ -7,13 +7,7 @@ import {
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
 import { BrandDetailSectionsFields } from "./BrandDetailSectionsFields";
-
-const ALL_FILTER_GROUPS: BrandFilterGroup[] = [
-  "Cafés",
-  "Fine Dining",
-  "Casual Dining",
-  "International Cuisine",
-];
+import { BrandCategoryPicker } from "./BrandCategoryPicker";
 
 interface BrandFormFieldsProps {
   brand: BrandItem;
@@ -71,28 +65,10 @@ export function BrandFormFields({
           />
         </div>
 
-        <div className="pt-2">
-          <p className={EDITOR_LABEL_CLASS}>Portfolio Filter Categories</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {ALL_FILTER_GROUPS.map((group) => {
-              const active = brand.filterGroups.includes(group);
-              return (
-                <button
-                  key={group}
-                  type="button"
-                  onClick={() => onToggleFilterGroup(group)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer border ${
-                    active
-                      ? "bg-[#FAF2E1] text-[#7A5312] border-[#C99A3D]/45"
-                      : "bg-[#FAF8F4] text-gray-600 border-gray-300 hover:text-gray-900"
-                  }`}
-                >
-                  {group}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <BrandCategoryPicker
+          selected={brand.filterGroups}
+          onToggle={onToggleFilterGroup}
+        />
       </EditorCard>
 
       <EditorCard title="2. Descriptions">

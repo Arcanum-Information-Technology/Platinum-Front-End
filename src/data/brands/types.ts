@@ -13,11 +13,7 @@ export interface BrandPillar {
   highlights?: string[];
 }
 
-export type BrandFilterGroup =
-  | "Cafés"
-  | "Fine Dining"
-  | "Casual Dining"
-  | "International Cuisine";
+export type BrandFilterGroup = string;
 
 export interface BrandConceptProfile {
   eyebrow?: string;
