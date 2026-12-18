@@ -1,12 +1,30 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import AboutFooter from "@/components/about-us/AboutFooter";
 import { fetchPageBySlug } from "@/lib/api";
+import { buildPageMetadata, PageSeoJsonLd } from "@/lib/seo/pageSeo";
 
 interface CustomPageSections {
   eyebrow?: string;
   subtitle?: string;
   body?: string;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const fullSlug = `/${slug.join("/")}`;
+  const page = await fetchPageBySlug(fullSlug);
+  const sections = (page?.sections ?? {}) as CustomPageSections;
+  return buildPageMetadata(
+    fullSlug,
+    page?.title ? `${page.title} | Platinum Hospitality` : undefined,
+    sections.subtitle || sections.body?.slice(0, 155)
+  );
 }
 
 export default async function CustomCmsPage({
@@ -31,6 +49,11 @@ export default async function CustomCmsPage({
 
   return (
     <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col">
+      <PageSeoJsonLd
+        slug={fullSlug}
+        fallbackTitle={page.title}
+        fallbackDescription={sections.subtitle || sections.body?.slice(0, 155)}
+      />
       <section className="relative bg-[#0B0D12] text-white pb-16 pt-28 sm:pt-36 border-b border-[#C9A45C]/30">
         <Navbar />
         <div className="max-w-5xl mx-auto px-5 sm:px-8 lg:px-10 text-center">

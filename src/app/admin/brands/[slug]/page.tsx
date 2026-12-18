@@ -7,6 +7,9 @@ import { ArrowLeft, CheckCircle2, ExternalLink, Save } from "lucide-react";
 import type { BrandFilterGroup, BrandItem } from "@/data/brands";
 import { fetchBrandBySlug, updateBrandApi, uploadImageApi } from "@/lib/api";
 import { BrandFormFields } from "@/components/admin/brands/BrandFormFields";
+import { EntitySeoEditor } from "@/components/admin/seo/EntitySeoEditor";
+import { DEFAULT_GLOBAL_SEO, type GlobalSeoSettings } from "@/lib/seo/types";
+import { fetchGlobalSeo } from "@/lib/seo/service";
 
 export default function AdminBrandDetailEditor() {
   const params = useParams<{ slug: string }>();
@@ -20,6 +23,11 @@ export default function AdminBrandDetailEditor() {
   );
   const [savedToast, setSavedToast] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [globalSeo, setGlobalSeo] = useState<GlobalSeoSettings>(DEFAULT_GLOBAL_SEO);
+
+  useEffect(() => {
+    fetchGlobalSeo().then(setGlobalSeo);
+  }, []);
 
   useEffect(() => {
     if (!slug) return;
@@ -137,13 +145,24 @@ export default function AdminBrandDetailEditor() {
           Loading brand details...
         </div>
       ) : brand ? (
-        <BrandFormFields
-          brand={brand}
-          uploadingField={uploadingField}
-          onUpdateField={updateField}
-          onToggleFilterGroup={toggleFilterGroup}
-          onUploadImage={handleImageUpload}
-        />
+        <>
+          <BrandFormFields
+            brand={brand}
+            uploadingField={uploadingField}
+            onUpdateField={updateField}
+            onToggleFilterGroup={toggleFilterGroup}
+            onUploadImage={handleImageUpload}
+          />
+          <EntitySeoEditor
+            entityType="brand"
+            entityKey={brand.slug}
+            entityName={brand.name}
+            fallbackTitle={`${brand.name} | ${globalSeo.siteName}`}
+            fallbackDescription={brand.shortDescription || brand.description}
+            fallbackImage={brand.photo}
+            globalSeo={globalSeo}
+          />
+        </>
       ) : null}
     </form>
   );

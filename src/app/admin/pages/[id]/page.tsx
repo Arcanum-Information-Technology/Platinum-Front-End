@@ -9,6 +9,9 @@ import {
   EditorInput,
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
+import { EntitySeoEditor } from "@/components/admin/seo/EntitySeoEditor";
+import { DEFAULT_GLOBAL_SEO, type GlobalSeoSettings } from "@/lib/seo/types";
+import { fetchGlobalSeo } from "@/lib/seo/service";
 
 export default function CustomCmsPageEditor({
   params,
@@ -25,6 +28,11 @@ export default function CustomCmsPageEditor({
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [globalSeo, setGlobalSeo] = useState<GlobalSeoSettings>(DEFAULT_GLOBAL_SEO);
+
+  useEffect(() => {
+    fetchGlobalSeo().then(setGlobalSeo);
+  }, []);
 
   useEffect(() => {
     fetchPages()
@@ -106,6 +114,16 @@ export default function CustomCmsPageEditor({
           rows={10}
         />
       </EditorCard>
+
+      <EntitySeoEditor
+        entityType="page"
+        entityKey={page.slug}
+        entityName={page.title}
+        fallbackTitle={`${page.title} | ${globalSeo.siteName}`}
+        fallbackDescription={subtitle || body.slice(0, 155)}
+        fallbackImage={globalSeo.defaultOgImage}
+        globalSeo={globalSeo}
+      />
     </PageEditorShell>
   );
 }

@@ -50,3 +50,8 @@ export {
   updateFaqApi,
   deleteFaqApi,
 } from "./api/faqs";
+export {
+  updateGlobalSeoApi,
+  fetchAllEntitySeoApi,
+  upsertEntitySeoApi,
+} from "./api/seo";
