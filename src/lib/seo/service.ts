@@ -9,7 +9,9 @@ import {
 
 export async function fetchGlobalSeo(): Promise<GlobalSeoSettings> {
   try {
-    const res = await fetch(`${API_URL}/api/seo/global`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/api/seo/global`, {
+      next: { revalidate: 60 },
+    });
     if (!res.ok) return DEFAULT_GLOBAL_SEO;
     const data = (await res.json()) as GlobalSeoSettings | null;
     return data ?? DEFAULT_GLOBAL_SEO;
@@ -25,7 +27,7 @@ export async function fetchEntitySeo(
   try {
     const res = await fetch(
       `${API_URL}/api/seo/entity?type=${type}&key=${encodeURIComponent(key)}`,
-      { cache: "no-store" }
+      { next: { revalidate: 60 } }
     );
     if (!res.ok) return null;
     return (await res.json()) as EntitySeoMetadata | null;

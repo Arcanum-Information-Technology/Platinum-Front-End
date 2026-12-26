@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { JsonLdScript } from "@/components/seo/JsonLdScript";
 import { buildStructuredData } from "./schema";
@@ -21,7 +22,7 @@ export async function buildPageMetadata(
   });
 }
 
-export async function PageSeoJsonLd({
+async function PageSeoJsonLdInner({
   slug,
   fallbackTitle,
   fallbackDescription,
@@ -55,4 +56,16 @@ export async function PageSeoJsonLd({
   });
 
   return <JsonLdScript data={data} />;
+}
+
+export function PageSeoJsonLd(props: {
+  slug: string;
+  fallbackTitle?: string;
+  fallbackDescription?: string;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <PageSeoJsonLdInner {...props} />
+    </Suspense>
+  );
 }

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BrandDetailView from "@/components/brands/BrandDetailView";
@@ -29,7 +30,7 @@ export async function generateMetadata({
   });
 }
 
-export default async function BrandDetailPage({
+async function BrandDetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -65,5 +66,17 @@ export default async function BrandDetailPage({
       <JsonLdScript data={schemaData} />
       <BrandDetailView brand={brand} />
     </>
+  );
+}
+
+export default function BrandDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF6EE]" />}>
+      <BrandDetailContent params={params} />
+    </Suspense>
   );
 }

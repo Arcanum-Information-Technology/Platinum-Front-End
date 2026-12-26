@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -27,7 +28,7 @@ export async function generateMetadata({
   );
 }
 
-export default async function CustomCmsPage({
+async function CustomCmsContent({
   params,
 }: {
   params: Promise<{ slug: string[] }>;
@@ -90,5 +91,17 @@ export default async function CustomCmsPage({
 
       <AboutFooter />
     </div>
+  );
+}
+
+export default function CustomCmsPage({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#FAF6EE]" />}>
+      <CustomCmsContent params={params} />
+    </Suspense>
   );
 }

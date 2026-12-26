@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import AdminShell from "@/components/admin/AdminShell";
 
@@ -11,5 +12,9 @@ export default function AdminLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <AdminShell>{children}</AdminShell>;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#0B0D12]" />}>
+      <AdminShell>{children}</AdminShell>
+    </Suspense>
+  );
 }

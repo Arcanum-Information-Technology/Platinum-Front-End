@@ -16,6 +16,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
+  "use cache";
   const globalSeo = await fetchGlobalSeo();
   const baseUrl = normalizeBaseUrl(globalSeo.baseUrl);
   return {
