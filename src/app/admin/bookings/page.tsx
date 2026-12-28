@@ -10,6 +10,7 @@ import {
 } from "@/lib/api";
 import { BookingsTable } from "@/components/admin/bookings/BookingsTable";
 import { BookingDetailModal } from "@/components/admin/bookings/BookingDetailModal";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 export default function AdminBookingsPage() {
   const [bookings, setBookings] = useState<AdminBooking[]>([]);
@@ -20,6 +21,7 @@ export default function AdminBookingsPage() {
   const [search, setSearch] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const [selected, setSelected] = useState<AdminBooking | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchBookings()
@@ -155,7 +157,7 @@ export default function AdminBookingsPage() {
         loading={loading}
         onStatusChange={updateStatus}
         onSelect={setSelected}
-        onDelete={handleDelete}
+        onDelete={(id) => setPendingDeleteId(id)}
       />
 
       {selected && (
@@ -163,9 +165,22 @@ export default function AdminBookingsPage() {
           booking={selected}
           onClose={() => setSelected(null)}
           onStatusChange={updateStatus}
-          onDelete={handleDelete}
+          onDelete={(id) => setPendingDeleteId(id)}
         />
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDeleteId)}
+        title="Delete Table Booking"
+        description="Are you sure you want to delete this table booking? This action cannot be undone."
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          if (pendingDeleteId) {
+            handleDelete(pendingDeleteId);
+            setPendingDeleteId(null);
+          }
+        }}
+      />
     </div>
   );
 }

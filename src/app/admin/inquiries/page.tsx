@@ -16,6 +16,7 @@ import {
 import { INQUIRY_TABS } from "@/components/admin/inquiries/inquiryHelpers";
 import { InquiriesTable } from "@/components/admin/inquiries/InquiriesTable";
 import { InquiryDetailDrawer } from "@/components/admin/inquiries/InquiryDetailDrawer";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 function InquiriesContent() {
   const searchParams = useSearchParams();
@@ -30,6 +31,7 @@ function InquiriesContent() {
   );
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<AdminInquiry | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     if (
@@ -146,7 +148,7 @@ function InquiriesContent() {
         loading={loading}
         onStatusChange={handleStatusChange}
         onSelect={setSelected}
-        onDelete={handleDelete}
+        onDelete={(id) => setPendingDeleteId(id)}
       />
 
       {selected && (
@@ -154,9 +156,22 @@ function InquiriesContent() {
           inquiry={selected}
           onClose={() => setSelected(null)}
           onStatusChange={handleStatusChange}
-          onDelete={handleDelete}
+          onDelete={(id) => setPendingDeleteId(id)}
         />
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDeleteId)}
+        title="Delete Inquiry"
+        description="Are you sure you want to delete this inquiry? This action cannot be undone."
+        onCancel={() => setPendingDeleteId(null)}
+        onConfirm={() => {
+          if (pendingDeleteId) {
+            handleDelete(pendingDeleteId);
+            setPendingDeleteId(null);
+          }
+        }}
+      />
     </div>
   );
 }
