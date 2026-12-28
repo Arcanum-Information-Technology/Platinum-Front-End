@@ -12,9 +12,13 @@ import {
 
 const BRAND_OPTIONS = [
   "1. Shakespeare Middle East",
-  "2. Otantik Cafe & Restaurant",
+  "2. Otantik Café & Restaurant",
   "3. Chinese Connection",
-  "4. Multi-Brand Portfolio Expansion",
+  "4. Gibran & Co",
+  "5. Istanbul Tantouni",
+  "6. Shawarma King",
+  "7. BOGO",
+  "8. Multi-Brand Portfolio Expansion",
 ];
 
 export default function FranchiseApplicationSection({
