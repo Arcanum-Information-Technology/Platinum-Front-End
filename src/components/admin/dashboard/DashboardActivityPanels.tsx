@@ -7,16 +7,22 @@ interface DashboardActivityPanelsProps {
   inquiries: AdminInquiry[];
 }
 
+const INQUIRY_ROUTE: Record<AdminInquiry["type"], string> = {
+  franchise: "/admin/franchise-inquiries",
+  catering: "/admin/catering-inquiries",
+  contact: "/admin/contact-messages",
+};
+
 export function DashboardActivityPanels({
   bookings,
   inquiries,
 }: DashboardActivityPanelsProps) {
   return (
     <div className="grid gap-6 lg:grid-cols-5">
-      <section className="lg:col-span-3 rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-2xs">
-        <div className="flex items-center justify-between pb-4 border-b border-[#EFEAE0]">
-          <div>
-            <h2 className="text-lg font-bold text-gray-900">
+      <section className="min-w-0 lg:col-span-3 rounded-2xl border border-[#E6DFD3] bg-white p-4 sm:p-6 shadow-2xs">
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#EFEAE0]">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-bold text-gray-900">
               Recent Table Bookings
             </h2>
             <p className="text-xs text-gray-600">
@@ -25,7 +31,7 @@ export function DashboardActivityPanels({
           </div>
           <Link
             href="/admin/bookings"
-            className="text-xs font-semibold text-[#855D19] hover:text-[#9C7024]"
+            className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#855D19] hover:text-[#9C7024]"
           >
             View all →
           </Link>
@@ -72,10 +78,10 @@ export function DashboardActivityPanels({
         </div>
       </section>
 
-      <section className="lg:col-span-2 rounded-2xl border border-[#E6DFD3] bg-white p-6 shadow-2xs">
-        <div className="flex items-center justify-between pb-4 border-b border-[#EFEAE0]">
-          <div>
-            <h2 className="text-lg font-bold text-gray-900">
+      <section className="min-w-0 lg:col-span-2 rounded-2xl border border-[#E6DFD3] bg-white p-4 sm:p-6 shadow-2xs">
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#EFEAE0]">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-bold text-gray-900">
               Latest Inquiries
             </h2>
             <p className="text-xs text-gray-600">
@@ -84,7 +90,7 @@ export function DashboardActivityPanels({
           </div>
           <Link
             href="/admin/inquiries"
-            className="text-xs font-semibold text-[#855D19] hover:text-[#9C7024]"
+            className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#855D19] hover:text-[#9C7024]"
           >
             Open inbox →
           </Link>
@@ -99,7 +105,7 @@ export function DashboardActivityPanels({
             inquiries.slice(0, 4).map((inq) => (
               <Link
                 key={inq.id}
-                href={`/admin/inquiries?tab=${inq.type}`}
+                href={INQUIRY_ROUTE[inq.type] ?? "/admin/inquiries"}
                 className="block rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5 hover:border-[#C99A3D] transition-colors"
               >
                 <div className="flex items-center justify-between gap-2">

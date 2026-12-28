@@ -58,7 +58,7 @@ export default function AdminShell({
             user={user}
             onOpenMobileMenu={() => setMobileOpen(true)}
           />
-          <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+          <main className="flex-1 min-w-0 overflow-x-clip px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
             <div className="mx-auto max-w-6xl">{children}</div>
           </main>
         </div>
