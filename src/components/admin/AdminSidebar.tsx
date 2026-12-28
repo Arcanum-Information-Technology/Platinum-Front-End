@@ -29,13 +29,13 @@ function SidebarNav({ onCloseMobile }: { onCloseMobile: () => void }) {
 
     setCounts({
       "/admin/bookings": bookings.filter((b) => b.status === "pending").length,
-      "/admin/inquiries?tab=franchise": inquiries.filter(
+      "/admin/franchise-inquiries": inquiries.filter(
         (i) => i.type === "franchise" && i.status === "new"
       ).length,
-      "/admin/inquiries?tab=catering": inquiries.filter(
+      "/admin/catering-inquiries": inquiries.filter(
         (i) => i.type === "catering" && i.status === "new"
       ).length,
-      "/admin/inquiries?tab=contact": inquiries.filter(
+      "/admin/contact-messages": inquiries.filter(
         (i) => i.type === "contact" && i.status === "new"
       ).length,
     });

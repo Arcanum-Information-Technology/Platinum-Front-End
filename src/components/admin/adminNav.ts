@@ -44,9 +44,9 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     title: "Inquiries & Bookings",
     items: [
       { label: "Table Bookings", href: "/admin/bookings", icon: CalendarCheck, requiredPermissions: ["messages.view"] },
-      { label: "Franchise Inquiries", href: "/admin/inquiries?tab=franchise", icon: Briefcase, requiredPermissions: ["messages.view"] },
-      { label: "Catering Inquiries", href: "/admin/inquiries?tab=catering", icon: UtensilsCrossed, requiredPermissions: ["messages.view"] },
-      { label: "Contact Messages", href: "/admin/inquiries?tab=contact", icon: MessageSquare, requiredPermissions: ["messages.view"] },
+      { label: "Franchise Inquiries", href: "/admin/franchise-inquiries", icon: Briefcase, requiredPermissions: ["messages.view"] },
+      { label: "Catering Inquiries", href: "/admin/catering-inquiries", icon: UtensilsCrossed, requiredPermissions: ["messages.view"] },
+      { label: "Contact Messages", href: "/admin/contact-messages", icon: MessageSquare, requiredPermissions: ["messages.view"] },
     ],
   },
   {
