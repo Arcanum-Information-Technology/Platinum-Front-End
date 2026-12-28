@@ -61,7 +61,6 @@ export default function AdminPagesBuilderPage() {
         loading={m.loading}
         onToggleStatus={m.handleToggleStatus}
         onEditModal={m.openEditModal}
-        onDuplicate={m.handleDuplicate}
         onDelete={m.handleDelete}
       />
 

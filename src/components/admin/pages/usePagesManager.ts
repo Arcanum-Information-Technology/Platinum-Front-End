@@ -122,22 +122,6 @@ export function usePagesManager() {
     }
   };
 
-  const handleDuplicate = async (page: CmsPage) => {
-    const suffix = Math.floor(10 + Math.random() * 90);
-    try {
-      const created = await createPageApi({
-        title: `${page.title} (Copy)`,
-        slug: `${page.slug === "/" ? "/home" : page.slug}-copy-${suffix}`,
-        template: page.template,
-        sectionsCount: page.sectionsCount,
-        status: "draft",
-      });
-      setPages((prev) => [...prev, created]);
-    } catch {
-      // Ignore duplicate error
-    }
-  };
-
   const handleDelete = async (page: CmsPage) => {
     if (page.isSystem) return;
     setPages((prev) => prev.filter((p) => p.id !== page.id));
@@ -174,7 +158,6 @@ export function usePagesManager() {
     openEditModal,
     handleSave,
     handleToggleStatus,
-    handleDuplicate,
     handleDelete,
   };
 }

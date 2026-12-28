@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Copy, Eye, LayoutGrid, Layers, Pencil, Trash2 } from "lucide-react";
+import { Eye, LayoutGrid, Layers, Pencil, Trash2 } from "lucide-react";
 import type { CmsPage } from "@/lib/adminTypes";
 
 export function getPageEditorHref(page: CmsPage): string {
@@ -20,7 +20,6 @@ interface PagesTableProps {
   loading: boolean;
   onToggleStatus: (page: CmsPage) => void;
   onEditModal: (page: CmsPage) => void;
-  onDuplicate: (page: CmsPage) => void;
   onDelete: (page: CmsPage) => void;
 }
 
@@ -29,7 +28,6 @@ export function PagesTable({
   loading,
   onToggleStatus,
   onEditModal,
-  onDuplicate,
   onDelete,
 }: PagesTableProps) {
   return (
@@ -142,14 +140,6 @@ export function PagesTable({
                         >
                           <Pencil className="h-4 w-4" />
                         </Link>
-                        <button
-                          type="button"
-                          onClick={() => onDuplicate(page)}
-                          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-900 cursor-pointer"
-                          title="Duplicate page"
-                        >
-                          <Copy className="h-4 w-4" />
-                        </button>
                         {!page.isSystem && (
                           <button
                             type="button"
