@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -6,6 +9,7 @@ import {
   Layers,
   MessageSquare,
 } from "lucide-react";
+import type { AdminBooking, AdminInquiry } from "@/lib/adminTypes";
 import {
   fetchBookings,
   fetchBrands,
@@ -14,13 +18,25 @@ import {
 } from "@/lib/api";
 import { DashboardActivityPanels } from "@/components/admin/dashboard/DashboardActivityPanels";
 
-export default async function AdminDashboardPage() {
-  const [brands, bookings, inquiries, pages] = await Promise.all([
-    fetchBrands(),
-    fetchBookings(),
-    fetchInquiries(),
-    fetchPages(),
-  ]);
+export default function AdminDashboardPage() {
+  const [brands, setBrands] = useState<Awaited<ReturnType<typeof fetchBrands>>>([]);
+  const [bookings, setBookings] = useState<AdminBooking[]>([]);
+  const [inquiries, setInquiries] = useState<AdminInquiry[]>([]);
+  const [pages, setPages] = useState<Awaited<ReturnType<typeof fetchPages>>>([]);
+
+  useEffect(() => {
+    Promise.all([
+      fetchBrands(),
+      fetchBookings(),
+      fetchInquiries(),
+      fetchPages(),
+    ]).then(([br, bk, inq, pg]) => {
+      setBrands(br);
+      setBookings(bk);
+      setInquiries(inq);
+      setPages(pg);
+    });
+  }, []);
 
   const pendingBookings = bookings.filter(
     (b) => b.status === "pending"
