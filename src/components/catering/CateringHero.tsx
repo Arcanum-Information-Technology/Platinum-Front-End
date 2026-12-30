@@ -19,17 +19,17 @@ export default function CateringHero({
   return (
     <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
       <Image
-        src="/images/hero-dining.jpg"
-        alt="Luxury catering and fine dining setup"
+        src="/images/catering-hero-bg.jpg"
+        alt="Luxury catering and banquet hall setup"
         fill
         priority
         unoptimized
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-50"
+        className="pointer-events-none object-cover object-center opacity-65"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/80 via-[#0B0D12]/65 to-[#0B0D12]/90"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/70 via-[#0B0D12]/50 to-[#0B0D12]/85"
       />
 
       <Navbar />
