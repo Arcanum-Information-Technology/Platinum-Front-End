@@ -140,9 +140,9 @@ export interface CateringPageContent {
 
 export const DEFAULT_CATERING_PAGE_CONTENT: CateringPageContent = {
   banner: {
-    sectionName: "Catering",
+    sectionName: "Corporate & Private Catering",
     eyebrow: "Bespoke Events & Dining",
     description:
-      "Our dedicated Catering & Events portal is currently in progress. Please reach out to our team for corporate galas, private dining, and custom event proposals.",
+      "Elevated culinary experiences across the UAE — serving private establishments, government institutions, and exclusive private celebrations with signature hospitality.",
   },
 };

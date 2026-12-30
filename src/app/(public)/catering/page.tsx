@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import InProgressPage from "@/components/InProgressPage";
+import { MotionConfig } from "framer-motion";
+import CateringHero from "@/components/catering/CateringHero";
+import CateringServicesSection from "@/components/catering/CateringServicesSection";
+import CateringGovernmentShowcase from "@/components/catering/CateringGovernmentShowcase";
+import CateringInquirySection from "@/components/catering/CateringInquirySection";
+import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
+import AboutFooter from "@/components/about-us/AboutFooter";
 import { fetchPageBySlug } from "@/lib/api";
 import {
   DEFAULT_CATERING_PAGE_CONTENT,
@@ -21,10 +27,19 @@ export default function CateringPage() {
   }, []);
 
   return (
-    <InProgressPage
-      sectionName={banner.sectionName}
-      eyebrow={banner.eyebrow}
-      description={banner.description}
-    />
+    <MotionConfig reducedMotion="user">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
+        <CateringHero
+          eyebrow={banner.eyebrow}
+          title={banner.sectionName}
+          description={banner.description}
+        />
+        <CateringServicesSection />
+        <CateringGovernmentShowcase />
+        <CateringInquirySection />
+        <HomeNewsletterSection />
+        <AboutFooter />
+      </main>
+    </MotionConfig>
   );
 }
