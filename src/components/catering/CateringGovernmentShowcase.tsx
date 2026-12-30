@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { Building2, Expand, X } from "lucide-react";
+import { Building2, ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import {
   FadeIn,
   StaggerCard,
@@ -52,10 +52,39 @@ const GOVERNMENT_EVENT_PHOTOS: EventPhoto[] = [
 ];
 
 export default function CateringGovernmentShowcase() {
-  const [selected, setSelected] = useState<EventPhoto | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const selected =
+    selectedIndex !== null ? GOVERNMENT_EVENT_PHOTOS[selectedIndex] : null;
+
+  const showPrev = () =>
+    setSelectedIndex((idx) =>
+      idx === null
+        ? null
+        : (idx - 1 + GOVERNMENT_EVENT_PHOTOS.length) %
+          GOVERNMENT_EVENT_PHOTOS.length
+    );
+
+  const showNext = () =>
+    setSelectedIndex((idx) =>
+      idx === null ? null : (idx + 1) % GOVERNMENT_EVENT_PHOTOS.length
+    );
 
   return (
     <section className="relative w-full bg-[#0B0D12] text-white py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden">
+      <Image
+        src="/images/catering/gov-showcase-bg.jpg"
+        alt=""
+        fill
+        unoptimized
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-40"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/80 via-[#0B0D12]/65 to-[#0B0D12]/90"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,99,0.12),_transparent_65%)]"
@@ -84,15 +113,19 @@ export default function CateringGovernmentShowcase() {
           </p>
         </FadeIn>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {GOVERNMENT_EVENT_PHOTOS.map((photo) => (
+        <p className="sm:hidden text-center text-[11px] tracking-[0.18em] uppercase text-[#e6cf9f]/80 mb-4">
+          Swipe to explore &rarr;
+        </p>
+
+        <StaggerContainer className="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-3 -mx-5 px-5 sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6 sm:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {GOVERNMENT_EVENT_PHOTOS.map((photo, index) => (
             <StaggerCard
               key={photo.src}
-              className="group rounded-2xl border border-[#d4af63]/30 bg-[#121620] overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.35)] hover:border-[#d4af63]/70 transition-all"
+              className="group shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none rounded-2xl border border-[#d4af63]/30 bg-[#121620] overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.35)] hover:border-[#d4af63]/70 transition-all"
             >
               <button
                 type="button"
-                onClick={() => setSelected(photo)}
+                onClick={() => setSelectedIndex(index)}
                 className="w-full text-left cursor-pointer focus:outline-none"
                 aria-label={`View larger image: ${photo.caption}`}
               >
@@ -125,20 +158,49 @@ export default function CateringGovernmentShowcase() {
           role="dialog"
           aria-modal="true"
           aria-label={selected.caption}
-          onClick={() => setSelected(null)}
+          onClick={() => setSelectedIndex(null)}
           className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={(e) => {
+              touchStartX.current = e.changedTouches[0]?.clientX ?? null;
+            }}
+            onTouchEnd={(e) => {
+              const startX = touchStartX.current;
+              const endX = e.changedTouches[0]?.clientX ?? null;
+              if (startX !== null && endX !== null) {
+                const diff = startX - endX;
+                if (diff > 40) showNext();
+                else if (diff < -40) showPrev();
+              }
+              touchStartX.current = null;
+            }}
             className="relative w-full max-w-4xl rounded-2xl border border-[#d4af63]/45 bg-[#11151E] overflow-hidden shadow-2xl"
           >
             <button
               type="button"
-              onClick={() => setSelected(null)}
+              onClick={() => setSelectedIndex(null)}
               aria-label="Close image preview"
               className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={showPrev}
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={showNext}
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
             </button>
             <div className="relative w-full h-[65vh] sm:h-[75vh] bg-[#090B10]">
               <Image
