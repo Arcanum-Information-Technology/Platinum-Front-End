@@ -39,6 +39,7 @@ function VisualEditorContent() {
       [data-cms-editable]:hover { outline: 2px dashed #C99A3D !important; outline-offset: 3px; cursor: text !important; }
       [data-cms-editable]:focus { outline: 2px solid #9C7024 !important; outline-offset: 3px; background: rgba(250, 242, 225, 0.35); border-radius: 4px; -webkit-text-fill-color: currentColor !important; }
       [data-cms-editable].text-gold-gradient:focus, [data-cms-editable].gold-text:focus { -webkit-text-fill-color: #e6c27a !important; color: #e6c27a !important; background-image: none !important; }
+      [data-cms-editable].text-gold-dark:focus { -webkit-text-fill-color: #9A6F21 !important; color: #9A6F21 !important; background-image: none !important; }
     `;
     doc.head.appendChild(style);
 

@@ -70,16 +70,8 @@ export default function BrandConceptProfile({
           <div className="flex flex-wrap items-center gap-3.5">
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href={`/?venue=${brandSlug}#reservations`}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
-              >
-                <span>Book A Table</span>
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.98 }}>
-              <Link
                 href="/franchise"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#C9A45C]/60 bg-[#FAF6EE] text-[#1A1D24] text-xs font-semibold tracking-wide hover:border-[#9A6F21] transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
               >
                 <span>Franchise Inquiry</span>
               </Link>
