@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
+import { fetchBrands } from "@/lib/api";
 import MobileNavDrawer from "./navbar/MobileNavDrawer";
 import {
   BRAND_ABOUT_ANCHORS,
@@ -30,12 +31,31 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   const [brandsOpen, setBrandsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [navBrands, setNavBrands] = useState<Array<{ name: string; href: string }>>(() =>
+    PORTFOLIO_BRANDS.map((name) => ({
+      name,
+      href: BRAND_ABOUT_ANCHORS[name] ?? "/brands",
+    }))
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    fetchBrands().then((brands) => {
+      if (brands.length > 0) {
+        setNavBrands(
+          brands.map((b) => ({
+            name: b.name,
+            href: `/brands/${b.slug}`,
+          }))
+        );
+      }
+    });
   }, []);
 
   const isNavActive = (label: string, href: string) => {
@@ -113,14 +133,14 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   {brandsOpen && (
                     <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60">
                       <div className="rounded-xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 shadow-2xl p-1.5">
-                        {PORTFOLIO_BRANDS.map((brand) => (
+                        {navBrands.map((brand) => (
                           <Link
-                            key={brand}
-                            href={BRAND_ABOUT_ANCHORS[brand] ?? "/brands"}
+                            key={brand.href}
+                            href={brand.href}
                             onClick={() => setBrandsOpen(false)}
                             className="block px-3.5 py-2 rounded-lg text-xs text-slate-200 hover:bg-[#d4af63]/15 hover:text-[#f5da93] transition-colors"
                           >
-                            {brand}
+                            {brand.name}
                           </Link>
                         ))}
                       </div>
