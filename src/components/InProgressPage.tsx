@@ -20,7 +20,7 @@ export default function InProgressPage({
 }: InProgressPageProps) {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-hidden">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-clip">
         {/* Top Navy Header */}
         <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
           <Navbar />

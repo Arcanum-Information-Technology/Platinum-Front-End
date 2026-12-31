@@ -34,7 +34,7 @@ export default function AboutUsPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+      <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         <AboutHero content={content.hero} />
         <AboutPageBanner content={content.banner} />
         <AboutLeadershipHeritage content={content.leadershipHeritage} />

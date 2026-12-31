@@ -30,7 +30,7 @@ export default function ContactUsPage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         <ContactHero content={content.hero} />
         <ContactMainSection info={content.info} form={content.form} />
         <HomeNewsletterSection />

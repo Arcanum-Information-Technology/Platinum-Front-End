@@ -31,7 +31,7 @@ export default function FranchisePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
+      <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
         <FranchiseHero content={content.hero} />
         <FranchiseApplicationSection content={content.application} />
         <FranchiseEcosystemSection content={content.ecosystem} />
