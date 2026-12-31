@@ -108,6 +108,14 @@ function VisualEditorContent() {
       el.addEventListener("input", recordEdit);
       el.addEventListener("blur", recordEdit);
     });
+
+    if (!doc.body.dataset.cmsObserved) {
+      doc.body.dataset.cmsObserved = "true";
+      const observer = new MutationObserver(() => {
+        if (editModeRef.current) attachInlineEditing();
+      });
+      observer.observe(doc.body, { childList: true, subtree: true });
+    }
   }, [slug]);
 
   useEffect(() => {
