@@ -7,12 +7,12 @@ import {
   type ContactPageContent,
 } from "@/lib/subpageContent";
 
-const SOCIAL_LINKS = [
-  { label: "Facebook", symbol: "f" },
-  { label: "Instagram", symbol: "IG" },
-  { label: "LinkedIn", symbol: "in" },
-  { label: "X", symbol: "𝕏" },
-];
+// const SOCIAL_LINKS = [
+//   { label: "Facebook", symbol: "f" },
+//   { label: "Instagram", symbol: "IG" },
+//   { label: "LinkedIn", symbol: "in" },
+//   { label: "X", symbol: "𝕏" },
+// ];
 
 export default function ContactInfoColumn({
   content = DEFAULT_CONTACT_PAGE_CONTENT.info,
@@ -90,7 +90,7 @@ export default function ContactInfoColumn({
         <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-3">
           Our Social Media
         </p>
-        <div className="flex items-center gap-2.5">
+        {/* <div className="flex items-center gap-2.5">
           {SOCIAL_LINKS.map((social) => (
             <a
               key={social.label}
@@ -101,7 +101,7 @@ export default function ContactInfoColumn({
               {social.symbol}
             </a>
           ))}
-        </div>
+        </div> */}
       </div>
     </SlideIn>
   );
