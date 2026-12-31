@@ -40,10 +40,9 @@ export default function AdminCateringPageEditor() {
               ...DEFAULT_CATERING_PAGE_CONTENT.banner,
               ...sec?.banner,
             },
-            gallery:
-              sec?.gallery && sec.gallery.length > 0
-                ? sec.gallery
-                : GOVERNMENT_EVENT_PHOTOS,
+            gallery: Array.isArray(sec?.gallery)
+              ? sec.gallery
+              : GOVERNMENT_EVENT_PHOTOS,
           });
         }
       })

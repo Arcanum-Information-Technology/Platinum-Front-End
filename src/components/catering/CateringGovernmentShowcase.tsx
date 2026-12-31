@@ -18,7 +18,9 @@ export default function CateringGovernmentShowcase({
   photos?: EventPhoto[];
 }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const items = photos.length > 0 ? photos : GOVERNMENT_EVENT_PHOTOS;
+  const items = photos;
+
+  if (items.length === 0) return null;
 
   const indexed = items.map((photo, index) => ({
     photo,
