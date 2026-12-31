@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Calendar,
+  Layers,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Phone,
+  ShieldCheck,
+  User,
+  Users,
+} from "lucide-react";
 import { FormSubmittedNotice } from "@/components/ui/FormSubmittedNotice";
 import {
   CATERING_EVENT_TYPES,
@@ -10,10 +22,12 @@ import {
 import { createInquiryApi } from "@/lib/api";
 
 const INPUT_CLASS =
-  "w-full rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/35 px-4 py-3 text-sm text-[#1A1D24] placeholder:text-[#7A808B] focus:outline-none focus:border-[#9A6F21]";
+  "w-full rounded-lg bg-white border border-[#E5DAC8] px-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#7A808B] focus:outline-none focus:border-[#9A6F21] transition-colors";
 
-const LABEL_CLASS =
-  "block text-[10.5px] font-semibold tracking-wider uppercase text-[#373D48] mb-1.5";
+const ICON_INPUT_CLASS =
+  "w-full rounded-lg bg-white border border-[#E5DAC8] pl-9 pr-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#7A808B] focus:outline-none focus:border-[#9A6F21] transition-colors";
+
+const LABEL_CLASS = "block text-xs font-semibold text-[#1A1D24] mb-1.5";
 
 export default function CateringInquiryForm({
   selectedEventType,
@@ -51,13 +65,20 @@ export default function CateringInquiryForm({
     const summaryLines = [
       company.trim() ? `Company: ${company.trim()}` : null,
       `Event Type: ${eventType}`,
-      `Event Date: ${eventDate}`,
-      `Estimated Guests: ${guestCount}`,
-      `Location: ${location}`,
+      eventDate ? `Event Date: ${eventDate}` : "Event Date: Flexible / TBD",
+      guestCount ? `Estimated Guests: ${guestCount}` : "Estimated Guests: TBD",
+      location.trim() ? `Location: ${location.trim()}` : "Location: TBD",
       notes.trim() ? `Additional Requirements: ${notes.trim()}` : null,
     ]
       .filter(Boolean)
       .join("\n");
+
+    const metaParts = [
+      eventType,
+      guestCount ? `${guestCount} guests` : null,
+      eventDate || null,
+      location.trim() || null,
+    ].filter(Boolean);
 
     try {
       await createInquiryApi({
@@ -67,7 +88,7 @@ export default function CateringInquiryForm({
         phone: phone.trim(),
         subject: `Catering Quote: ${eventType}`,
         message: summaryLines,
-        meta: `${eventType} • ${guestCount} guests • ${eventDate} • ${location}`,
+        meta: metaParts.join(" • "),
       });
       setSubmitted(true);
       setName("");
@@ -99,7 +120,7 @@ export default function CateringInquiryForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {error && (
-        <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-700">
+        <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
           {error}
         </p>
       )}
@@ -107,64 +128,99 @@ export default function CateringInquiryForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="catering-name" className={LABEL_CLASS}>Full Name *</label>
-          <input id="catering-name" required type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Full Name" className={INPUT_CLASS} />
+          <div className="relative">
+            <User className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-name" required type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your Full Name" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
         <div>
           <label htmlFor="catering-company" className={LABEL_CLASS}>Company Name (Optional)</label>
-          <input id="catering-company" type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Organization or Entity" className={INPUT_CLASS} />
+          <div className="relative">
+            <Building2 className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-company" type="text" value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Organization or Entity" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="catering-phone" className={LABEL_CLASS}>Phone / WhatsApp Number *</label>
-          <input id="catering-phone" required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+971 50 XXX XXXX" className={INPUT_CLASS} />
+          <div className="relative">
+            <Phone className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-phone" required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+971 50 XXX XXXX" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
         <div>
           <label htmlFor="catering-email" className={LABEL_CLASS}>Email Address *</label>
-          <input id="catering-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@organization.ae" className={INPUT_CLASS} />
+          <div className="relative">
+            <Mail className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-email" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@organization.ae" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="catering-type" className={LABEL_CLASS}>Event Type *</label>
-          <select id="catering-type" required value={eventType} onChange={(e) => setEventType(e.target.value as CateringEventType)} className={INPUT_CLASS}>
-            {CATERING_EVENT_TYPES.map((item) => (
-              <option key={item} value={item}>{item}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <Layers className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <select id="catering-type" required value={eventType} onChange={(e) => setEventType(e.target.value as CateringEventType)} className={ICON_INPUT_CLASS}>
+              {CATERING_EVENT_TYPES.map((item) => (
+                <option key={item} value={item}>{item}</option>
+              ))}
+            </select>
+          </div>
         </div>
         <div>
-          <label htmlFor="catering-date" className={LABEL_CLASS}>Event Date *</label>
-          <input id="catering-date" required type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className={INPUT_CLASS} />
+          <label htmlFor="catering-date" className={LABEL_CLASS}>Event Date</label>
+          <div className="relative">
+            <Calendar className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-date" type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className={ICON_INPUT_CLASS} />
+          </div>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="catering-guests" className={LABEL_CLASS}>Estimated Guest Count *</label>
-          <input id="catering-guests" required type="number" min={1} value={guestCount} onChange={(e) => setGuestCount(e.target.value)} placeholder="e.g. 120" className={INPUT_CLASS} />
+          <label htmlFor="catering-guests" className={LABEL_CLASS}>Estimated Guest Count</label>
+          <div className="relative">
+            <Users className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-guests" type="number" min={1} value={guestCount} onChange={(e) => setGuestCount(e.target.value)} placeholder="e.g. 120" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
         <div>
-          <label htmlFor="catering-location" className={LABEL_CLASS}>Event Location *</label>
-          <input id="catering-location" required type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Emirate / Venue" className={INPUT_CLASS} />
+          <label htmlFor="catering-location" className={LABEL_CLASS}>Event Location</label>
+          <div className="relative">
+            <MapPin className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input id="catering-location" type="text" value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Emirate / Venue" className={ICON_INPUT_CLASS} />
+          </div>
         </div>
       </div>
 
       <div>
         <label htmlFor="catering-notes" className={LABEL_CLASS}>Additional Requirements (Optional)</label>
-        <textarea id="catering-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Cuisine preferences, dietary notes, or setup style..." className={INPUT_CLASS} />
+        <div className="relative">
+          <MessageSquare className="w-3.5 h-3.5 text-[#9A6F21] absolute left-3 top-3.5 pointer-events-none" />
+          <textarea id="catering-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Cuisine preferences, dietary notes, or service style..." className="w-full rounded-lg bg-white border border-[#E5DAC8] pl-9 pr-3.5 py-2.5 text-sm text-[#1A1D24] placeholder:text-[#7A808B] focus:outline-none focus:border-[#9A6F21] transition-colors" />
+        </div>
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full py-3.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-[0.14em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+        className="group w-full py-3.5 rounded-full bg-gold-gradient text-[#1C1915] text-sm font-semibold tracking-wide hover:brightness-105 transition-all inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
       >
-        <span>{submitting ? "Submitting..." : "Request My Catering Quote"}</span>
-        <ArrowRight className="w-4 h-4 text-[#0d121c]" />
+        <span>{submitting ? "Sending Enquiry..." : "Request My Catering Quote"}</span>
+        <ArrowRight className="w-4 h-4 text-[#1C1915] group-hover:translate-x-1 transition-transform duration-200" />
       </button>
+
+      <p className="flex items-center justify-center gap-1.5 text-[11px] text-[#5A606B] text-center leading-relaxed pt-1">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#9A6F21] shrink-0" />
+        <span>
+          Your event details are kept confidential and used solely to prepare
+          your catering quotation.
+        </span>
+      </p>
     </form>
   );
 }
