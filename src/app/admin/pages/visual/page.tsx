@@ -32,16 +32,6 @@ function VisualEditorContent() {
     });
   }, [slug]);
 
-  useEffect(() => {
-    editModeRef.current = editMode;
-    const doc = iframeRef.current?.contentDocument;
-    if (!doc?.body) return;
-    doc.body.setAttribute("data-cms-mode", editMode ? "edit" : "navigate");
-    doc.querySelectorAll<HTMLElement>("[data-cms-editable]").forEach((el) => {
-      el.contentEditable = editMode ? "true" : "false";
-    });
-  }, [editMode]);
-
   const attachInlineEditing = useCallback(() => {
     const doc = iframeRef.current?.contentDocument;
     if (!doc?.body) return;
@@ -87,15 +77,20 @@ function VisualEditorContent() {
       if (el.children.length > 0) {
         return;
       }
+      if (el.dataset.cmsBound === "true") {
+        el.contentEditable = editModeRef.current ? "true" : "false";
+        return;
+      }
       const text = el.textContent?.replace(/\s+/g, " ").trim();
       if (!text || text.length < 2) return;
 
+      el.dataset.cmsBound = "true";
       el.setAttribute("data-cms-editable", "true");
       el.setAttribute("data-cms-orig", text);
       el.contentEditable = editModeRef.current ? "true" : "false";
 
       el.addEventListener("click", (e) => {
-        if (el.tagName === "A" || el.tagName === "BUTTON") {
+        if (editModeRef.current && (el.tagName === "A" || el.tagName === "BUTTON")) {
           e.preventDefault();
         }
       });
@@ -114,6 +109,20 @@ function VisualEditorContent() {
       el.addEventListener("blur", recordEdit);
     });
   }, [slug]);
+
+  useEffect(() => {
+    editModeRef.current = editMode;
+    const doc = iframeRef.current?.contentDocument;
+    if (!doc?.body) return;
+    if (editMode) {
+      attachInlineEditing();
+    } else {
+      doc.body.setAttribute("data-cms-mode", "navigate");
+      doc.querySelectorAll<HTMLElement>("[data-cms-editable]").forEach((el) => {
+        el.contentEditable = "false";
+      });
+    }
+  }, [editMode, attachInlineEditing]);
 
   const handleSave = async () => {
     if (!page) return;
