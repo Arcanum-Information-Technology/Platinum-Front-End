@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   Activity,
   Briefcase,
-  CalendarCheck,
   Clock,
   FileText,
   HelpCircle,
@@ -41,9 +40,8 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     ],
   },
   {
-    title: "Inquiries & Bookings",
+    title: "Inquiries",
     items: [
-      { label: "Table Bookings", href: "/admin/bookings", icon: CalendarCheck, requiredPermissions: ["messages.view"] },
       { label: "Franchise Inquiries", href: "/admin/franchise-inquiries", icon: Briefcase, requiredPermissions: ["messages.view"] },
       { label: "Catering Inquiries", href: "/admin/catering-inquiries", icon: UtensilsCrossed, requiredPermissions: ["messages.view"] },
       { label: "Contact Messages", href: "/admin/contact-messages", icon: MessageSquare, requiredPermissions: ["messages.view"] },

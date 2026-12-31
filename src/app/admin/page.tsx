@@ -4,43 +4,29 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  CalendarCheck,
   FileText,
   Layers,
   MessageSquare,
 } from "lucide-react";
-import type { AdminBooking, AdminInquiry } from "@/lib/adminTypes";
-import {
-  fetchBookings,
-  fetchBrands,
-  fetchInquiries,
-  fetchPages,
-} from "@/lib/api";
+import type { AdminInquiry } from "@/lib/adminTypes";
+import { fetchBrands, fetchInquiries, fetchPages } from "@/lib/api";
 import { DashboardActivityPanels } from "@/components/admin/dashboard/DashboardActivityPanels";
 
 export default function AdminDashboardPage() {
   const [brands, setBrands] = useState<Awaited<ReturnType<typeof fetchBrands>>>([]);
-  const [bookings, setBookings] = useState<AdminBooking[]>([]);
   const [inquiries, setInquiries] = useState<AdminInquiry[]>([]);
   const [pages, setPages] = useState<Awaited<ReturnType<typeof fetchPages>>>([]);
 
   useEffect(() => {
-    Promise.all([
-      fetchBrands(),
-      fetchBookings(),
-      fetchInquiries(),
-      fetchPages(),
-    ]).then(([br, bk, inq, pg]) => {
-      setBrands(br);
-      setBookings(bk);
-      setInquiries(inq);
-      setPages(pg);
-    });
+    Promise.all([fetchBrands(), fetchInquiries(), fetchPages()]).then(
+      ([br, inq, pg]) => {
+        setBrands(br);
+        setInquiries(inq);
+        setPages(pg);
+      }
+    );
   }, []);
 
-  const pendingBookings = bookings.filter(
-    (b) => b.status === "pending"
-  ).length;
   const openInquiries = inquiries.filter(
     (i) => i.status === "new" || i.status === "in_review"
   ).length;
@@ -52,13 +38,6 @@ export default function AdminDashboardPage() {
       sub: "Active dining concepts",
       icon: Layers,
       href: "/admin/brands",
-    },
-    {
-      label: "Pending Bookings",
-      value: pendingBookings.toString(),
-      sub: `${bookings.length} total reservations`,
-      icon: CalendarCheck,
-      href: "/admin/bookings",
     },
     {
       label: "Open Inquiries",
@@ -87,7 +66,7 @@ export default function AdminDashboardPage() {
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-gray-600">
-            Monitor reservations, franchise leads, and brand portfolio content across the UAE.
+            Monitor franchise &amp; catering inquiries and brand portfolio content across the UAE.
           </p>
         </div>
 
@@ -109,7 +88,7 @@ export default function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
@@ -138,7 +117,7 @@ export default function AdminDashboardPage() {
         })}
       </div>
 
-      <DashboardActivityPanels bookings={bookings} inquiries={inquiries} />
+      <DashboardActivityPanels inquiries={inquiries} />
     </div>
   );
 }

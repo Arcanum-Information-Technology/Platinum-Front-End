@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { EventPhoto } from "@/data/cateringPhotos";
@@ -20,13 +20,23 @@ export default function ShowcaseLightbox({
 }: ShowcaseLightboxProps) {
   const touchStartX = useRef<number | null>(null);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") onPrev();
+      else if (e.key === "ArrowRight") onNext();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose, onPrev, onNext]);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label={photo.caption}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
+      className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 sm:p-8"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -43,13 +53,13 @@ export default function ShowcaseLightbox({
           }
           touchStartX.current = null;
         }}
-        className="relative w-full max-w-4xl rounded-2xl border border-[#d4af63]/45 bg-[#11151E] overflow-hidden shadow-2xl"
+        className="relative w-full max-w-4xl rounded-sm border border-[#D4AF63]/45 bg-[#11151E] overflow-hidden shadow-2xl"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close image preview"
-          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
+          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#D4AF63]/45 text-[#F6F1E7] hover:text-[#E6CF9F] flex items-center justify-center cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -57,7 +67,7 @@ export default function ShowcaseLightbox({
           type="button"
           onClick={onPrev}
           aria-label="Previous image"
-          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
+          className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#D4AF63]/45 text-[#F6F1E7] hover:text-[#E6CF9F] flex items-center justify-center cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -65,7 +75,7 @@ export default function ShowcaseLightbox({
           type="button"
           onClick={onNext}
           aria-label="Next image"
-          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#d4af63]/45 text-[#f6f1e7] hover:text-[#e6cf9f] flex items-center justify-center cursor-pointer"
+          className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-[#0B0D12]/80 border border-[#D4AF63]/45 text-[#F6F1E7] hover:text-[#E6CF9F] flex items-center justify-center cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
         </button>
@@ -78,8 +88,8 @@ export default function ShowcaseLightbox({
             className="object-contain"
           />
         </div>
-        <div className="px-5 py-3.5 border-t border-[#d4af63]/20 text-center">
-          <p className="text-xs sm:text-sm text-[#e6cf9f] font-medium">
+        <div className="px-5 py-3.5 border-t border-[#D4AF63]/20 text-center">
+          <p className="text-xs sm:text-sm text-[#E6CF9F] font-medium">
             {photo.caption}
           </p>
         </div>
