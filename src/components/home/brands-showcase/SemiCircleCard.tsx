@@ -88,7 +88,7 @@ export default function SemiCircleCard({
             : "font-serif text-[10.5px] font-medium text-[#2A2620]"
         }`}
       >
-        {isActive ? brand.name : brand.shortLabel}
+        {brand.name}
       </span>
     </motion.button>
   );

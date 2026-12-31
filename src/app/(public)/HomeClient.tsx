@@ -12,7 +12,6 @@ import HomePlatinumStandard from "@/components/home/HomePlatinumStandard";
 import HomePhilosophySection from "@/components/home/HomePhilosophySection";
 import HomeTestimonialsSection from "@/components/home/HomeTestimonialsSection";
 import HomeContactSection from "@/components/home/HomeContactSection";
-import HomeBookingSection from "@/components/home/HomeBookingSection";
 import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
 import { fetchPageBySlug } from "@/lib/api";
 import {
@@ -44,7 +43,6 @@ export default function HomeClient() {
         <HomePhilosophySection content={content.philosophy} />
         <HomeTestimonialsSection />
         <HomeContactSection content={content.contact} />
-        <HomeBookingSection content={content.booking} />
         <HomeNewsletterSection content={content.newsletter} />
         <AboutFooter />
       </main>

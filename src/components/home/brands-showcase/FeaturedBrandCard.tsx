@@ -50,7 +50,7 @@ export default function FeaturedBrandCard({
           onSelectBrand(nextIdx);
         }
       }}
-      className="relative -mx-5 sm:mx-0 md:mx-auto md:max-w-[820px] rounded-none sm:rounded-2xl overflow-hidden bg-[#0C0C10] brand-card border-y sm:border border-[#C99A3D]/35 grid grid-cols-1 md:grid-cols-12 min-h-[245px] sm:min-h-[260px] touch-pan-y"
+      className="relative -mx-5 sm:mx-0 md:mx-auto md:max-w-[820px] rounded-none sm:rounded-2xl overflow-hidden bg-[#0C0C10] brand-card border-y sm:border border-[#C99A3D]/35 min-h-[255px] sm:min-h-[280px] touch-pan-y flex"
     >
       {/* Smoothed Scroll Progress Bar */}
       <motion.div
@@ -58,9 +58,9 @@ export default function FeaturedBrandCard({
         className="hidden md:block absolute top-0 left-0 right-0 h-[2.5px] bg-gold-gradient origin-left z-30"
       />
 
-      {/* Left Dark Info + Cross-fading Food Photography (Desktop) */}
-      <div className="md:col-span-7 relative p-6 sm:p-7 flex flex-col justify-between text-[#FFF9F0] overflow-hidden">
-        <div className="hidden md:block">
+      {/* Full-Width Dark Info + Cross-fading Food/Interior Photography */}
+      <div className="relative w-full p-6 sm:p-8 flex flex-col justify-between text-[#FFF9F0] overflow-hidden">
+        <div>
           <AnimatePresence initial={false}>
             <motion.div
               key={activeBrand.photo}
@@ -75,11 +75,11 @@ export default function FeaturedBrandCard({
                 alt=""
                 fill
                 unoptimized
-                className="object-cover object-right opacity-90"
+                className="object-cover object-right opacity-95"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-r from-[#0C0C10] via-[#0C0C10]/88 via-52% to-transparent"
+                className="absolute inset-0 bg-gradient-to-r from-[#0C0C10] via-[#0C0C10]/85 via-45% to-transparent"
               />
               <div
                 aria-hidden="true"
@@ -116,7 +116,7 @@ export default function FeaturedBrandCard({
               <p className="font-serif text-base sm:text-lg text-[#E8C875] mt-0.5 mb-2">
                 {activeBrand.category}
               </p>
-              <p className="text-[11.5px] sm:text-xs text-[#F8F0E3]/85 leading-relaxed max-w-[270px]">
+              <p className="text-xs sm:text-[13px] text-[#F8F0E3]/85 leading-relaxed max-w-md">
                 {activeBrand.description}
               </p>
             </motion.div>
@@ -149,28 +149,6 @@ export default function FeaturedBrandCard({
             </Link>
           )}
         </div>
-      </div>
-
-      {/* Right Crisp Ivory/White Brand Logo Panel */}
-      <div className="md:col-span-5 relative min-h-[175px] md:min-h-full bg-[#FFFDF9] flex items-center justify-center p-6 sm:p-8 overflow-hidden">
-        <AnimatePresence initial={false}>
-          <motion.div
-            key={activeBrand.logo}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
-            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-6 sm:inset-8"
-          >
-            <Image
-              src={activeBrand.logo}
-              alt={`${activeBrand.name} logo`}
-              fill
-              unoptimized
-              className="object-contain mix-blend-multiply"
-            />
-          </motion.div>
-        </AnimatePresence>
       </div>
     </motion.div>
   );

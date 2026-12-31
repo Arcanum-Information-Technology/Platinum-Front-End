@@ -63,24 +63,6 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
               &ldquo;Driving Growth Through Strategic Hospitality Management.
               Built on experience. Driven by performance.&rdquo;
             </blockquote>
-
-            <div className="flex items-center gap-2.5 pt-1">
-              {[
-                { label: "Facebook", symbol: "f" },
-                { label: "Instagram", symbol: "IG" },
-                { label: "LinkedIn", symbol: "in" },
-                { label: "X", symbol: "𝕏" },
-              ].map((social) => (
-                <a
-                  key={social.label}
-                  href="#contact-us"
-                  aria-label={social.label}
-                  className="w-8 h-8 rounded-full border border-white/15 bg-white/5 flex items-center justify-center text-[11px] font-semibold text-slate-200 hover:border-[#d4af63] hover:text-[#f5da93] transition-colors"
-                >
-                  {social.symbol}
-                </a>
-              ))}
-            </div>
           </div>
 
           {/* Column 2: Navigation */}

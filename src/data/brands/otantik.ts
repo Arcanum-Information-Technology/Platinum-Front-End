@@ -3,7 +3,7 @@ import type { BrandItem } from "./types";
 export const otantikBrand: BrandItem = {
   slug: "otantik",
   name: "Otantik Café & Restaurant",
-  category: "Middle Eastern Grills & Shisha Lounge",
+  category: "Mediterranean Cuisine Restaurant & Shisha Lounge",
   filterGroups: ["Cafés", "Fine Dining", "International Cuisine"],
   location: "Prime Waterfront Promenade • UAE",
   photo: "/images/brand-otantik.jpg",
@@ -26,9 +26,9 @@ export const otantikBrand: BrandItem = {
     ],
   },
   shortDescription:
-    "Authentic charcoal grilled kebabs, rich mezze platters, freshly baked flatbreads, and ambient shisha terrace.",
+    "Mediterranean Cuisine Restaurant & shisha lounge famous for Otantik Turkish Breakfast and Mixed Grills.",
   description:
-    "Otantik Café & Restaurant serves authentic Turkish-Mediterranean cuisine in a cozy setting, offering rich flavors, warm hospitality, and a relaxed dining experience.",
+    "Otantik Café & Restaurant is a Mediterranean Cuisine Restaurant and shisha lounge famous for Otantik Turkish Breakfast and Mixed Grills, offering rich flavors and warm hospitality.",
   pillars: [
     {
       number: "01",
