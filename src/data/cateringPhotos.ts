@@ -6,6 +6,11 @@ export interface EventPhoto {
 }
 
 export const GOVERNMENT_EVENT_PHOTOS: EventPhoto[] = [
+  { src: "/assets/JGE/phm115.png", alt: "Otantik chef arranging gourmet sliders and wraps under warm lamps", caption: "Live Chef Finishing & Gourmet Canapés", objectPosition: "object-top" },
+  { src: "/assets/The Palm/palm4.jpg", alt: "Gourmet caprese shooters and berry tartlets on a gold pedestal", caption: "Refined Canapé & Patisserie Styling" },
+  { src: "/assets/Ladies Wedding/phm129.png", alt: "Hospitality team plating mezze on gold-rimmed charger plates", caption: "Attentive Table Service & Banquet Styling", objectPosition: "object-top" },
+  { src: "/assets/The Palm/palm2.jpg", alt: "Quinoa salad garnished with edible flowers and walnuts", caption: "Fresh Seasonal Salads & Botanical Garnish" },
+  { src: "/assets/Stryker/phm127.jpg", alt: "Hot main course served in a polished silver chafing dish", caption: "Hot Banquet Entrées & Corporate Service" },
   { src: "/images/catering/gov-event-1.jpg", alt: "Government entity catering buffet spread inside a glasshouse atrium", caption: "Full-Service Atrium Buffet & Beverage Station" },
   { src: "/images/catering/gov-event-2.jpg", alt: "VIP guests and families dining at a government entity reception", caption: "Curated Canapés, Desserts & Guest Hospitality" },
   { src: "/images/catering/gov-event-3.jpg", alt: "Warm-lit artisan bakery and fresh juice service counter", caption: "Artisanal Savories & Fresh Beverage Service" },

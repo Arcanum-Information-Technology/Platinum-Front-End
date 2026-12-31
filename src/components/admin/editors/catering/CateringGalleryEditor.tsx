@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Plus, Trash2, Upload } from "lucide-react";
+import { Plus, Sparkles, Trash2, Upload } from "lucide-react";
 import type { EventPhoto } from "@/data/cateringPhotos";
 import { uploadImageApi } from "@/lib/api";
+import { generateCateringCaption } from "./captionGenerator";
 
 interface CateringGalleryEditorProps {
   photos: EventPhoto[];
@@ -27,15 +28,18 @@ export default function CateringGalleryEditor({
     try {
       const existingSrcs = new Set(photos.map((p) => p.src));
       const added: EventPhoto[] = [];
-      for (const file of Array.from(files)) {
+      for (const [idx, file] of Array.from(files).entries()) {
         const url = await uploadImageApi(file, "library");
         if (!existingSrcs.has(url)) {
           existingSrcs.add(url);
-          const cleanName = file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+          const autoCaption = generateCateringCaption(
+            file.name,
+            photos.length + idx
+          );
           added.push({
             src: url,
-            alt: cleanName || "Catering event photo",
-            caption: cleanName || "Catering Event Highlight",
+            alt: autoCaption,
+            caption: autoCaption,
             objectPosition: "object-top",
           });
         }
@@ -56,7 +60,8 @@ export default function CateringGalleryEditor({
       return;
     }
     setUploadError(null);
-    const caption = customCaption.trim() || "Catering Event Highlight";
+    const caption =
+      customCaption.trim() || generateCateringCaption(src, photos.length);
     onChange([
       { src, alt: caption, caption, objectPosition: "object-top" },
       ...photos,
@@ -106,15 +111,30 @@ export default function CateringGalleryEditor({
           value={customUrl}
           onChange={(e) => setCustomUrl(e.target.value)}
           placeholder="Or paste image URL (/images/... or https://...)"
-          className="sm:col-span-6 rounded-lg border border-[#E5DCC8] bg-[#FAF6EE] px-3 py-2 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
+          className="sm:col-span-5 rounded-lg border border-[#E5DCC8] bg-[#FAF6EE] px-3 py-2 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
         />
-        <input
-          type="text"
-          value={customCaption}
-          onChange={(e) => setCustomCaption(e.target.value)}
-          placeholder="Caption (optional)"
-          className="sm:col-span-4 rounded-lg border border-[#E5DCC8] bg-[#FAF6EE] px-3 py-2 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
-        />
+        <div className="sm:col-span-5 flex gap-1.5">
+          <input
+            type="text"
+            value={customCaption}
+            onChange={(e) => setCustomCaption(e.target.value)}
+            placeholder="Caption (or click Auto)"
+            className="flex-1 rounded-lg border border-[#E5DCC8] bg-[#FAF6EE] px-3 py-2 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
+          />
+          <button
+            type="button"
+            onClick={() =>
+              setCustomCaption(
+                generateCateringCaption(customUrl || "catering", photos.length)
+              )
+            }
+            title="Auto-generate caption"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#E5DCC8] bg-white px-2.5 py-2 text-[11px] font-semibold text-[#8A631D] hover:border-[#B38728] cursor-pointer shrink-0"
+          >
+            <Sparkles className="w-3 h-3" />
+            <span>Auto</span>
+          </button>
+        </div>
         <button
           type="button"
           onClick={handleAddByUrl}
@@ -152,14 +172,25 @@ export default function CateringGalleryEditor({
                 <Trash2 className="w-3.5 h-3.5" />
               </button>
             </div>
-            <div className="p-2.5">
+            <div className="p-2.5 flex items-center gap-1.5">
               <input
                 type="text"
                 value={photo.caption}
                 onChange={(e) => updateCaption(idx, e.target.value)}
                 placeholder="Photo caption"
-                className="w-full rounded-lg border border-[#E5DCC8] bg-white px-2.5 py-1.5 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
+                className="flex-1 min-w-0 rounded-lg border border-[#E5DCC8] bg-white px-2.5 py-1.5 text-xs text-[#1A1D24] focus:outline-none focus:border-[#B38728]"
               />
+              <button
+                type="button"
+                onClick={() =>
+                  updateCaption(idx, generateCateringCaption(photo.src, idx))
+                }
+                title="Auto-generate caption"
+                aria-label="Auto-generate caption"
+                className="shrink-0 rounded-lg border border-[#E5DCC8] bg-white p-1.5 text-[#8A631D] hover:border-[#B38728] cursor-pointer"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
         ))}
