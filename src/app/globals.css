@@ -177,6 +177,32 @@ html {
     transform-origin: left center;
     animation: lineExpand 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
+
+  .animate-marquee-up {
+    animation: marqueeUp 48s linear infinite;
+  }
+
+  .animate-marquee-down {
+    animation: marqueeDown 48s linear infinite;
+  }
+}
+
+@keyframes marqueeUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes marqueeDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,7 +210,9 @@ html {
   .text-gold-gradient,
   .animate-fade-up,
   .animate-reveal-up,
-  .animate-line-expand {
+  .animate-line-expand,
+  .animate-marquee-up,
+  .animate-marquee-down {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
