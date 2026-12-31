@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import { FormSubmittedNotice } from "@/components/ui/FormSubmittedNotice";
@@ -60,6 +61,18 @@ export default function CateringInquirySection() {
       id="catering-inquiry"
       className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden"
     >
+      <Image
+        src="/images/catering/services-bg.jpg"
+        alt=""
+        fill
+        unoptimized
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-95"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/15"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(201,164,92,0.14),_transparent_70%)]"

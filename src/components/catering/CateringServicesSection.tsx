@@ -52,11 +52,11 @@ export default function CateringServicesSection() {
         fill
         unoptimized
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-60"
+        className="pointer-events-none object-cover object-center opacity-95"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF6EE]/65 via-[#FAF6EE]/35 to-[#FAF6EE]/75"
+        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/15"
       />
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <FadeIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
