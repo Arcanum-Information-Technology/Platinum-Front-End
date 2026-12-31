@@ -111,7 +111,7 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
             <div className="space-y-3 text-xs sm:text-[13px] text-slate-300/85 mb-5">
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />
-                <span>United Arab Emirates</span>
+                <span>Abu Dhabi</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />

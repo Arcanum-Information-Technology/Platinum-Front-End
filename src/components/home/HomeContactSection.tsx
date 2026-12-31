@@ -43,7 +43,7 @@ export default function HomeContactSection({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#2C313A]">
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-[#9A6F21] shrink-0" />
-                <span>Dubai, United Arab Emirates</span>
+                <span>Abu Dhabi</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#9A6F21] shrink-0" />
