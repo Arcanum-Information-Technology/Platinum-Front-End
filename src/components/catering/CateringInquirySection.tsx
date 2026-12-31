@@ -42,10 +42,10 @@ export default function CateringInquirySection({
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/15"
       />
 
-      <div className="relative z-10 max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="relative z-10 max-w-[1220px] mx-auto px-0 sm:px-8 lg:px-10">
         <FadeIn className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left (50%): Dark Luxury Photographic Panel */}
-          <div className="lg:col-span-6 relative bg-[#1C1915] text-[#F8F3E9] rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none lg:my-4 p-7 sm:p-10 flex flex-col justify-start min-h-[460px] lg:min-h-[600px] overflow-hidden shadow-[0_20px_50px_rgba(26,29,36,0.16)]">
+          <div className="lg:col-span-6 relative z-10 bg-[#1C1915] text-[#F8F3E9] rounded-none sm:rounded-t-2xl lg:rounded-l-2xl lg:rounded-tr-none lg:my-4 p-6 sm:p-10 lg:pr-14 flex flex-col justify-start min-h-[440px] lg:min-h-[600px] overflow-hidden shadow-[0_20px_50px_rgba(26,29,36,0.16)]">
             <Image
               src="/images/catering/inquiry-table-bg.jpg"
               alt="Luxury candlelit banquet table with white florals and gold cutlery"
@@ -99,8 +99,8 @@ export default function CateringInquirySection({
             </div>
           </div>
 
-          {/* Right (50%): Framed Warm Ivory Form Card with Overlapping Top Badge */}
-          <div className="lg:col-span-6 relative rounded-b-2xl lg:rounded-2xl border border-[#C9A45C]/65 bg-[#FCF9F2] p-6 sm:p-9 lg:p-10 text-[#1A1D24] shadow-[0_24px_60px_rgba(140,98,24,0.12)]">
+          {/* Right (50%): Framed Warm Ivory Form Card Overlapping Left Panel */}
+          <div className="lg:col-span-6 relative z-20 lg:-ml-8 rounded-none sm:rounded-b-2xl lg:rounded-2xl border-y sm:border border-[#C9A45C]/65 bg-gradient-to-r from-[#FCF9F2]/80 via-[#FCF9F2]/94 to-[#FCF9F2]/98 backdrop-blur-md p-5 sm:p-9 lg:p-10 text-[#1A1D24] shadow-[0_24px_60px_rgba(140,98,24,0.14)]">
             <span
               aria-hidden="true"
               className="hidden lg:flex absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full border border-[#C9A45C]/65 bg-[#FCF9F2] items-center justify-center text-[#9A6F21] shadow-sm"
