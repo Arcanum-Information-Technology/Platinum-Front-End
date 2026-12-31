@@ -2,9 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
-  DEFAULT_CATERING_PAGE_CONTENT,
-  type CateringPageContent,
-} from "@/lib/subpageContent";
+  DEFAULT_CATERING_FULL_CONTENT,
+  mergeCateringContent,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 import {
   GOVERNMENT_EVENT_PHOTOS,
   type EventPhoto,
@@ -17,11 +18,13 @@ import {
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
 import CateringGalleryEditor from "@/components/admin/editors/catering/CateringGalleryEditor";
+import CateringCoreSectionsEditor from "@/components/admin/editors/catering/CateringCoreSectionsEditor";
+import CateringJourneySectionsEditor from "@/components/admin/editors/catering/CateringJourneySectionsEditor";
 
 export default function AdminCateringPageEditor() {
   const [pageId, setPageId] = useState<number | null>(null);
-  const [content, setContent] = useState<CateringPageContent>({
-    ...DEFAULT_CATERING_PAGE_CONTENT,
+  const [content, setContent] = useState<CateringFullContent>({
+    ...DEFAULT_CATERING_FULL_CONTENT,
     gallery: [],
   });
   const [loading, setLoading] = useState(true);
@@ -34,12 +37,10 @@ export default function AdminCateringPageEditor() {
       .then((page) => {
         if (page) {
           setPageId(page.id);
-          const sec = page.sections as Partial<CateringPageContent> | undefined;
+          const sec = page.sections as Partial<CateringFullContent> | undefined;
+          const merged = mergeCateringContent(sec);
           setContent({
-            banner: {
-              ...DEFAULT_CATERING_PAGE_CONTENT.banner,
-              ...sec?.banner,
-            },
+            ...merged,
             gallery: Array.isArray(sec?.gallery)
               ? sec.gallery
               : GOVERNMENT_EVENT_PHOTOS,
@@ -67,18 +68,18 @@ export default function AdminCateringPageEditor() {
     }
   };
 
-  const updateBanner = (
-    key: keyof CateringPageContent["banner"],
-    val: string
-  ) => {
-    setContent((prev) => ({ ...prev, banner: { ...prev.banner, [key]: val } }));
+  const updateAll = (next: CateringFullContent) => {
+    setContent(next);
     if (savedToast) setSavedToast(false);
   };
 
-  const updateGallery = (gallery: EventPhoto[]) => {
-    setContent((prev) => ({ ...prev, gallery }));
-    if (savedToast) setSavedToast(false);
-  };
+  const updateBanner = (
+    key: keyof CateringFullContent["banner"],
+    val: string
+  ) => updateAll({ ...content, banner: { ...content.banner, [key]: val } });
+
+  const updateGallery = (gallery: EventPhoto[]) =>
+    updateAll({ ...content, gallery });
 
   return (
     <PageEditorShell
@@ -118,6 +119,9 @@ export default function AdminCateringPageEditor() {
           onChange={updateGallery}
         />
       </EditorCard>
+
+      <CateringCoreSectionsEditor content={content} onChange={updateAll} />
+      <CateringJourneySectionsEditor content={content} onChange={updateAll} />
     </PageEditorShell>
   );
 }

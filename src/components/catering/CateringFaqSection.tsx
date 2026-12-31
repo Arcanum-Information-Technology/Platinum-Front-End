@@ -3,35 +3,16 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import {
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 
-const CATERING_FAQS = [
-  {
-    q: "Can menus be customized for our event?",
-    a: "Yes. Every catering proposal is tailored around your event format, guest profile, and culinary preferences, drawing from Platinum Hospitality Management's dining concepts.",
-  },
-  {
-    q: "Do you accommodate dietary preferences and restrictions?",
-    a: "Please share any dietary requirements or preferences in your enquiry so our culinary team can plan suitable options for your guests.",
-  },
-  {
-    q: "How does the catering quotation process work?",
-    a: "Once you submit your event details—date, location, estimated guest count, and event type—our team reviews your requirements and prepares a tailored quotation.",
-  },
-  {
-    q: "Are service staff and setup arrangements included?",
-    a: "Yes, we coordinate presentation, setup, and hospitality service options based on your venue and event style. Specific logistics are confirmed during consultation.",
-  },
-  {
-    q: "Which UAE locations and guest capacities do you serve?",
-    a: "Include your emirate, venue, and estimated guest count in the enquiry form below so our team can confirm availability and operational arrangements for your location.",
-  },
-  {
-    q: "How far in advance should we book catering?",
-    a: "We recommend reaching out as soon as your event date and guest estimate are clear so our team has ample time to coordinate menus and logistics.",
-  },
-];
-
-export default function CateringFaqSection() {
+export default function CateringFaqSection({
+  content = DEFAULT_CATERING_FULL_CONTENT.faq,
+}: {
+  content?: CateringFullContent["faq"];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -41,18 +22,19 @@ export default function CateringFaqSection() {
           <div className="inline-flex items-center gap-3 mb-3.5">
             <span className="w-8 h-px bg-[#B38728]/70" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-              Common Questions
+              {content.eyebrow}
             </span>
             <span className="w-8 h-px bg-[#B38728]/70" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl tracking-tight text-[#1A1D24]">
-            Frequently Asked <span className="text-gold-dark">Questions</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
         </FadeIn>
 
         <div className="space-y-3">
-          {CATERING_FAQS.map((item, idx) => {
+          {content.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div

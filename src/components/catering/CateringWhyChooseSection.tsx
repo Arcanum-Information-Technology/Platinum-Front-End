@@ -5,34 +5,16 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FadeIn, SlideIn } from "@/components/home/MotionPrimitives";
 
-const COMMITMENT_BLOCKS = [
-  {
-    num: "01",
-    title: "We Listen First.",
-    description:
-      "Your vision, occasion and requirements shape the catering experience we create for you.",
-  },
-  {
-    num: "02",
-    title: "Excellence on Every Plate.",
-    description:
-      "Distinctive culinary expertise, thoughtfully curated menus and refined presentation.",
-  },
-  {
-    num: "03",
-    title: "Every Guest Matters.",
-    description:
-      "Thoughtful menu selections and attentive hospitality designed around your guests.",
-  },
-  {
-    num: "04",
-    title: "Host with Confidence.",
-    description:
-      "Focus on your guests while our team takes care of the hospitality details.",
-  },
-];
+import {
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 
-export default function CateringWhyChooseSection() {
+export default function CateringWhyChooseSection({
+  content = DEFAULT_CATERING_FULL_CONTENT.whyChoose,
+}: {
+  content?: CateringFullContent["whyChoose"];
+}) {
   return (
     <section className="relative w-full bg-[#FAF6EE] text-[#1A1D24] py-18 sm:py-24 border-t border-[#C9A45C]/25 overflow-hidden">
       <Image
@@ -60,23 +42,22 @@ export default function CateringWhyChooseSection() {
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-[#B38728]/80" />
                 <span className="text-[10.5px] font-semibold tracking-[0.24em] uppercase text-[#8A631D]">
-                  The Confidence of Choosing PHM
+                  {content.eyebrow}
                 </span>
               </div>
 
               <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.08] text-[#1A1D24] mb-4">
-                Your Occasion.{" "}
-                <span className="text-gold-dark">Our Commitment.</span>
+                {content.titleStart}{" "}
+                <span className="text-gold-dark">{content.titleHighlight}</span>
               </h2>
 
               <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed mb-10 max-w-lg">
-                Enjoy the moments that matter, knowing the details are
-                thoughtfully considered.
+                {content.description}
               </p>
             </FadeIn>
 
             <div className="border-t border-[#C9A45C]/30">
-              {COMMITMENT_BLOCKS.map(({ num, title, description }, idx) => (
+              {content.items.map(({ num, title, description }, idx) => (
                 <motion.div
                   key={num}
                   initial={{ opacity: 0, y: 18 }}
@@ -109,7 +90,7 @@ export default function CateringWhyChooseSection() {
                 href="#catering-inquiry"
                 className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-[0.12em] uppercase shadow-[0_6px_24px_rgba(204,154,60,0.28)] hover:brightness-105 transition-all"
               >
-                <span>Let&apos;s Plan Your Event</span>
+                <span>{content.ctaText}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#0d121c] group-hover:translate-x-1 transition-transform duration-200" />
               </a>
             </FadeIn>

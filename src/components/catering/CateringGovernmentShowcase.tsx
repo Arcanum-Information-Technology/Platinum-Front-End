@@ -7,14 +7,20 @@ import {
   GOVERNMENT_EVENT_PHOTOS,
   type EventPhoto,
 } from "@/data/cateringPhotos";
+import {
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 import ShowcasePhotoCard from "./showcase/ShowcasePhotoCard";
 import ShowcaseLightbox from "./showcase/ShowcaseLightbox";
 import MobileShowcaseCarousel from "./showcase/MobileShowcaseCarousel";
 
 export default function CateringGovernmentShowcase({
   photos = GOVERNMENT_EVENT_PHOTOS,
+  content = DEFAULT_CATERING_FULL_CONTENT.showcase,
 }: {
   photos?: EventPhoto[];
+  content?: CateringFullContent["showcase"];
 }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -85,20 +91,18 @@ export default function CateringGovernmentShowcase({
           <div className="inline-flex items-center gap-3 mb-3.5">
             <span className="w-8 h-px bg-[#D4AF63]/75" />
             <span className="text-[10.5px] font-semibold tracking-[0.24em] uppercase text-[#E6CF9F]">
-              Signature Event Showcase
+              {content.eyebrow}
             </span>
             <span className="w-8 h-px bg-[#D4AF63]/75" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.1] mb-4">
-            Exceptional Moments.{" "}
-            <span className="text-gold-gradient">Real Experiences.</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-gradient">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-sm sm:text-base text-[#D6D0C4] leading-relaxed">
-            Discover the culinary craftsmanship, thoughtful presentation and
-            refined hospitality behind our catering experiences—featuring
-            authentic moments from our UAE government entity reception.
+            {content.description}
           </p>
         </FadeIn>
 
@@ -146,7 +150,7 @@ export default function CateringGovernmentShowcase({
             href="#catering-inquiry"
             className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-[0.12em] uppercase shadow-[0_6px_24px_rgba(228,186,100,0.24)] hover:brightness-105 transition-all"
           >
-            <span>Let&apos;s Create Your Next Exceptional Event</span>
+            <span>{content.ctaText}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c] group-hover:translate-x-1 transition-transform duration-200" />
           </a>
         </FadeIn>

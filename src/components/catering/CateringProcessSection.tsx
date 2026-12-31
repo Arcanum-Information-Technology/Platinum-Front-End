@@ -8,29 +8,18 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import {
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 
-const JOURNEY_STEPS = [
-  {
-    step: "01",
-    icon: MessageSquare,
-    title: "Share Your Vision",
-    description: "Tell us about your occasion, guests and preferences.",
-  },
-  {
-    step: "02",
-    icon: UtensilsCrossed,
-    title: "Curate Your Experience",
-    description: "Together, we shape your menu and hospitality experience.",
-  },
-  {
-    step: "03",
-    icon: Sparkles,
-    title: "Enjoy Every Moment",
-    description: "Welcome your guests and enjoy your special occasion.",
-  },
-];
+const STEP_ICONS = [MessageSquare, UtensilsCrossed, Sparkles];
 
-export default function CateringProcessSection() {
+export default function CateringProcessSection({
+  content = DEFAULT_CATERING_FULL_CONTENT.process,
+}: {
+  content?: CateringFullContent["process"];
+}) {
   return (
     <section className="relative w-full bg-[#F5EFE2] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden">
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
@@ -38,17 +27,18 @@ export default function CateringProcessSection() {
           <div className="inline-flex items-center gap-3 mb-3.5">
             <span className="w-8 h-px bg-[#B38728]/70" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-              From Vision to Celebration
+              {content.eyebrow}
             </span>
             <span className="w-8 h-px bg-[#B38728]/70" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-3">
-            Your Event, <span className="text-gold-dark">Made Effortless.</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed">
-            Three simple steps to an exceptional catering experience.
+            {content.description}
           </p>
         </FadeIn>
 
@@ -64,7 +54,9 @@ export default function CateringProcessSection() {
           />
 
           <div className="grid grid-cols-3 gap-8 lg:gap-12">
-            {JOURNEY_STEPS.map(({ step, icon: Icon, title, description }, idx) => (
+            {content.steps.map(({ step, title, description }, idx) => {
+              const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+              return (
               <motion.div
                 key={step}
                 initial={{ opacity: 0, y: 20 }}
@@ -95,7 +87,8 @@ export default function CateringProcessSection() {
                   {description}
                 </p>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -110,7 +103,9 @@ export default function CateringProcessSection() {
             className="absolute left-3 top-2 bottom-2 w-px bg-[#C9A45C]/60 origin-top"
           />
 
-          {JOURNEY_STEPS.map(({ step, icon: Icon, title, description }, idx) => (
+          {content.steps.map(({ step, title, description }, idx) => {
+            const Icon = STEP_ICONS[idx % STEP_ICONS.length];
+            return (
             <motion.div
               key={step}
               initial={{ opacity: 0, x: -14 }}
@@ -140,18 +135,19 @@ export default function CateringProcessSection() {
                 {description}
               </p>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
 
         <FadeIn delay={0.15} className="text-center">
           <p className="font-serif italic text-base sm:text-lg text-[#5A4B32] mb-5">
-            Every memorable occasion begins with a conversation.
+            {content.quote}
           </p>
           <a
             href="#catering-inquiry"
             className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-[0.12em] uppercase shadow-[0_6px_22px_rgba(204,154,60,0.24)] hover:brightness-105 transition-all"
           >
-            <span>Start Planning Your Event</span>
+            <span>{content.ctaText}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c] group-hover:translate-x-1 transition-transform duration-200" />
           </a>
         </FadeIn>

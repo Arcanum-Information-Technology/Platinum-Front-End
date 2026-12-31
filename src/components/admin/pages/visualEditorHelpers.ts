@@ -2,11 +2,11 @@ import { DEFAULT_HOME_CONTENT, mergeHomeContent } from "@/lib/homeContent";
 import { DEFAULT_ABOUT_CONTENT, mergeAboutContent } from "@/lib/aboutContent";
 import {
   DEFAULT_BRANDS_PAGE_CONTENT,
-  DEFAULT_CATERING_PAGE_CONTENT,
   DEFAULT_FRANCHISE_PAGE_CONTENT,
   mergeContactContent,
   mergeFranchiseContent,
 } from "@/lib/subpageContent";
+import { mergeCateringContent, type CateringFullContent } from "@/lib/cateringContent";
 
 export function getBaseSectionsForSlug(
   slug: string,
@@ -28,7 +28,7 @@ export function getBaseSectionsForSlug(
     return mergeContactContent(existing) as unknown as Record<string, unknown>;
   }
   if (slug === "/catering") {
-    return { ...DEFAULT_CATERING_PAGE_CONTENT, ...(existing ?? {}) };
+    return mergeCateringContent(existing as Partial<CateringFullContent>) as unknown as Record<string, unknown>;
   }
   return { ...(existing ?? {}) };
 }

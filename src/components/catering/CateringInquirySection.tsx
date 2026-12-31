@@ -10,6 +10,10 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import type { CateringEventType } from "@/data/cateringServices";
+import {
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 import CateringInquiryForm from "./inquiry/CateringInquiryForm";
 
 const REASSURANCE_ITEMS = [
@@ -20,8 +24,10 @@ const REASSURANCE_ITEMS = [
 ];
 
 export default function CateringInquirySection({
+  content = DEFAULT_CATERING_FULL_CONTENT.inquiry,
   selectedEventType,
 }: {
+  content?: CateringFullContent["inquiry"];
   selectedEventType?: CateringEventType;
 }) {
   return (
@@ -62,22 +68,20 @@ export default function CateringInquirySection({
               <div className="inline-flex items-center gap-3 mb-4">
                 <span className="w-8 h-px bg-[#D4AF63]/80" />
                 <span className="text-[10.5px] font-semibold tracking-[0.24em] uppercase text-[#E6CF9F]">
-                  Plan Your Event
+                  {content.eyebrow}
                 </span>
                 <span className="w-8 h-px bg-[#D4AF63]/80" />
               </div>
 
               <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-[1.1] text-[#F8F3E9] mb-4">
-                Let&apos;s Create Something{" "}
+                {content.titleStart}{" "}
                 <span className="block italic text-gold-gradient">
-                  Exceptional Together.
+                  {content.titleHighlight}
                 </span>
               </h2>
 
               <p className="text-sm sm:text-[15px] text-[#E5DAC8]/95 leading-relaxed mb-7">
-                Tell us about your upcoming event, and let&apos;s create a
-                catering experience tailored to your occasion, your guests and
-                your vision.
+                {content.description}
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:divide-x sm:divide-[#D4AF63]/25 pt-2">
@@ -110,12 +114,12 @@ export default function CateringInquirySection({
 
             <div className="text-center mb-6 pt-1">
               <h3 className="font-serif font-normal text-3xl sm:text-[34px] text-[#1A1D24] leading-tight">
-                Catering Enquiry
+                {content.formTitle}
               </h3>
               <div className="inline-flex items-center gap-3 mt-1.5">
                 <span className="w-8 h-px bg-[#C9A45C]/70" />
                 <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-                  Request a Personalized Quote
+                  {content.formSubtitle}
                 </span>
                 <span className="w-8 h-px bg-[#C9A45C]/70" />
               </div>

@@ -2,15 +2,18 @@
 
 import Image from "next/image";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import type { CateringEventType } from "@/data/cateringServices";
 import {
-  CATERING_DIVISIONS,
-  type CateringEventType,
-} from "@/data/cateringServices";
+  DEFAULT_CATERING_FULL_CONTENT,
+  type CateringFullContent,
+} from "@/lib/cateringContent";
 import DivisionPanel from "./services/DivisionPanel";
 
 export default function CateringServicesSection({
+  content = DEFAULT_CATERING_FULL_CONTENT.divisions,
   onSelectEventType,
 }: {
+  content?: CateringFullContent["divisions"];
   onSelectEventType: (type: CateringEventType) => void;
 }) {
   return (
@@ -35,24 +38,23 @@ export default function CateringServicesSection({
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-[#B38728]/70" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-              Our Catering Divisions
+              {content.eyebrow}
             </span>
             <span className="w-8 h-px bg-[#B38728]/70" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#1A1D24] mb-4 leading-[1.1]">
-            Distinctive Experiences for{" "}
-            <span className="text-gold-dark">Every Occasion.</span>
+            {content.titleStart}{" "}
+            <span className="text-gold-dark">{content.titleHighlight}</span>
           </h2>
 
           <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed">
-            Whatever brings you together, make it exceptional with thoughtfully
-            curated catering and refined hospitality.
+            {content.description}
           </p>
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-stretch">
-          {CATERING_DIVISIONS.map((division, idx) => (
+          {content.items.map((division, idx) => (
             <DivisionPanel
               key={division.number}
               division={division}
