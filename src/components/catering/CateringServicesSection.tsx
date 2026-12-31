@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { FadeIn } from "@/components/home/MotionPrimitives";
-import type { CateringEventType } from "@/data/cateringServices";
-import CorporateCateringCard from "./services/CorporateCateringCard";
-import PrivateCateringCard from "./services/PrivateCateringCard";
-import OfficialCateringCard from "./services/OfficialCateringCard";
+import {
+  CATERING_DIVISIONS,
+  type CateringEventType,
+} from "@/data/cateringServices";
+import DivisionPanel from "./services/DivisionPanel";
 
 export default function CateringServicesSection({
   onSelectEventType,
@@ -15,7 +16,7 @@ export default function CateringServicesSection({
   return (
     <section
       id="catering-services"
-      className="relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden"
+      className="relative w-full bg-[#FAF6EE] py-18 sm:py-24 border-t border-[#C9A45C]/25 overflow-hidden"
     >
       <Image
         src="/images/catering/services-bg.jpg"
@@ -27,10 +28,10 @@ export default function CateringServicesSection({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/15"
+        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/20"
       />
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
-        <FadeIn className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+        <FadeIn className="text-center max-w-3xl mx-auto mb-14 sm:mb-16">
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-[#B38728]/70" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
@@ -39,26 +40,26 @@ export default function CateringServicesSection({
             <span className="w-8 h-px bg-[#B38728]/70" />
           </div>
 
-          <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-3">
-            Tailored Hospitality for{" "}
-            <span className="text-gold-dark">Every Occasion</span>
+          <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[44px] tracking-tight text-[#1A1D24] mb-4 leading-[1.1]">
+            Distinctive Experiences for{" "}
+            <span className="text-gold-dark">Every Occasion.</span>
           </h2>
 
-          <span
-            aria-hidden="true"
-            className="block w-14 h-px bg-gradient-to-r from-transparent via-[#B38728] to-transparent mx-auto mb-4"
-          />
-
           <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed">
-            Choose the catering division that fits your occasion—each backed by
-            our culinary houses and dedicated hospitality coordination.
+            Whatever brings you together, make it exceptional with thoughtfully
+            curated catering and refined hospitality.
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <CorporateCateringCard onSelect={onSelectEventType} />
-          <PrivateCateringCard onSelect={onSelectEventType} />
-          <OfficialCateringCard onSelect={onSelectEventType} />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 items-stretch">
+          {CATERING_DIVISIONS.map((division, idx) => (
+            <DivisionPanel
+              key={division.number}
+              division={division}
+              index={idx}
+              onSelect={onSelectEventType}
+            />
+          ))}
         </div>
       </div>
     </section>
