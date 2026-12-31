@@ -3,7 +3,7 @@
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { ArrowLeft, CheckCircle2, ExternalLink, MousePointerClick, Save } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Eye, ExternalLink, MousePointerClick, Pencil, Save } from "lucide-react";
 import type { CmsPage } from "@/lib/adminTypes";
 import { fetchPages, updatePageApi } from "@/lib/api";
 import {
@@ -18,6 +18,8 @@ function VisualEditorContent() {
   const editsRef = useRef<Map<string, string>>(new Map());
 
   const [page, setPage] = useState<CmsPage | null>(null);
+  const [editMode, setEditMode] = useState(true);
+  const editModeRef = useRef(true);
   const [editCount, setEditCount] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -30,18 +32,53 @@ function VisualEditorContent() {
     });
   }, [slug]);
 
+  useEffect(() => {
+    editModeRef.current = editMode;
+    const doc = iframeRef.current?.contentDocument;
+    if (!doc?.body) return;
+    doc.body.setAttribute("data-cms-mode", editMode ? "edit" : "navigate");
+    doc.querySelectorAll<HTMLElement>("[data-cms-editable]").forEach((el) => {
+      el.contentEditable = editMode ? "true" : "false";
+    });
+  }, [editMode]);
+
   const attachInlineEditing = useCallback(() => {
     const doc = iframeRef.current?.contentDocument;
-    if (!doc) return;
+    if (!doc?.body) return;
 
-    const style = doc.createElement("style");
-    style.textContent = `
-      [data-cms-editable]:hover { outline: 2px dashed #C99A3D !important; outline-offset: 3px; cursor: text !important; }
-      [data-cms-editable]:focus { outline: 2px solid #9C7024 !important; outline-offset: 3px; background: rgba(250, 242, 225, 0.35); border-radius: 4px; -webkit-text-fill-color: currentColor !important; }
-      [data-cms-editable].text-gold-gradient:focus, [data-cms-editable].gold-text:focus { -webkit-text-fill-color: #e6c27a !important; color: #e6c27a !important; background-image: none !important; }
-      [data-cms-editable].text-gold-dark:focus { -webkit-text-fill-color: #9A6F21 !important; color: #9A6F21 !important; background-image: none !important; }
-    `;
-    doc.head.appendChild(style);
+    doc.body.setAttribute("data-cms-mode", editModeRef.current ? "edit" : "navigate");
+
+    if (!doc.getElementById("cms-visual-editor-style")) {
+      const style = doc.createElement("style");
+      style.id = "cms-visual-editor-style";
+      style.textContent = `
+        body[data-cms-mode="edit"] [data-cms-editable]:hover { outline: 2px dashed #C99A3D !important; outline-offset: 3px; cursor: text !important; }
+        body[data-cms-mode="edit"] [data-cms-editable]:focus { outline: 2px solid #9C7024 !important; outline-offset: 3px; background: rgba(250, 242, 225, 0.35); border-radius: 4px; -webkit-text-fill-color: currentColor !important; }
+        body[data-cms-mode="edit"] [data-cms-editable].text-gold-gradient:focus, body[data-cms-mode="edit"] [data-cms-editable].gold-text:focus { -webkit-text-fill-color: #e6c27a !important; color: #e6c27a !important; background-image: none !important; }
+        body[data-cms-mode="edit"] [data-cms-editable].text-gold-dark:focus { -webkit-text-fill-color: #9A6F21 !important; color: #9A6F21 !important; background-image: none !important; }
+      `;
+      doc.head.appendChild(style);
+    }
+
+    if (!doc.body.dataset.cmsNavGuarded) {
+      doc.body.dataset.cmsNavGuarded = "true";
+      doc.addEventListener(
+        "click",
+        (e) => {
+          if (!editModeRef.current) return;
+          const anchor = (e.target as HTMLElement | null)?.closest("a");
+          if (!anchor) return;
+          const href = anchor.getAttribute("href") || "";
+          const isSamePageHash =
+            href.startsWith("#") || href.startsWith(`${slug}#`);
+          if (!isSamePageHash) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    }
 
     const targets = doc.querySelectorAll<HTMLElement>(
       "h1, h2, h3, h4, p, span, a, button, li"
@@ -55,7 +92,7 @@ function VisualEditorContent() {
 
       el.setAttribute("data-cms-editable", "true");
       el.setAttribute("data-cms-orig", text);
-      el.contentEditable = "true";
+      el.contentEditable = editModeRef.current ? "true" : "false";
 
       el.addEventListener("click", (e) => {
         if (el.tagName === "A" || el.tagName === "BUTTON") {
@@ -76,7 +113,7 @@ function VisualEditorContent() {
       el.addEventListener("input", recordEdit);
       el.addEventListener("blur", recordEdit);
     });
-  }, []);
+  }, [slug]);
 
   const handleSave = async () => {
     if (!page) return;
@@ -140,6 +177,27 @@ function VisualEditorContent() {
             </span>
           )}
           {error && <span className="text-xs font-medium text-rose-600">{error}</span>}
+          <button
+            type="button"
+            onClick={() => setEditMode((m) => !m)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+              editMode
+                ? "border-[#C99A3D] bg-[#FAF2E1] text-[#855D19]"
+                : "border-gray-300 bg-white text-gray-700 hover:border-[#C99A3D]"
+            }`}
+          >
+            {editMode ? (
+              <>
+                <Pencil className="h-3.5 w-3.5" />
+                <span>Editing: ON</span>
+              </>
+            ) : (
+              <>
+                <Eye className="h-3.5 w-3.5" />
+                <span>Preview / Navigate</span>
+              </>
+            )}
+          </button>
           <Link
             href={slug}
             target="_blank"
