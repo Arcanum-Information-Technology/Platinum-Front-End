@@ -68,8 +68,8 @@ export default function FranchiseApplicationSection({
       id="franchise-application"
       className="relative w-full bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25"
     >
-      <div className="max-w-4xl mx-auto px-5 sm:px-8 lg:px-10">
-        <FadeIn className="text-center max-w-2xl mx-auto mb-10">
+      <div className="max-w-4xl mx-auto px-0 sm:px-8 lg:px-10">
+        <FadeIn className="text-center max-w-2xl mx-auto mb-10 px-5 sm:px-0">
           <span className="inline-block px-4 py-1.5 rounded-full border border-[#C9A45C]/45 bg-[#EFE6D5] text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8A631D] mb-4">
             {content.badge}
           </span>
@@ -84,7 +84,7 @@ export default function FranchiseApplicationSection({
           </p>
         </FadeIn>
 
-        <FadeIn delay={0.12} className="rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-10 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
+        <FadeIn delay={0.12} className="rounded-none sm:rounded-2xl border-y sm:border border-[#C9A45C]/40 bg-white p-5 sm:p-10 shadow-[0_18px_45px_rgba(26,29,36,0.06)]">
           {submitted ? (
             <FormSubmittedNotice
               title="Application Submitted"

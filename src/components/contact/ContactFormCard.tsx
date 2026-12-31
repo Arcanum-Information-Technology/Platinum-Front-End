@@ -58,7 +58,7 @@ export default function ContactFormCard({
     <SlideIn
       direction="right"
       delay={0.1}
-      className="lg:col-span-7 rounded-2xl border border-[#C9A45C]/40 bg-white p-6 sm:p-9 shadow-[0_18px_45px_rgba(26,29,36,0.06)]"
+      className="lg:col-span-7 -mx-5 sm:mx-0 rounded-none sm:rounded-2xl border-y sm:border border-[#C9A45C]/40 bg-white p-5 sm:p-9 shadow-[0_18px_45px_rgba(26,29,36,0.06)]"
     >
       <div id="contact-form">
         {submitted ? (
