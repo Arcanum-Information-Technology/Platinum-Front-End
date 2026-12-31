@@ -43,11 +43,11 @@ export default function HomeContactSection({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#2C313A]">
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-4 h-4 text-[#9A6F21] shrink-0" />
-                <span>Abu Dhabi</span>
+                <span>{content.location}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#9A6F21] shrink-0" />
-                <span>info@platinumhospitality.ae</span>
+                <span>{content.email}</span>
               </div>
               <div className="flex items-center gap-2.5">
                 <Clock className="w-4 h-4 text-[#9A6F21] shrink-0" />
