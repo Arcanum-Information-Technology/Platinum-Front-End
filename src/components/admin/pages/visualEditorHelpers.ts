@@ -33,6 +33,10 @@ export function getBaseSectionsForSlug(
   return { ...(existing ?? {}) };
 }
 
+function normalizeText(str: string): string {
+  return str.replace(/\s+/g, " ").trim().toLowerCase();
+}
+
 export function applyTextReplacements(
   node: unknown,
   edits: Map<string, string>
@@ -41,6 +45,12 @@ export function applyTextReplacements(
     const trimmed = node.trim();
     if (edits.has(trimmed)) {
       return edits.get(trimmed)!;
+    }
+    const normNode = normalizeText(node);
+    for (const [orig, next] of edits.entries()) {
+      if (normalizeText(orig) === normNode) {
+        return next;
+      }
     }
     return node;
   }

@@ -50,7 +50,7 @@ function VisualEditorContent() {
       if (el.children.length > 0) {
         return;
       }
-      const text = el.innerText?.trim();
+      const text = el.textContent?.replace(/\s+/g, " ").trim();
       if (!text || text.length < 2) return;
 
       el.setAttribute("data-cms-editable", "true");
@@ -63,15 +63,18 @@ function VisualEditorContent() {
         }
       });
 
-      el.addEventListener("blur", () => {
+      const recordEdit = () => {
         const orig = el.getAttribute("data-cms-orig") || "";
-        const next = el.innerText?.trim() || "";
+        const next = el.textContent?.replace(/\s+/g, " ").trim() || "";
         if (orig && next && orig !== next) {
           editsRef.current.set(orig, next);
           setEditCount(editsRef.current.size);
           setSaved(false);
         }
-      });
+      };
+
+      el.addEventListener("input", recordEdit);
+      el.addEventListener("blur", recordEdit);
     });
   }, []);
 
@@ -88,6 +91,11 @@ function VisualEditorContent() {
       ) as Record<string, unknown>;
       const updated = await updatePageApi(page.id, { sections: updatedSections });
       setPage(updated);
+      const doc = iframeRef.current?.contentDocument;
+      doc?.querySelectorAll<HTMLElement>("[data-cms-editable]").forEach((el) => {
+        const next = el.textContent?.replace(/\s+/g, " ").trim();
+        if (next) el.setAttribute("data-cms-orig", next);
+      });
       editsRef.current.clear();
       setEditCount(0);
       setSaved(true);
