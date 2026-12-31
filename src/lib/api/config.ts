@@ -1,7 +1,7 @@
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-const MAX_UPLOAD_BYTES = 1.5 * 1024 * 1024;
+const MAX_UPLOAD_BYTES = 800 * 1024;
 const COMPRESSIBLE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 async function compressImageIfNeeded(file: File): Promise<File> {
@@ -16,7 +16,7 @@ async function compressImageIfNeeded(file: File): Promise<File> {
   const bitmap = await createImageBitmap(file).catch(() => null);
   if (!bitmap) return file;
 
-  const maxDim = 1920;
+  const maxDim = 1600;
   const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
   const width = Math.max(1, Math.round(bitmap.width * scale));
   const height = Math.max(1, Math.round(bitmap.height * scale));

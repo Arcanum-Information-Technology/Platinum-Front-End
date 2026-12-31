@@ -66,14 +66,25 @@ export async function POST(request: Request) {
       ? path.join("media", "images")
       : path.join("images", "uploads");
     const uploadDir = path.join(process.cwd(), "public", relativeDir);
-    await mkdir(uploadDir, { recursive: true });
-    await writeFile(path.join(uploadDir, fileName), buffer);
-
-    const url = isVideo
+    let url = isVideo
       ? `/media/videos/${fileName}`
       : isLibrary
       ? `/media/images/${fileName}`
       : `/images/uploads/${fileName}`;
+
+    try {
+      await mkdir(uploadDir, { recursive: true });
+      await writeFile(path.join(uploadDir, fileName), buffer);
+    } catch (fsErr) {
+      const code = (fsErr as NodeJS.ErrnoException)?.code;
+      // Serverless environments (e.g. Vercel) have a read-only filesystem.
+      if (!isVideo && (code === "EROFS" || code === "EACCES" || code === "EPERM")) {
+        const mime = file.type || "image/jpeg";
+        url = `data:${mime};base64,${buffer.toString("base64")}`;
+      } else {
+        throw fsErr;
+      }
+    }
 
     return NextResponse.json({
       url,
