@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import type { ModalMode } from "@/components/Navbar";
-import ActionModal from "@/components/ActionModal";
 import FranchiseHero from "@/components/franchise/FranchiseHero";
 import FranchiseApplicationSection from "@/components/franchise/FranchiseApplicationSection";
 import FranchiseEcosystemSection from "@/components/franchise/FranchiseEcosystemSection";
@@ -17,7 +15,6 @@ import {
 } from "@/lib/subpageContent";
 
 export default function FranchisePage() {
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [content, setContent] = useState<FranchisePageContent>(
     DEFAULT_FRANCHISE_PAGE_CONTENT
   );
@@ -35,12 +32,11 @@ export default function FranchisePage() {
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
-        <FranchiseHero onOpenModal={setModalMode} content={content.hero} />
+        <FranchiseHero content={content.hero} />
         <FranchiseApplicationSection content={content.application} />
         <FranchiseEcosystemSection content={content.ecosystem} />
         <HomeNewsletterSection />
-        <AboutFooter onOpenModal={setModalMode} />
-        <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
+        <AboutFooter />
       </main>
     </MotionConfig>
   );

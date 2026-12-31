@@ -1,11 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import Navbar, { type ModalMode } from "@/components/Navbar";
-import ActionModal from "@/components/ActionModal";
+import Navbar from "@/components/Navbar";
 import AboutFooter from "@/components/about-us/AboutFooter";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 
@@ -20,14 +18,12 @@ export default function InProgressPage({
   eyebrow,
   description,
 }: InProgressPageProps) {
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
-
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] flex flex-col justify-between overflow-x-hidden">
         {/* Top Navy Header */}
         <section className="relative w-full bg-[#0B0D12] text-white overflow-hidden">
-          <Navbar onOpenModal={setModalMode} />
+          <Navbar />
 
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -98,8 +94,7 @@ export default function InProgressPage({
         </FadeIn>
       </section>
 
-      <AboutFooter onOpenModal={setModalMode} />
-      <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
+      <AboutFooter />
       </main>
     </MotionConfig>
   );

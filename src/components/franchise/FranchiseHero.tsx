@@ -10,7 +10,7 @@ import {
 } from "@/lib/subpageContent";
 
 interface FranchiseHeroProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
   content?: FranchisePageContent["hero"];
 }
 

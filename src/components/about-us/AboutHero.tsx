@@ -7,7 +7,7 @@ import Navbar, { type ModalMode } from "@/components/Navbar";
 import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
 
 interface AboutHeroProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
   content?: AboutPageContent["hero"];
 }
 

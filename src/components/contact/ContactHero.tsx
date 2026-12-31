@@ -10,7 +10,7 @@ import {
 } from "@/lib/subpageContent";
 
 interface ContactHeroProps {
-  onOpenModal: (mode: ModalMode) => void;
+  onOpenModal?: (mode: ModalMode) => void;
   content?: ContactPageContent["hero"];
 }
 

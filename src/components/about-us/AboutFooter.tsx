@@ -113,18 +113,20 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
                 <MapPin className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />
                 <span>Abu Dhabi</span>
               </div>
-              <div className="flex items-center gap-2.5">
+              <a
+                href="tel:02-555-6900"
+                className="flex items-center gap-2.5 hover:text-[#f5da93] transition-colors"
+              >
                 <Phone className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />
                 <span>02-555-6900</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenModal?.("enquire")}
-                className="flex items-center gap-2.5 hover:text-[#f5da93] transition-colors cursor-pointer"
+              </a>
+              <a
+                href="mailto:info@platinumhospitality.ae"
+                className="flex items-center gap-2.5 hover:text-[#f5da93] transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#d4af63] shrink-0" />
                 <span>info@platinumhospitality.ae</span>
-              </button>
+              </a>
             </div>
 
             <Link

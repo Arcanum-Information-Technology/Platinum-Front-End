@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
-import type { ModalMode } from "@/components/Navbar";
-import ActionModal from "@/components/ActionModal";
 import AboutHero from "@/components/about-us/AboutHero";
 import AboutPageBanner from "@/components/about-us/AboutPageBanner";
 import AboutStory from "@/components/about-us/AboutStory";
@@ -20,7 +18,6 @@ import {
 } from "@/lib/aboutContent";
 
 export default function AboutUsPage() {
-  const [modalMode, setModalMode] = useState<ModalMode>(null);
   const [content, setContent] = useState<AboutPageContent>(
     DEFAULT_ABOUT_CONTENT
   );
@@ -38,15 +35,14 @@ export default function AboutUsPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-hidden">
-        <AboutHero onOpenModal={setModalMode} content={content.hero} />
+        <AboutHero content={content.hero} />
         <AboutPageBanner content={content.banner} />
         <AboutLeadershipHeritage content={content.leadershipHeritage} />
         <AboutStory content={content.story} />
         <AboutOperationalExcellence content={content.operationalExcellence} />
         <AboutTimeline content={content.timeline} />
         <VisionMissionApproach content={content.visionMission} />
-        <AboutFooter onOpenModal={setModalMode} />
-        <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
+        <AboutFooter />
       </div>
     </MotionConfig>
   );
