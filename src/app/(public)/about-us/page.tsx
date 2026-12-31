@@ -11,7 +11,6 @@ import AboutLeadershipHeritage from "@/components/about-us/AboutLeadershipHerita
 import AboutOperationalExcellence from "@/components/about-us/AboutOperationalExcellence";
 import AboutTimeline from "@/components/about-us/AboutTimeline";
 import VisionMissionApproach from "@/components/about-us/VisionMissionApproach";
-import AboutFoundersSection from "@/components/about-us/AboutFoundersSection";
 import AboutFooter from "@/components/about-us/AboutFooter";
 import { fetchPageBySlug } from "@/lib/api";
 import {
@@ -46,7 +45,6 @@ export default function AboutUsPage() {
         <AboutOperationalExcellence content={content.operationalExcellence} />
         <AboutTimeline content={content.timeline} />
         <VisionMissionApproach content={content.visionMission} />
-        <AboutFoundersSection content={content.founders} />
         <AboutFooter onOpenModal={setModalMode} />
         <ActionModal mode={modalMode} onClose={() => setModalMode(null)} />
       </div>
