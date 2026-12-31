@@ -6,6 +6,7 @@ import { Plus, Search } from "lucide-react";
 import type { BrandFilterGroup, BrandItem } from "@/data/brands";
 import { deleteBrandApi, fetchAdminBrands } from "@/lib/api";
 import { BrandCard } from "@/components/admin/brands/BrandCard";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 const FILTER_GROUPS: Array<"All" | BrandFilterGroup> = [
   "All",
@@ -22,6 +23,7 @@ export default function AdminBrandsPage() {
   const [activeFilter, setActiveFilter] = useState<"All" | BrandFilterGroup>(
     "All"
   );
+  const [pendingDelete, setPendingDelete] = useState<BrandItem | null>(null);
 
   useEffect(() => {
     fetchAdminBrands()
@@ -30,7 +32,10 @@ export default function AdminBrandsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleDeleteBrand = async (slug: string) => {
+  const confirmDeleteBrand = async () => {
+    if (!pendingDelete) return;
+    const slug = pendingDelete.slug;
+    setPendingDelete(null);
     setBrands((prev) => prev.filter((b) => b.slug !== slug));
     try {
       await deleteBrandApi(slug);
@@ -124,11 +129,23 @@ export default function AdminBrandsPage() {
             <BrandCard
               key={brand.slug}
               brand={brand}
-              onDelete={handleDeleteBrand}
+              onDelete={() => setPendingDelete(brand)}
             />
           ))}
         </div>
       )}
+
+      <DeleteConfirmModal
+        open={pendingDelete !== null}
+        title="Delete Brand"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete "${pendingDelete.name}"? This will remove it from the portfolio and cannot be undone.`
+            : ""
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={confirmDeleteBrand}
+      />
     </div>
   );
 }
