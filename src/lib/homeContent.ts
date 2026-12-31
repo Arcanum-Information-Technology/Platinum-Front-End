@@ -69,7 +69,7 @@ export const DEFAULT_HOME_CONTENT: HomePageContent = {
     titleHighlight: "Your F&B Vision?",
     description:
       "Connect with our UAE management, catering, and franchise advisory team to discuss your next culinary venture.",
-    location: "Dubai, United Arab Emirates",
+    location: "Abu Dhabi",
     email: "info@platinumhospitality.ae",
   },
   booking: {
