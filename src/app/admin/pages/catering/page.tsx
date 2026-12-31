@@ -22,7 +22,7 @@ export default function AdminCateringPageEditor() {
   const [pageId, setPageId] = useState<number | null>(null);
   const [content, setContent] = useState<CateringPageContent>({
     ...DEFAULT_CATERING_PAGE_CONTENT,
-    gallery: GOVERNMENT_EVENT_PHOTOS,
+    gallery: [],
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

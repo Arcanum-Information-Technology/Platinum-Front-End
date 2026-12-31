@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Plus, Sparkles, Trash2, Upload } from "lucide-react";
-import type { EventPhoto } from "@/data/cateringPhotos";
+import { Plus, RefreshCw, Sparkles, Trash2, Upload } from "lucide-react";
+import {
+  GOVERNMENT_EVENT_PHOTOS,
+  type EventPhoto,
+} from "@/data/cateringPhotos";
 import { uploadImageApi } from "@/lib/api";
 import { generateCateringCaption } from "./captionGenerator";
 
@@ -82,24 +85,42 @@ export default function CateringGalleryEditor({
     onChange(photos.filter((_, i) => i !== idx));
   };
 
+  const syncDefaultPhotos = () => {
+    const existing = new Set(photos.map((p) => p.src));
+    const missing = GOVERNMENT_EVENT_PHOTOS.filter((p) => !existing.has(p.src));
+    if (missing.length > 0) {
+      onChange([...missing, ...photos]);
+    }
+  };
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-wide cursor-pointer hover:brightness-105 transition-all">
-          <Upload className="w-4 h-4" />
-          <span>{uploading ? "Uploading..." : "Upload Event Photos"}</span>
-          <input
-            type="file"
-            accept="image/*"
-            multiple
-            disabled={uploading}
-            onChange={(e) => {
-              handleFiles(e.target.files);
-              e.target.value = "";
-            }}
-            className="hidden"
-          />
-        </label>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-gradient text-[#0d121c] text-xs font-bold tracking-wide cursor-pointer hover:brightness-105 transition-all">
+            <Upload className="w-4 h-4" />
+            <span>{uploading ? "Uploading..." : "Upload Event Photos"}</span>
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              disabled={uploading}
+              onChange={(e) => {
+                handleFiles(e.target.files);
+                e.target.value = "";
+              }}
+              className="hidden"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={syncDefaultPhotos}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#C9A45C] bg-white text-xs font-semibold text-[#8A631D] hover:bg-[#FAF6EE] cursor-pointer transition-colors"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+            <span>Sync New Default Photos</span>
+          </button>
+        </div>
         <span className="text-xs text-[#6B7280]">
           {photos.length} {photos.length === 1 ? "photo" : "photos"} in gallery
         </span>

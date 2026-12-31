@@ -9,6 +9,7 @@ import {
 } from "@/data/cateringPhotos";
 import ShowcasePhotoCard from "./showcase/ShowcasePhotoCard";
 import ShowcaseLightbox from "./showcase/ShowcaseLightbox";
+import MobileShowcaseCarousel from "./showcase/MobileShowcaseCarousel";
 
 export default function CateringGovernmentShowcase({
   photos = GOVERNMENT_EVENT_PHOTOS,
@@ -23,8 +24,7 @@ export default function CateringGovernmentShowcase({
 
   useEffect(() => {
     const updateCols = () => {
-      if (window.innerWidth < 640) setColCount(2);
-      else if (window.innerWidth < 1024) setColCount(3);
+      if (window.innerWidth < 1024) setColCount(3);
       else setColCount(4);
     };
     updateCols();
@@ -102,7 +102,12 @@ export default function CateringGovernmentShowcase({
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 h-[430px] sm:h-[540px] lg:h-[610px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
+        <MobileShowcaseCarousel
+          photos={items}
+          onSelect={setSelectedIndex}
+        />
+
+        <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-5 h-[540px] lg:h-[610px] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)]">
           {columns.map((col, colIdx) => {
             const isColPaused = isGlobalPaused || hoveredCol === colIdx;
             return (
