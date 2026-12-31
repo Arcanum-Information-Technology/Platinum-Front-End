@@ -35,6 +35,18 @@ const COMMITMENT_BLOCKS = [
 export default function CateringWhyChooseSection() {
   return (
     <section className="relative w-full bg-[#FAF6EE] text-[#1A1D24] py-18 sm:py-24 border-t border-[#C9A45C]/25 overflow-hidden">
+      <Image
+        src="/images/catering/services-bg.jpg"
+        alt=""
+        fill
+        unoptimized
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-90"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/25"
+      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(201,164,92,0.12),_transparent_65%)]"
@@ -105,7 +117,11 @@ export default function CateringWhyChooseSection() {
 
           {/* Right: Editorial Hospitality Photography */}
           <SlideIn direction="right" className="lg:col-span-6">
-            <div className="border border-[#C9A45C]/45 bg-[#FAF6EE] p-2">
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+              className="border border-[#C9A45C]/45 bg-[#FAF6EE] p-2"
+            >
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#14161D]">
                 <Image
                   src="/assets/JGE/phm113.png"
@@ -115,7 +131,7 @@ export default function CateringWhyChooseSection() {
                   className="object-cover object-center"
                 />
               </div>
-            </div>
+            </motion.div>
           </SlideIn>
         </div>
       </div>
