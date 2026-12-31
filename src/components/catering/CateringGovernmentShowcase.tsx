@@ -106,11 +106,19 @@ export default function CateringGovernmentShowcase() {
             <span className="text-gold-gradient">Catering in Action</span>
           </h2>
 
-          <p className="text-sm sm:text-[15px] text-[#c7c9d1] leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[#c7c9d1] leading-relaxed mb-5">
             Highlights from a recent large-scale reception catered by Platinum
             Hospitality for a UAE government entity — delivering protocol-ready
             service, artisanal buffet stations, and seamless execution.
           </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium tracking-wide text-[#e6cf9f]/85">
+            <span>Official Diplomatic Protocol</span>
+            <span aria-hidden="true" className="text-[#d4af63]/60">&bull;</span>
+            <span>Artisanal Buffet &amp; Live Stations</span>
+            <span aria-hidden="true" className="text-[#d4af63]/60">&bull;</span>
+            <span>Dedicated Banquet Team</span>
+          </div>
         </FadeIn>
 
         <p className="sm:hidden text-center text-[11px] tracking-[0.18em] uppercase text-[#e6cf9f]/80 mb-4">
@@ -121,7 +129,7 @@ export default function CateringGovernmentShowcase() {
           {GOVERNMENT_EVENT_PHOTOS.map((photo, index) => (
             <StaggerCard
               key={photo.src}
-              className="group shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none rounded-2xl border border-[#d4af63]/30 bg-[#121620] overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.35)] hover:border-[#d4af63]/70 transition-all"
+              className="group shrink-0 w-[82vw] max-w-[330px] snap-center sm:w-auto sm:max-w-none rounded-2xl border border-[#d4af63]/30 bg-[#121620] overflow-hidden shadow-[0_14px_38px_rgba(0,0,0,0.35)] hover:border-[#d4af63]/75 hover:-translate-y-1 hover:shadow-[0_20px_45px_rgba(212,175,99,0.14)] transition-all duration-300"
             >
               <button
                 type="button"

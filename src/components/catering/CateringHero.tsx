@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 
 interface CateringHeroProps {
@@ -25,12 +26,33 @@ export default function CateringHero({
         priority
         unoptimized
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-65"
+        className="pointer-events-none object-cover object-center opacity-100 brightness-110"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/70 via-[#0B0D12]/50 to-[#0B0D12]/85"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B0D12]/35 via-[#0B0D12]/15 to-[#0B0D12]/40"
       />
+      {/* Subtle sweeping gold hairline */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 360"
+        fill="none"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+      >
+        <path
+          d="M-10 310 C 260 250, 520 270, 820 340"
+          stroke="#D4AF63"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M1450 90 C 1240 160, 1080 240, 920 340"
+          stroke="#D4AF63"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+        />
+      </svg>
 
       <Navbar />
 
@@ -63,9 +85,25 @@ export default function CateringHero({
           <span className="text-gold-gradient">{title}</span>
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto">
+        <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto mb-8">
           {description}
         </p>
+
+        <div className="flex flex-wrap items-center justify-center gap-3.5">
+          <a
+            href="#catering-inquiry"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
+          >
+            <span>Request A Proposal</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
+          </a>
+          <a
+            href="#catering-services"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#d4af63]/45 bg-[#14161D]/70 text-[#f6f1e7] text-xs font-semibold tracking-wide hover:border-[#d4af63] hover:text-[#e6cf9f] transition-all"
+          >
+            <span>Explore Services</span>
+          </a>
+        </div>
       </motion.div>
     </section>
   );
