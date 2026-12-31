@@ -19,18 +19,30 @@ async function scanDirectory(
   dirPath: string,
   urlPrefix: string,
   kind: "image" | "video",
-  deletable: boolean
+  deletable: boolean,
+  recursive = false
 ): Promise<MediaAssetItem[]> {
   try {
     const entries = await readdir(dirPath, { withFileTypes: true });
     const items: MediaAssetItem[] = [];
     for (const entry of entries) {
+      const fullPath = path.join(dirPath, entry.name);
+      if (entry.isDirectory() && recursive) {
+        const sub = await scanDirectory(
+          fullPath,
+          `${urlPrefix}/${entry.name}`,
+          kind,
+          deletable,
+          true
+        );
+        items.push(...sub);
+        continue;
+      }
       if (!entry.isFile()) continue;
       const ext = path.extname(entry.name).toLowerCase();
       if (kind === "image" && !IMAGE_EXTS.has(ext)) continue;
       if (kind === "video" && !VIDEO_EXTS.has(ext)) continue;
 
-      const fullPath = path.join(dirPath, entry.name);
       const info = await stat(fullPath);
       const url = `${urlPrefix}/${entry.name}`;
       items.push({
@@ -51,12 +63,20 @@ async function scanDirectory(
 
 export async function GET() {
   const pubDir = path.join(process.cwd(), "public");
-  const [libraryImages, libraryVideos] = await Promise.all([
-    scanDirectory(path.join(pubDir, "media", "images"), "/media/images", "image", true),
-    scanDirectory(path.join(pubDir, "media", "videos"), "/media/videos", "video", true),
-  ]);
+  const [libraryImages, libraryVideos, cateringImages, assetImages] =
+    await Promise.all([
+      scanDirectory(path.join(pubDir, "media", "images"), "/media/images", "image", true),
+      scanDirectory(path.join(pubDir, "media", "videos"), "/media/videos", "video", true),
+      scanDirectory(path.join(pubDir, "images", "catering"), "/images/catering", "image", false),
+      scanDirectory(path.join(pubDir, "assets"), "/assets", "image", false, true),
+    ]);
 
-  const all = [...libraryVideos, ...libraryImages].sort(
+  const all = [
+    ...libraryVideos,
+    ...libraryImages,
+    ...cateringImages,
+    ...assetImages,
+  ].sort(
     (a, b) => new Date(b.modifiedAt).getTime() - new Date(a.modifiedAt).getTime()
   );
   return NextResponse.json(all);

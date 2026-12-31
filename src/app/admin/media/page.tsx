@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search, Upload } from "lucide-react";
 import type { MediaAssetItem } from "@/app/api/media/route";
-import { uploadImageApi } from "@/lib/api";
+import { fetchPageBySlug, uploadImageApi } from "@/lib/api";
+import type { CateringPageContent } from "@/lib/subpageContent";
 import { MediaGrid } from "@/components/admin/media/MediaGrid";
 
 type MediaFilter = "all" | "image" | "video";
@@ -20,8 +21,27 @@ export default function AdminMediaPage() {
   const loadMedia = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/media", { cache: "no-store" });
-      if (res.ok) setItems((await res.json()) as MediaAssetItem[]);
+      const [res, cateringPage] = await Promise.all([
+        fetch("/api/media", { cache: "no-store" }),
+        fetchPageBySlug("/catering").catch(() => null),
+      ]);
+      const baseItems = res.ok ? ((await res.json()) as MediaAssetItem[]) : [];
+      const seen = new Set(baseItems.map((i) => i.url));
+      const sec = cateringPage?.sections as
+        | Partial<CateringPageContent>
+        | undefined;
+      const extra: MediaAssetItem[] = (sec?.gallery ?? [])
+        .filter((p) => p.src && !seen.has(p.src))
+        .map((p, idx) => ({
+          id: `catering-${idx}-${p.src.slice(0, 24)}`,
+          name: p.caption || `Showcase Photo ${idx + 1}`,
+          url: p.src,
+          kind: "image",
+          size: p.src.startsWith("data:") ? Math.round((p.src.length * 3) / 4) : 0,
+          modifiedAt: new Date().toISOString(),
+          deletable: false,
+        }));
+      setItems([...extra, ...baseItems]);
     } finally {
       setLoading(false);
     }
