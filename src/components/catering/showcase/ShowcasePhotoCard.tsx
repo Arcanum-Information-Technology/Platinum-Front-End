@@ -27,12 +27,12 @@ export default function ShowcasePhotoCard({
             unoptimized
             className={`object-cover ${photo.objectPosition ?? "object-center"} group-hover:scale-105 transition-transform duration-500`}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D12]/70 via-transparent to-transparent opacity-80" />
+          <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#121620] via-[#121620]/45 to-transparent" />
           <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#0B0D12]/70 border border-[#d4af63]/40 flex items-center justify-center text-[#e6cf9f] opacity-0 group-hover:opacity-100 transition-opacity">
             <Expand className="w-3.5 h-3.5" />
           </span>
         </div>
-        <div className="px-4 py-3 border-t border-[#d4af63]/15">
+        <div className="px-4 pt-1 pb-3.5 bg-[#121620]">
           <p className="text-xs sm:text-[13px] font-medium text-[#f2eadb] leading-snug">
             {photo.caption}
           </p>

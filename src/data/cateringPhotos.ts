@@ -12,7 +12,6 @@ export const GOVERNMENT_EVENT_PHOTOS: EventPhoto[] = [
   { src: "/images/catering/gov-event-4.jpg", alt: "Tiered parfait glasses and gourmet sandwich platters", caption: "Tiered Patisserie & Gourmet Platter Presentation" },
   { src: "/images/catering/gov-event-5.jpg", alt: "Dignitaries and guests walking through the botanical venue", caption: "Protocol-Ready Service for Official Gatherings", objectPosition: "object-top" },
   { src: "/images/catering/gov-event-6.jpg", alt: "Guests enjoying the indoor botanical garden reception", caption: "Memorable Hospitality in Distinguished Venues", objectPosition: "object-top" },
-  { src: "/images/catering/gov-event-7.jpg", alt: "Families and guests seated at a round banquet table", caption: "Warm Family & Delegation Table Service", objectPosition: "object-top" },
   { src: "/images/catering/gov-event-8.jpg", alt: "Guests enjoying breakfast and pastries at the reception", caption: "Curated Tableware & Fine Dining Setup", objectPosition: "object-top" },
   { src: "/images/catering/gov-event-9.jpg", alt: "Guests dining at a floral-centered banquet table", caption: "Elegant Floral Centerpieces & Plated Service", objectPosition: "object-top" },
   { src: "/images/catering/gov-event-10.jpg", alt: "VIP guests seated in the botanical atrium dining area", caption: "Dedicated VIP Seating & Hospitality", objectPosition: "object-top" },
