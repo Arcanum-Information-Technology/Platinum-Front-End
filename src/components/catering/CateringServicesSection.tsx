@@ -43,7 +43,7 @@ export default function CateringServicesSection() {
             className="block w-14 h-px bg-gradient-to-r from-transparent via-[#B38728] to-transparent mx-auto mb-4"
           />
 
-          <p className="text-sm sm:text-[15px] text-[#4A4F5A] leading-relaxed">
+          <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed">
             Whether hosting an official government delegation, a corporate
             summit, or an intimate private celebration, our culinary teams
             deliver seamless execution and refined taste.

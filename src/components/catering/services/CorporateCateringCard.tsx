@@ -33,7 +33,7 @@ export default function CorporateCateringCard() {
           </div>
         </div>
 
-        <p className="text-sm text-[#4A4F5A] leading-relaxed mb-6">
+        <p className="text-sm sm:text-[15.5px] text-[#2C313A] leading-relaxed mb-6">
           Comprehensive event and daily hospitality programs designed for both{" "}
           <strong className="font-semibold text-[#1A1D24]">
             private establishments
@@ -51,26 +51,26 @@ export default function CorporateCateringCard() {
               key={title}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.25 }}
-              className="rounded-xl border border-[#EFE6D5] bg-[#FAF6EE] p-4 hover:border-[#C9A45C]/60 transition-colors"
+              className="rounded-xl border border-[#EFE6D5] bg-[#FAF6EE] p-4 sm:p-5 hover:border-[#C9A45C]/60 transition-colors"
             >
               <div className="flex items-center gap-2.5 mb-2">
                 <Icon className="w-4 h-4 text-[#9A6F21] shrink-0" />
-                <h4 className="font-serif text-base font-semibold text-[#1A1D24]">
+                <h4 className="font-serif text-[17px] font-semibold text-[#1A1D24]">
                   {title}
                 </h4>
               </div>
-              <p className="text-xs text-[#4A4F5A] leading-relaxed">
+              <p className="text-[13px] sm:text-[13.5px] text-[#373D48] leading-relaxed">
                 {description}
               </p>
             </motion.div>
           ))}
         </div>
 
-        <ul className="space-y-2.5">
+        <ul className="space-y-3">
           {CORPORATE_FEATURES.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-2.5 text-xs sm:text-[13px] text-[#2C313A]"
+              className="flex items-center gap-2.5 text-[13.5px] sm:text-sm font-medium text-[#1F242D]"
             >
               <CheckCircle2 className="w-4 h-4 text-[#9A6F21] shrink-0" />
               <span>{item}</span>

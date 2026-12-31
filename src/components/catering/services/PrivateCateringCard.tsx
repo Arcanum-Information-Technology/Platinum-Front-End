@@ -38,7 +38,7 @@ export default function PrivateCateringCard() {
           </div>
         </div>
 
-        <p className="text-sm text-[#4A4F5A] leading-relaxed mb-6">
+        <p className="text-sm sm:text-[15.5px] text-[#2C313A] leading-relaxed mb-6">
           Bespoke culinary artistry for weddings, private villa dinners,
           milestone celebrations, and VIP family gatherings—bringing
           restaurant-grade craftsmanship directly to your table.
@@ -47,26 +47,26 @@ export default function PrivateCateringCard() {
         <motion.div
           whileHover={{ y: -3 }}
           transition={{ duration: 0.25 }}
-          className="rounded-xl border border-[#EFE6D5] bg-[#FAF6EE] p-4 mb-6 hover:border-[#C9A45C]/60 transition-colors"
+          className="rounded-xl border border-[#EFE6D5] bg-[#FAF6EE] p-4 sm:p-5 mb-6 hover:border-[#C9A45C]/60 transition-colors"
         >
           <div className="flex items-center gap-2.5 mb-2">
             <UtensilsCrossed className="w-4 h-4 text-[#9A6F21] shrink-0" />
-            <h4 className="font-serif text-base font-semibold text-[#1A1D24]">
+            <h4 className="font-serif text-[17px] font-semibold text-[#1A1D24]">
               Curated Multi-Brand Menus
             </h4>
           </div>
-          <p className="text-xs text-[#4A4F5A] leading-relaxed">
+          <p className="text-[13px] sm:text-[13.5px] text-[#373D48] leading-relaxed">
             Draw from our signature culinary houses—Victorian patisserie,
             Levantine charcoal grills, artisanal Lebanese mezze, and
             contemporary Asian specialties.
           </p>
         </motion.div>
 
-        <ul className="space-y-2.5">
+        <ul className="space-y-3">
           {PRIVATE_FEATURES.map((item) => (
             <li
               key={item}
-              className="flex items-center gap-2.5 text-xs sm:text-[13px] text-[#2C313A]"
+              className="flex items-center gap-2.5 text-[13.5px] sm:text-sm font-medium text-[#1F242D]"
             >
               <CheckCircle2 className="w-4 h-4 text-[#9A6F21] shrink-0" />
               <span>{item}</span>
