@@ -1,35 +1,28 @@
-import { Building2, Landmark } from "lucide-react";
+export type CateringEventType =
+  | "Corporate Event"
+  | "Private Celebration"
+  | "Official / Public Event";
 
-export const CORPORATE_SEGMENTS = [
-  {
-    icon: Building2,
-    title: "Private Establishments",
-    description:
-      "Tailored hospitality for corporate headquarters, boardrooms, product launches, annual galas, and executive conferences.",
-  },
-  {
-    icon: Landmark,
-    title: "Government & Public Sector",
-    description:
-      "Protocol-compliant catering for ministries, diplomatic receptions, official summits, and national institutional events.",
-  },
+export const CATERING_EVENT_TYPES: CateringEventType[] = [
+  "Corporate Event",
+  "Private Celebration",
+  "Official / Public Event",
 ];
 
-export const CORPORATE_FEATURES = [
-  "Protocol-trained hospitality & banquet service teams",
-  "Scalable menus for 20 to 2,000+ delegates and guests",
-  "Turnkey logistics, tableware & on-site culinary execution",
+export const CORPORATE_BENEFITS = [
+  "Seamless planning for executive meetings, launches & company gatherings",
+  "Refined menus that leave a lasting impression on partners and teams",
+  "Reliable on-site setup and attentive hospitality service",
 ];
 
-export const PRIVATE_FEATURES = [
-  "Private chef experiences & live culinary stations",
-  "Bespoke multi-course menus for weddings & villa receptions",
-  "Dedicated butler service, custom presentation & florals",
-  "Dietary-tailored fine dining crafted around your occasion",
+export const PRIVATE_BENEFITS = [
+  "Curated multi-brand menus tailored to your celebration",
+  "Thoughtful presentation and dedicated service so you can host effortlessly",
+  "Memorable dining crafted for weddings, villa gatherings & milestones",
 ];
 
-export const CATERING_CATEGORIES = [
-  "Corporate Catering — Private Establishment",
-  "Corporate Catering — Government / Public Sector",
-  "Private Catering — Wedding / Celebration / VIP Dining",
+export const OFFICIAL_BENEFITS = [
+  "Organized, protocol-conscious hospitality for official receptions",
+  "Structured event coordination across timing, service flow & setup",
+  "Consistent culinary quality for distinguished public & institutional occasions",
 ];

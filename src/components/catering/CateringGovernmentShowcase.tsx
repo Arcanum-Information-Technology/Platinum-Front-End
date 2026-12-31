@@ -78,8 +78,8 @@ export default function CateringGovernmentShowcase({
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight leading-[1.12] mb-4">
-            <span className="text-[#f6f1e7]">Official &amp; Public Sector </span>
-            <span className="text-gold-gradient">Catering in Action</span>
+            <span className="text-[#f6f1e7]">A Taste of </span>
+            <span className="text-gold-gradient">What We Create</span>
           </h2>
 
           <p className="text-sm sm:text-[15px] text-[#c7c9d1] leading-relaxed mb-5">

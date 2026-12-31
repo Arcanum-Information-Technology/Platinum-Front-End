@@ -2,10 +2,16 @@
 
 import Image from "next/image";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import type { CateringEventType } from "@/data/cateringServices";
 import CorporateCateringCard from "./services/CorporateCateringCard";
 import PrivateCateringCard from "./services/PrivateCateringCard";
+import OfficialCateringCard from "./services/OfficialCateringCard";
 
-export default function CateringServicesSection() {
+export default function CateringServicesSection({
+  onSelectEventType,
+}: {
+  onSelectEventType: (type: CateringEventType) => void;
+}) {
   return (
     <section
       id="catering-services"
@@ -34,8 +40,8 @@ export default function CateringServicesSection() {
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-3">
-            Corporate &amp;{" "}
-            <span className="text-gold-dark">Private Catering</span>
+            Tailored Hospitality for{" "}
+            <span className="text-gold-dark">Every Occasion</span>
           </h2>
 
           <span
@@ -44,15 +50,15 @@ export default function CateringServicesSection() {
           />
 
           <p className="text-[15px] sm:text-base text-[#2C313A] leading-relaxed">
-            Whether hosting an official government delegation, a corporate
-            summit, or an intimate private celebration, our culinary teams
-            deliver seamless execution and refined taste.
+            Choose the catering division that fits your occasion—each backed by
+            our culinary houses and dedicated hospitality coordination.
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          <CorporateCateringCard />
-          <PrivateCateringCard />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          <CorporateCateringCard onSelect={onSelectEventType} />
+          <PrivateCateringCard onSelect={onSelectEventType} />
+          <OfficialCateringCard onSelect={onSelectEventType} />
         </div>
       </div>
     </section>

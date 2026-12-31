@@ -3,8 +3,12 @@
 import { useEffect, useState } from "react";
 import { MotionConfig } from "framer-motion";
 import CateringHero from "@/components/catering/CateringHero";
+import CateringTrustSection from "@/components/catering/CateringTrustSection";
 import CateringServicesSection from "@/components/catering/CateringServicesSection";
 import CateringGovernmentShowcase from "@/components/catering/CateringGovernmentShowcase";
+import CateringWhyChooseSection from "@/components/catering/CateringWhyChooseSection";
+import CateringProcessSection from "@/components/catering/CateringProcessSection";
+import CateringFaqSection from "@/components/catering/CateringFaqSection";
 import CateringInquirySection from "@/components/catering/CateringInquirySection";
 import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
 import AboutFooter from "@/components/about-us/AboutFooter";
@@ -17,10 +21,13 @@ import {
   GOVERNMENT_EVENT_PHOTOS,
   type EventPhoto,
 } from "@/data/cateringPhotos";
+import type { CateringEventType } from "@/data/cateringServices";
 
 export default function CateringPage() {
   const [banner, setBanner] = useState(DEFAULT_CATERING_PAGE_CONTENT.banner);
   const [gallery, setGallery] = useState<EventPhoto[] | null>(null);
+  const [selectedEventType, setSelectedEventType] =
+    useState<CateringEventType>("Corporate Event");
 
   useEffect(() => {
     fetchPageBySlug("/catering")
@@ -38,6 +45,12 @@ export default function CateringPage() {
       });
   }, []);
 
+  const handleSelectEventType = (eventType: CateringEventType) => {
+    setSelectedEventType(eventType);
+    const target = document.getElementById("catering-inquiry");
+    target?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <main className="min-h-screen w-full bg-[#FAF6EE] text-[#1A1D24] overflow-x-clip">
@@ -46,9 +59,13 @@ export default function CateringPage() {
           title={banner.sectionName}
           description={banner.description}
         />
-        <CateringServicesSection />
+        <CateringTrustSection />
+        <CateringServicesSection onSelectEventType={handleSelectEventType} />
         {gallery !== null && <CateringGovernmentShowcase photos={gallery} />}
-        <CateringInquirySection />
+        <CateringWhyChooseSection />
+        <CateringProcessSection />
+        <CateringFaqSection />
+        <CateringInquirySection selectedEventType={selectedEventType} />
         <HomeNewsletterSection />
         <AboutFooter />
       </main>

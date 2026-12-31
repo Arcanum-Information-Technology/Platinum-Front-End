@@ -143,9 +143,9 @@ export interface CateringPageContent {
 
 export const DEFAULT_CATERING_PAGE_CONTENT: CateringPageContent = {
   banner: {
-    sectionName: "Corporate & Private Catering",
-    eyebrow: "Bespoke Events & Dining",
+    sectionName: "Exceptional Catering. Unforgettable Occasions.",
+    eyebrow: "Bespoke Events & Hospitality",
     description:
-      "Elevated culinary experiences across the UAE — serving private establishments, government institutions, and exclusive private celebrations with signature hospitality.",
+      "From distinguished corporate gatherings to intimate private celebrations, Platinum Hospitality Management brings culinary expertise, thoughtful presentation, and exceptional hospitality to your most important occasions.",
   },
 };

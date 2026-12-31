@@ -2,9 +2,14 @@
 
 import Image from "next/image";
 import { FadeIn } from "@/components/home/MotionPrimitives";
+import type { CateringEventType } from "@/data/cateringServices";
 import CateringInquiryForm from "./inquiry/CateringInquiryForm";
 
-export default function CateringInquirySection() {
+export default function CateringInquirySection({
+  selectedEventType,
+}: {
+  selectedEventType?: CateringEventType;
+}) {
   return (
     <section
       id="catering-inquiry"
@@ -31,13 +36,14 @@ export default function CateringInquirySection() {
           <div className="inline-flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-[#B38728]/70" />
             <span className="text-[10.5px] font-semibold tracking-[0.22em] uppercase text-[#8A631D]">
-              Request A Proposal
+              Start Your Enquiry
             </span>
             <span className="w-8 h-px bg-[#B38728]/70" />
           </div>
 
           <h2 className="font-serif font-normal text-3xl sm:text-4xl lg:text-[42px] tracking-tight text-[#1A1D24] mb-3">
-            Plan Your <span className="text-gold-dark">Catering Event</span>
+            Let&apos;s Create Something{" "}
+            <span className="text-gold-dark">Exceptional Together.</span>
           </h2>
 
           <span
@@ -45,18 +51,10 @@ export default function CateringInquirySection() {
             className="block w-14 h-px bg-gradient-to-r from-transparent via-[#B38728] to-transparent mx-auto mb-4"
           />
 
-          <p className="text-sm text-[#4A4F5A] leading-relaxed mb-5">
-            Share your event requirements and our catering specialists will
-            prepare a tailored menu and hospitality proposal.
+          <p className="text-sm sm:text-[15px] text-[#2C313A] leading-relaxed">
+            Tell us about your upcoming event, and let&apos;s explore a catering
+            experience tailored to your occasion.
           </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] font-medium text-[#7A591D]">
-            <span>24-Hour Proposal Turnaround</span>
-            <span aria-hidden="true" className="text-[#C9A45C]">&bull;</span>
-            <span>Dedicated Event Director</span>
-            <span aria-hidden="true" className="text-[#C9A45C]">&bull;</span>
-            <span>UAE-Wide Coverage</span>
-          </div>
         </FadeIn>
 
         <FadeIn
@@ -67,7 +65,7 @@ export default function CateringInquirySection() {
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#D4AF63]/80 to-transparent"
           />
-          <CateringInquiryForm />
+          <CateringInquiryForm selectedEventType={selectedEventType} />
         </FadeIn>
       </div>
     </section>

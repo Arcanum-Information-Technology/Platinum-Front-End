@@ -81,11 +81,11 @@ export default function CateringHero({
           </span>
         </div>
 
-        <h1 className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight mb-5">
+        <h1 className="font-serif font-normal text-4xl sm:text-5xl lg:text-[54px] leading-[1.1] tracking-tight mb-5 drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]">
           <span className="text-gold-gradient">{title}</span>
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-300/90 leading-relaxed max-w-2xl mx-auto mb-8">
+        <p className="text-sm sm:text-base text-slate-100/95 leading-relaxed max-w-2xl mx-auto mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.7)]">
           {description}
         </p>
 
@@ -94,14 +94,14 @@ export default function CateringHero({
             href="#catering-inquiry"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gold-gradient text-[#0d121c] text-xs font-semibold tracking-wide shadow-[0_6px_24px_rgba(228,186,100,0.28)] hover:brightness-105 transition-all"
           >
-            <span>Request A Proposal</span>
+            <span>Plan Your Event</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#0d121c]" />
           </a>
           <a
             href="#catering-services"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#d4af63]/45 bg-[#14161D]/70 text-[#f6f1e7] text-xs font-semibold tracking-wide hover:border-[#d4af63] hover:text-[#e6cf9f] transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-[#d4af63]/60 bg-[#14161D]/80 text-[#f6f1e7] text-xs font-semibold tracking-wide hover:border-[#d4af63] hover:text-[#e6cf9f] transition-all"
           >
-            <span>Explore Services</span>
+            <span>Explore Our Catering</span>
           </a>
         </div>
       </motion.div>
