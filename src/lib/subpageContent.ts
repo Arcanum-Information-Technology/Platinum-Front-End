@@ -130,12 +130,15 @@ export {
   mergeContactContent,
 } from "./contactContent";
 
+import type { EventPhoto } from "@/data/cateringPhotos";
+
 export interface CateringPageContent {
   banner: {
     sectionName: string;
     eyebrow: string;
     description: string;
   };
+  gallery?: EventPhoto[];
 }
 
 export const DEFAULT_CATERING_PAGE_CONTENT: CateringPageContent = {

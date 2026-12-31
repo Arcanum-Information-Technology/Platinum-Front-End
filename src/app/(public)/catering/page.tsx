@@ -13,15 +13,23 @@ import {
   DEFAULT_CATERING_PAGE_CONTENT,
   type CateringPageContent,
 } from "@/lib/subpageContent";
+import {
+  GOVERNMENT_EVENT_PHOTOS,
+  type EventPhoto,
+} from "@/data/cateringPhotos";
 
 export default function CateringPage() {
   const [banner, setBanner] = useState(DEFAULT_CATERING_PAGE_CONTENT.banner);
+  const [gallery, setGallery] = useState<EventPhoto[]>(GOVERNMENT_EVENT_PHOTOS);
 
   useEffect(() => {
     fetchPageBySlug("/catering").then((page) => {
       const sec = page?.sections as Partial<CateringPageContent> | undefined;
       if (sec?.banner) {
         setBanner({ ...DEFAULT_CATERING_PAGE_CONTENT.banner, ...sec.banner });
+      }
+      if (sec?.gallery && sec.gallery.length > 0) {
+        setGallery(sec.gallery);
       }
     });
   }, []);
@@ -35,7 +43,7 @@ export default function CateringPage() {
           description={banner.description}
         />
         <CateringServicesSection />
-        <CateringGovernmentShowcase />
+        <CateringGovernmentShowcase photos={gallery} />
         <CateringInquirySection />
         <HomeNewsletterSection />
         <AboutFooter />

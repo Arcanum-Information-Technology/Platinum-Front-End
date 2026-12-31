@@ -5,6 +5,10 @@ import {
   DEFAULT_CATERING_PAGE_CONTENT,
   type CateringPageContent,
 } from "@/lib/subpageContent";
+import {
+  GOVERNMENT_EVENT_PHOTOS,
+  type EventPhoto,
+} from "@/data/cateringPhotos";
 import { fetchPageBySlug, updatePageApi } from "@/lib/api";
 import { PageEditorShell } from "@/components/admin/editors/PageEditorShell";
 import {
@@ -12,12 +16,14 @@ import {
   EditorInput,
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
+import CateringGalleryEditor from "@/components/admin/editors/catering/CateringGalleryEditor";
 
 export default function AdminCateringPageEditor() {
   const [pageId, setPageId] = useState<number | null>(null);
-  const [content, setContent] = useState<CateringPageContent>(
-    DEFAULT_CATERING_PAGE_CONTENT
-  );
+  const [content, setContent] = useState<CateringPageContent>({
+    ...DEFAULT_CATERING_PAGE_CONTENT,
+    gallery: GOVERNMENT_EVENT_PHOTOS,
+  });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedToast, setSavedToast] = useState(false);
@@ -29,14 +35,16 @@ export default function AdminCateringPageEditor() {
         if (page) {
           setPageId(page.id);
           const sec = page.sections as Partial<CateringPageContent> | undefined;
-          if (sec?.banner) {
-            setContent({
-              banner: {
-                ...DEFAULT_CATERING_PAGE_CONTENT.banner,
-                ...sec.banner,
-              },
-            });
-          }
+          setContent({
+            banner: {
+              ...DEFAULT_CATERING_PAGE_CONTENT.banner,
+              ...sec?.banner,
+            },
+            gallery:
+              sec?.gallery && sec.gallery.length > 0
+                ? sec.gallery
+                : GOVERNMENT_EVENT_PHOTOS,
+          });
         }
       })
       .finally(() => setLoading(false));
@@ -65,6 +73,11 @@ export default function AdminCateringPageEditor() {
     val: string
   ) => {
     setContent((prev) => ({ ...prev, banner: { ...prev.banner, [key]: val } }));
+    if (savedToast) setSavedToast(false);
+  };
+
+  const updateGallery = (gallery: EventPhoto[]) => {
+    setContent((prev) => ({ ...prev, gallery }));
     if (savedToast) setSavedToast(false);
   };
 
@@ -98,6 +111,13 @@ export default function AdminCateringPageEditor() {
             onChange={(v) => updateBanner("description", v)}
           />
         </div>
+      </EditorCard>
+
+      <EditorCard title="2. Event Showcase Gallery">
+        <CateringGalleryEditor
+          photos={content.gallery ?? GOVERNMENT_EVENT_PHOTOS}
+          onChange={updateGallery}
+        />
       </EditorCard>
     </PageEditorShell>
   );

@@ -4,15 +4,23 @@ import { useState } from "react";
 import Image from "next/image";
 import { Building2 } from "lucide-react";
 import { FadeIn } from "@/components/home/MotionPrimitives";
-import { GOVERNMENT_EVENT_PHOTOS } from "@/data/cateringPhotos";
+import {
+  GOVERNMENT_EVENT_PHOTOS,
+  type EventPhoto,
+} from "@/data/cateringPhotos";
 import ShowcasePhotoCard from "./showcase/ShowcasePhotoCard";
 import ShowcaseLightbox from "./showcase/ShowcaseLightbox";
 import MobileShowcaseCarousel from "./showcase/MobileShowcaseCarousel";
 
-export default function CateringGovernmentShowcase() {
+export default function CateringGovernmentShowcase({
+  photos = GOVERNMENT_EVENT_PHOTOS,
+}: {
+  photos?: EventPhoto[];
+}) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const items = photos.length > 0 ? photos : GOVERNMENT_EVENT_PHOTOS;
 
-  const indexed = GOVERNMENT_EVENT_PHOTOS.map((photo, index) => ({
+  const indexed = items.map((photo, index) => ({
     photo,
     index,
   }));
@@ -25,20 +33,16 @@ export default function CateringGovernmentShowcase() {
     return [...base, ...base];
   });
 
-  const selected =
-    selectedIndex !== null ? GOVERNMENT_EVENT_PHOTOS[selectedIndex] : null;
+  const selected = selectedIndex !== null ? items[selectedIndex] : null;
 
   const showPrev = () =>
     setSelectedIndex((idx) =>
-      idx === null
-        ? null
-        : (idx - 1 + GOVERNMENT_EVENT_PHOTOS.length) %
-          GOVERNMENT_EVENT_PHOTOS.length
+      idx === null ? null : (idx - 1 + items.length) % items.length
     );
 
   const showNext = () =>
     setSelectedIndex((idx) =>
-      idx === null ? null : (idx + 1) % GOVERNMENT_EVENT_PHOTOS.length
+      idx === null ? null : (idx + 1) % items.length
     );
 
   return (
@@ -92,7 +96,7 @@ export default function CateringGovernmentShowcase() {
         </FadeIn>
 
         <MobileShowcaseCarousel
-          photos={GOVERNMENT_EVENT_PHOTOS}
+          photos={items}
           onSelect={setSelectedIndex}
         />
 
@@ -100,11 +104,10 @@ export default function CateringGovernmentShowcase() {
           {columns.map((col, colIdx) => (
             <div key={colIdx} className="overflow-hidden">
               <div
-                className={`flex flex-col gap-4 lg:gap-5 hover:[animation-play-state:paused] ${
-                  colIdx % 2 === 1
-                    ? "animate-marquee-down"
-                    : "animate-marquee-up"
-                }`}
+                className={`flex flex-col gap-4 lg:gap-5 hover:[animation-play-state:paused] ${colIdx % 2 === 1
+                  ? "animate-marquee-down"
+                  : "animate-marquee-up"
+                  }`}
               >
                 {col.map((entry, idx) => (
                   <ShowcasePhotoCard
