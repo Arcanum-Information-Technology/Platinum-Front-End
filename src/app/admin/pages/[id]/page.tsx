@@ -10,6 +10,10 @@ import {
   EditorTextarea,
 } from "@/components/admin/editors/EditorFields";
 import { EntitySeoEditor } from "@/components/admin/seo/EntitySeoEditor";
+import {
+  CustomSectionsEditor,
+  type CustomSectionBlock,
+} from "@/components/admin/editors/CustomSectionsEditor";
 import { DEFAULT_GLOBAL_SEO, type GlobalSeoSettings } from "@/lib/seo/types";
 import { fetchGlobalSeo } from "@/lib/seo/service";
 
@@ -24,6 +28,9 @@ export default function CustomCmsPageEditor({
   const [eyebrow, setEyebrow] = useState("");
   const [subtitle, setSubtitle] = useState("");
   const [body, setBody] = useState("");
+  const [customSections, setCustomSections] = useState<CustomSectionBlock[]>(
+    []
+  );
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -41,10 +48,18 @@ export default function CustomCmsPageEditor({
         if (found) {
           setPage(found);
           setTitle(found.title);
-          const s = (found.sections ?? {}) as Record<string, string>;
+          const s = (found.sections ?? {}) as {
+            eyebrow?: string;
+            subtitle?: string;
+            body?: string;
+            customSections?: CustomSectionBlock[];
+          };
           setEyebrow(s.eyebrow ?? "");
           setSubtitle(s.subtitle ?? "");
           setBody(s.body ?? "");
+          setCustomSections(
+            Array.isArray(s.customSections) ? s.customSections : []
+          );
         }
       })
       .finally(() => setLoading(false));
@@ -59,7 +74,8 @@ export default function CustomCmsPageEditor({
     try {
       await updatePageApi(page.id, {
         title,
-        sections: { eyebrow, subtitle, body },
+        sectionsCount: 1 + (body.trim() ? 1 : 0) + customSections.length,
+        sections: { eyebrow, subtitle, body, customSections },
       });
       setSaved(true);
     } catch {
@@ -114,6 +130,11 @@ export default function CustomCmsPageEditor({
           rows={10}
         />
       </EditorCard>
+
+      <CustomSectionsEditor
+        sections={customSections}
+        onChange={setCustomSections}
+      />
 
       <EntitySeoEditor
         entityType="page"
