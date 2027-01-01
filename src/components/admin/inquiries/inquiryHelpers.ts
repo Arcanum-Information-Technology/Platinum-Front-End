@@ -104,7 +104,13 @@ export function parseInquiryMessage(raw: string): ParsedInquiryContent {
   const trimmed = raw.trim();
   if (!trimmed) return { fields: [], notes: "" };
 
-  const lines = trimmed
+  // Also split inline "Key: Value" pairs in case newlines were collapsed in storage
+  const normalized = trimmed.replace(
+    /\s+(?=(?:Company|Event Type|Event Date|Estimated Guests|Location|Additional Requirements|Preferred Brand|Subject|Message|Notes):)/gi,
+    "\n"
+  );
+
+  const lines = normalized
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);

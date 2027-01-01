@@ -31,7 +31,10 @@ export function InquiryDetailDrawer({
             <h3 className="mt-2.5 text-xl font-bold text-gray-900">
               {inquiry.subject}
             </h3>
-            <p className="text-xs text-gray-500 mt-1">{inquiry.id}</p>
+            <p className="text-xs text-gray-500 mt-1">
+              {inquiry.id}
+              {inquiry.createdAt ? ` • Submitted ${inquiry.createdAt}` : ""}
+            </p>
           </div>
           <button
             type="button"
@@ -115,11 +118,10 @@ export function InquiryDetailDrawer({
                     key={opt.value}
                     type="button"
                     onClick={() => onStatusChange(inquiry.id, opt.value)}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer border ${
-                      inquiry.status === opt.value
+                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer border ${inquiry.status === opt.value
                         ? "bg-[#9C7024] text-white border-[#9C7024]"
                         : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
-                    }`}
+                      }`}
                   >
                     {opt.label}
                   </button>
