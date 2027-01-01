@@ -62,9 +62,8 @@ export default function CateringFaqSection({
                     {item.q}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-[#E6CF9F] shrink-0 transition-transform duration-300 ease-out ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
+                    className={`w-4 h-4 text-[#E6CF9F] shrink-0 transition-transform duration-300 ease-out ${isOpen ? "rotate-180" : ""
+                      }`}
                   />
                 </button>
                 <AnimatePresence initial={false}>
