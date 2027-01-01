@@ -59,7 +59,7 @@ export default function CateringPage() {
           setCateringFaqs(list);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   const handleSelectEventType = (eventType: CateringEventType) => {
