@@ -94,3 +94,41 @@ export function getInquiryStatusOptions(
   }
   return base;
 }
+
+export interface ParsedInquiryContent {
+  fields: Array<{ label: string; value: string }>;
+  notes: string;
+}
+
+export function parseInquiryMessage(raw: string): ParsedInquiryContent {
+  const trimmed = raw.trim();
+  if (!trimmed) return { fields: [], notes: "" };
+
+  const lines = trimmed
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const fields: Array<{ label: string; value: string }> = [];
+  const noteLines: string[] = [];
+
+  for (const line of lines) {
+    const match = line.match(/^([A-Za-z0-9 /&()-]{2,36}):\s*(.+)$/);
+    if (match) {
+      const label = match[1].trim();
+      const value = match[2].trim();
+      if (/^(additional requirements|notes|message|comments?)$/i.test(label)) {
+        noteLines.push(value);
+      } else {
+        fields.push({ label, value });
+      }
+    } else {
+      noteLines.push(line);
+    }
+  }
+
+  return {
+    fields,
+    notes: noteLines.join("\n"),
+  };
+}
