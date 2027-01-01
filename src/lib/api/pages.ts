@@ -31,6 +31,25 @@ export async function fetchPages(): Promise<CmsPage[]> {
   }
 }
 
+export async function fetchPublicPages(): Promise<
+  Array<{ title: string; slug: string; isSystem: boolean; updatedAt?: string }>
+> {
+  try {
+    const res = await fetch(`${API_URL}/api/pages/public`, {
+      cache: "no-store",
+    });
+    if (!res.ok) return [];
+    return (await res.json()) as Array<{
+      title: string;
+      slug: string;
+      isSystem: boolean;
+      updatedAt?: string;
+    }>;
+  } catch {
+    return [];
+  }
+}
+
 export async function fetchPageBySlug(slug: string): Promise<CmsPage | null> {
   try {
     const res = await fetch(

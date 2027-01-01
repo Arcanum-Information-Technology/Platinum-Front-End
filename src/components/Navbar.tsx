@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
-import { fetchBrands } from "@/lib/api";
+import { fetchBrands, fetchPublicPages } from "@/lib/api";
 import MobileNavDrawer from "./navbar/MobileNavDrawer";
 import {
   BRAND_ABOUT_ANCHORS,
@@ -31,6 +31,9 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
   const [brandsOpen, setBrandsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [navItems, setNavItems] = useState<Array<{ label: string; href: string }>>(
+    () => [...NAV_ITEMS]
+  );
   const [navBrands, setNavBrands] = useState<Array<{ name: string; href: string }>>(() =>
     PORTFOLIO_BRANDS.map((name) => ({
       name,
@@ -54,6 +57,20 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
             href: `/brands/${b.slug}`,
           }))
         );
+      }
+    });
+
+    fetchPublicPages().then((pages) => {
+      const customPages = pages
+        .filter(
+          (p) =>
+            !p.isSystem &&
+            !p.slug.startsWith("/brands/") &&
+            !NAV_ITEMS.some((n) => n.href === p.slug)
+        )
+        .map((p) => ({ label: p.title, href: p.slug }));
+      if (customPages.length > 0) {
+        setNavItems([...NAV_ITEMS, ...customPages]);
       }
     });
   }, []);
@@ -99,7 +116,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
         {/* Center Navigation Links (Desktop) */}
         <nav className="hidden lg:flex items-center gap-7 xl:gap-8 text-[13.5px] font-normal">
-          {NAV_ITEMS.map(({ label, href }) => {
+          {navItems.map(({ label, href }) => {
             const isActive = isNavActive(label, href);
             if (label === "Brands") {
               return (
@@ -195,6 +212,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
 
       {mobileOpen && (
         <MobileNavDrawer
+          items={navItems}
           isNavActive={isNavActive}
           onClose={() => setMobileOpen(false)}
           onOpenModal={onOpenModal}

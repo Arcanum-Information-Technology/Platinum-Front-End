@@ -144,9 +144,10 @@ export function PageFormModal({
                 Status
               </label>
               <select
-                value={status}
+                value={editingPage?.isSystem ? "published" : status}
                 onChange={(e) => onChangeStatus(e.target.value as PageStatus)}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white"
+                disabled={Boolean(editingPage?.isSystem)}
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white disabled:opacity-60"
               >
                 <option value="published">Published</option>
                 <option value="draft">Draft</option>

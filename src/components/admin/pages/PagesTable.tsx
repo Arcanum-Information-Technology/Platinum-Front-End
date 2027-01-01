@@ -96,25 +96,35 @@ export function PagesTable({
                       </span>
                     </td>
                     <td className="px-5 py-4">
-                      <button
-                        type="button"
-                        onClick={() => onToggleStatus(page)}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize cursor-pointer ${
-                          page.status === "published"
-                            ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
-                            : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
-                        }`}
-                        title="Click to toggle status"
-                      >
+                      {page.isSystem ? (
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${
+                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize bg-emerald-50 text-emerald-800 border border-emerald-200"
+                          title="Default pages are always published"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                          published
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onToggleStatus(page)}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize cursor-pointer ${
                             page.status === "published"
-                              ? "bg-emerald-600"
-                              : "bg-amber-600"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"
+                              : "bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100"
                           }`}
-                        />
-                        {page.status}
-                      </button>
+                          title="Click to toggle status"
+                        >
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              page.status === "published"
+                                ? "bg-emerald-600"
+                                : "bg-amber-600"
+                            }`}
+                          />
+                          {page.status}
+                        </button>
+                      )}
                     </td>
                     <td className="px-5 py-4 text-right">
                       <div className="inline-flex items-center gap-1">

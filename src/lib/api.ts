@@ -25,6 +25,7 @@ export {
 } from "./api/inquiries";
 export {
   fetchPages,
+  fetchPublicPages,
   fetchPageBySlug,
   createPageApi,
   updatePageApi,

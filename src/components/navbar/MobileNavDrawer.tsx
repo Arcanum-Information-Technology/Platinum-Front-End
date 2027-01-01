@@ -5,12 +5,14 @@ import { ArrowRight } from "lucide-react";
 import { NAV_ITEMS, type ModalMode } from "./navData";
 
 interface MobileNavDrawerProps {
+  items?: Array<{ label: string; href: string }>;
   isNavActive: (label: string, href: string) => boolean;
   onClose: () => void;
   onOpenModal?: (mode: ModalMode) => void;
 }
 
 export default function MobileNavDrawer({
+  items = NAV_ITEMS,
   isNavActive,
   onClose,
   onOpenModal,
@@ -18,7 +20,7 @@ export default function MobileNavDrawer({
   return (
     <div className="lg:hidden mx-5 mt-2 rounded-2xl bg-[#111318]/95 backdrop-blur-xl border border-[#d4af63]/30 p-4 shadow-2xl space-y-3">
       <div className="flex flex-col gap-1">
-        {NAV_ITEMS.map(({ label, href }) => {
+        {items.map(({ label, href }) => {
           const isActive = isNavActive(label, href);
           return (
             <Link
