@@ -20,6 +20,13 @@ export function InquiryDetailDrawer({
 }: InquiryDetailDrawerProps) {
   const { fields, notes } = parseInquiryMessage(inquiry.message);
 
+  const notesLabel =
+    inquiry.type === "franchise"
+      ? "Message / Business Background"
+      : inquiry.type === "catering"
+      ? "Additional Requirements"
+      : "Message";
+
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-stone-900/35 backdrop-blur-xs">
       <div className="h-full w-full max-w-xl overflow-y-auto border-l border-[#E6DFD3] bg-white p-6 sm:p-8 space-y-6 shadow-2xl">
@@ -46,41 +53,80 @@ export function InquiryDetailDrawer({
         </div>
 
         <div className="space-y-4 text-sm text-gray-700">
-          <div className="space-y-2">
-            <p className="text-base font-semibold text-gray-900">
-              {inquiry.name}
-            </p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-gray-600">
+          {/* Contact & Primary Info */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4">
+            <div className="space-y-0.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                Full Name
+              </p>
+              <p className="text-sm font-semibold text-gray-900 break-words">
+                {inquiry.name}
+              </p>
+            </div>
+
+            <div className="space-y-0.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                Email Address
+              </p>
               <a
                 href={`mailto:${inquiry.email}?subject=${encodeURIComponent(
                   `Re: ${inquiry.subject}`
                 )}`}
-                className="inline-flex items-center gap-1.5 font-medium text-[#855D19] underline hover:text-[#9C7024]"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#855D19] underline hover:text-[#9C7024] break-all"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <Mail className="h-3.5 w-3.5 shrink-0" />
                 {inquiry.email}
               </a>
-              {inquiry.phone && (
+            </div>
+
+            <div className="space-y-0.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                Phone / Mobile
+              </p>
+              {inquiry.phone ? (
                 <a
                   href={`tel:${inquiry.phone}`}
-                  className="inline-flex items-center gap-1.5 font-medium text-[#855D19] underline hover:text-[#9C7024]"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#855D19] underline hover:text-[#9C7024] break-all"
                 >
-                  <Phone className="h-3.5 w-3.5" />
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
                   {inquiry.phone}
                 </a>
+              ) : (
+                <p className="text-sm text-gray-400">Not provided</p>
               )}
             </div>
-            {inquiry.meta && (
-              <p className="text-xs font-medium text-[#855D19] pt-0.5">
-                {inquiry.meta}
-              </p>
+
+            {inquiry.type === "franchise" && inquiry.meta && (
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                  Preferred Brand
+                </p>
+                <p className="text-sm font-medium text-[#855D19] break-words">
+                  {inquiry.meta}
+                </p>
+              </div>
+            )}
+
+            {inquiry.type === "contact" && inquiry.subject && (
+              <div className="space-y-0.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                  Subject
+                </p>
+                <p className="text-sm font-medium text-gray-900 break-words">
+                  {inquiry.subject}
+                </p>
+              </div>
             )}
           </div>
 
+          {/* Structured Form Fields (e.g. Catering event details) */}
           {fields.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4">
               {fields.map((field) => (
-                <div key={`${field.label}-${field.value}`} className="space-y-0.5">
+                <div
+                  key={`${field.label}-${field.value}`}
+                  className="space-y-0.5"
+                >
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
                     {field.label}
                   </p>
@@ -92,13 +138,12 @@ export function InquiryDetailDrawer({
             </div>
           )}
 
+          {/* Message / Additional Requirements */}
           {notes && (
             <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4 space-y-1.5">
-              {fields.length > 0 && (
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                  Message / Requirements
-                </p>
-              )}
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
+                {notesLabel}
+              </p>
               <p className="text-sm leading-relaxed text-gray-800 whitespace-pre-wrap break-words">
                 {notes}
               </p>
@@ -118,10 +163,11 @@ export function InquiryDetailDrawer({
                     key={opt.value}
                     type="button"
                     onClick={() => onStatusChange(inquiry.id, opt.value)}
-                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer border ${inquiry.status === opt.value
+                    className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer border ${
+                      inquiry.status === opt.value
                         ? "bg-[#9C7024] text-white border-[#9C7024]"
                         : "bg-white text-gray-700 border-gray-300 hover:bg-gray-50"
-                      }`}
+                    }`}
                   >
                     {opt.label}
                   </button>
