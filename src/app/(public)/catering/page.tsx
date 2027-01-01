@@ -12,7 +12,7 @@ import CateringFaqSection from "@/components/catering/CateringFaqSection";
 import CateringInquirySection from "@/components/catering/CateringInquirySection";
 import HomeNewsletterSection from "@/components/home/HomeNewsletterSection";
 import AboutFooter from "@/components/about-us/AboutFooter";
-import { fetchPageBySlug } from "@/lib/api";
+import { fetchFaqs, fetchPageBySlug } from "@/lib/api";
 import {
   DEFAULT_CATERING_FULL_CONTENT,
   mergeCateringContent,
@@ -32,6 +32,10 @@ export default function CateringPage() {
   const [selectedEventType, setSelectedEventType] =
     useState<CateringEventType>("Corporate Event");
 
+  const [cateringFaqs, setCateringFaqs] = useState<
+    Array<{ q: string; a: string }> | null
+  >(null);
+
   useEffect(() => {
     fetchPageBySlug("/catering")
       .then((page) => {
@@ -44,6 +48,18 @@ export default function CateringPage() {
       .catch(() => {
         setGallery(GOVERNMENT_EVENT_PHOTOS);
       });
+
+    fetchFaqs(false)
+      .then((faqs) => {
+        const list = faqs
+          .filter((f) => f.category.toUpperCase() === "CATERING" && f.isPublished)
+          .sort((a, b) => a.sortOrder - b.sortOrder)
+          .map((f) => ({ q: f.question, a: f.answer }));
+        if (list.length > 0) {
+          setCateringFaqs(list);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const handleSelectEventType = (eventType: CateringEventType) => {
@@ -73,7 +89,13 @@ export default function CateringPage() {
         )}
         <CateringWhyChooseSection content={content.whyChoose} />
         <CateringProcessSection content={content.process} />
-        <CateringFaqSection content={content.faq} />
+        <CateringFaqSection
+          content={
+            cateringFaqs
+              ? { ...content.faq, items: cateringFaqs }
+              : content.faq
+          }
+        />
         <CateringInquirySection
           content={content.inquiry}
           selectedEventType={selectedEventType}

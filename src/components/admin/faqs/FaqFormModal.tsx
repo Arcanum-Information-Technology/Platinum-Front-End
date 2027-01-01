@@ -16,7 +16,7 @@ interface FaqFormModalProps {
   onSubmit: (payload: Omit<FaqItem, "id" | "createdAt">) => Promise<void>;
 }
 
-const CATEGORIES = ["GENERAL", "DINING", "FRANCHISE", "PARTNERSHIP", "CATERING"];
+const CATEGORIES = ["CATERING", "GENERAL", "DINING", "FRANCHISE", "PARTNERSHIP"];
 
 export function FaqFormModal({
   initial,
@@ -27,7 +27,7 @@ export function FaqFormModal({
 }: FaqFormModalProps) {
   const [question, setQuestion] = useState(initial?.question ?? "");
   const [answer, setAnswer] = useState(initial?.answer ?? "");
-  const [category, setCategory] = useState(initial?.category ?? "GENERAL");
+  const [category, setCategory] = useState(initial?.category ?? "CATERING");
   const [sortOrder, setSortOrder] = useState(initial?.sortOrder ?? defaultOrder);
   const [isPublished, setIsPublished] = useState(initial?.isPublished ?? true);
 

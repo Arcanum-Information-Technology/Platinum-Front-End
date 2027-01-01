@@ -66,7 +66,7 @@ export default function AdminFaqsPage() {
             Frequently Asked Questions
           </h1>
           <p className="mt-1 text-sm text-gray-600">
-            Manage dining FAQs, dietary policies, parking info, and dress codes
+            Manage catering FAQs, event planning policies, and general questions
           </p>
         </div>
 
