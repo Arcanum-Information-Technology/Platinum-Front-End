@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { FadeIn, SlideIn } from "@/components/home/MotionPrimitives";
@@ -17,13 +18,9 @@ export default function CateringWhyChooseSection({
 }) {
   return (
     <section className="relative w-full bg-[#FAF6EE] text-[#1A1D24] py-18 sm:py-24 border-t border-[#C9A45C]/25 overflow-hidden">
-      <Image
+      <ResponsiveSectionBg
         src="/images/catering/services-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-90"
+        opacityClassName="opacity-90"
       />
       <div
         aria-hidden="true"

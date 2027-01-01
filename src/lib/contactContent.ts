@@ -34,7 +34,7 @@ export const DEFAULT_CONTACT_PAGE_CONTENT: ContactPageContent = {
     titleHighlight: "Corporate Team",
     description:
       "Connect with Platinum Hospitality Management for franchise opportunities, brand partnerships, and hospitality management solutions. Our team is ready to assist you with strategic guidance and collaboration discussions.",
-    location: "United Arab Emirates",
+    location: "Abu Dhabi",
     phone: "02-555-6900",
     email: "info@platinumhospitality.ae",
   },

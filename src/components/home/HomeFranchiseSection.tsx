@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -58,14 +58,7 @@ export default function HomeFranchiseSection({
       id="franchise"
       className="relative w-full bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden"
     >
-      <Image
-        src="/images/home-franchise-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center"
-      />
+      <ResponsiveSectionBg src="/images/home-franchise-bg.jpg" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/25"

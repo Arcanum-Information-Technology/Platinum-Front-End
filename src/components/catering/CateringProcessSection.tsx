@@ -1,5 +1,6 @@
 "use client";
 
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -22,7 +23,11 @@ export default function CateringProcessSection({
 }) {
   return (
     <section className="relative w-full bg-[#F5EFE2] py-16 sm:py-22 border-t border-[#C9A45C]/25 overflow-hidden">
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+      <ResponsiveSectionBg
+        src="/images/catering/process-bg.jpg"
+        opacityClassName="opacity-95"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
         <FadeIn className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
           <div className="inline-flex items-center gap-3 mb-3.5">
             <span className="w-8 h-px bg-[#B38728]/70" />

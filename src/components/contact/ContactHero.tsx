@@ -27,7 +27,7 @@ export default function ContactHero({
         priority
         unoptimized
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-85"
+        className="pointer-events-none object-cover object-[70%_top] sm:object-center opacity-85"
       />
       <div
         aria-hidden="true"

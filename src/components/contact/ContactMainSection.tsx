@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import ContactFormCard from "./ContactFormCard";
 import ContactInfoColumn from "./ContactInfoColumn";
 import {
@@ -17,14 +17,7 @@ export default function ContactMainSection({
 }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#FAF6EE] py-16 sm:py-22 border-t border-[#C9A45C]/25">
-      <Image
-        src="/images/contact-main-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center"
-      />
+      <ResponsiveSectionBg src="/images/contact-main-bg.jpg" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/25"

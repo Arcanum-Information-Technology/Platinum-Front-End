@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FadeIn } from "@/components/home/MotionPrimitives";
@@ -17,14 +17,7 @@ export default function BrandConceptProfile({
 }: BrandConceptProfileProps) {
   return (
     <section className="relative w-full overflow-hidden bg-[#FAF6EE] py-14 sm:py-18 border-t border-[#C9A45C]/25">
-      <Image
-        src="/images/brand-concept-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center"
-      />
+      <ResponsiveSectionBg src="/images/brand-concept-bg.jpg" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/45"

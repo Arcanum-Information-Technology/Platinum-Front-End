@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import type { CateringEventType } from "@/data/cateringServices";
 import {
@@ -21,13 +21,9 @@ export default function CateringServicesSection({
       id="catering-services"
       className="relative w-full bg-[#FAF6EE] py-18 sm:py-24 border-t border-[#C9A45C]/25 overflow-hidden"
     >
-      <Image
+      <ResponsiveSectionBg
         src="/images/catering/services-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-95"
+        opacityClassName="opacity-95"
       />
       <div
         aria-hidden="true"

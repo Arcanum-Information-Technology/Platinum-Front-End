@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import { SlideIn } from "@/components/home/MotionPrimitives";
 
 import { DEFAULT_ABOUT_CONTENT, type AboutPageContent } from "@/lib/aboutContent";
@@ -12,14 +13,7 @@ export default function AboutLeadershipHeritage({
 }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
-      <Image
-        src="/images/about-heritage-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center"
-      />
+      <ResponsiveSectionBg src="/images/about-heritage-bg.jpg" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/40"

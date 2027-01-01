@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveSectionBg from "@/components/ResponsiveSectionBg";
 import { ChefHat, Compass, Megaphone, PackageCheck } from "lucide-react";
 import {
   FadeIn,
@@ -22,14 +22,7 @@ export default function FranchiseEcosystemSection({
 }) {
   return (
     <section className="relative w-full overflow-hidden bg-[#F3ECE0] py-16 sm:py-22 border-t border-[#C9A45C]/25">
-      <Image
-        src="/images/franchise-ecosystem-bg.jpg"
-        alt=""
-        fill
-        unoptimized
-        aria-hidden="true"
-        className="pointer-events-none object-cover object-center"
-      />
+      <ResponsiveSectionBg src="/images/franchise-ecosystem-bg.jpg" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[#FAF6EE]/35"
