@@ -72,10 +72,14 @@ export default function CustomCmsPageEditor({
     setSaved(false);
     setError(null);
     try {
+      const existingSec =
+        page.sections && typeof page.sections === "object"
+          ? (page.sections as Record<string, unknown>)
+          : {};
       await updatePageApi(page.id, {
         title,
         sectionsCount: 1 + (body.trim() ? 1 : 0) + customSections.length,
-        sections: { eyebrow, subtitle, body, customSections },
+        sections: { ...existingSec, eyebrow, subtitle, body, customSections },
       });
       setSaved(true);
     } catch {

@@ -32,7 +32,13 @@ export async function fetchPages(): Promise<CmsPage[]> {
 }
 
 export async function fetchPublicPages(): Promise<
-  Array<{ title: string; slug: string; isSystem: boolean; updatedAt?: string }>
+  Array<{
+    title: string;
+    slug: string;
+    isSystem: boolean;
+    showInNav?: boolean;
+    updatedAt?: string;
+  }>
 > {
   try {
     const res = await fetch(`${API_URL}/api/pages/public`, {
@@ -43,6 +49,7 @@ export async function fetchPublicPages(): Promise<
       title: string;
       slug: string;
       isSystem: boolean;
+      showInNav?: boolean;
       updatedAt?: string;
     }>;
   } catch {
@@ -68,6 +75,7 @@ export async function createPageApi(payload: {
   slug: string;
   template: string;
   sectionsCount: number;
+  sections?: unknown;
   status: PageStatus;
 }): Promise<CmsPage> {
   const res = await fetch(`${API_URL}/api/pages`, {

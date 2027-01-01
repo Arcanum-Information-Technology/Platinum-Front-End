@@ -69,14 +69,14 @@ export default function AdminPagesBuilderPage() {
           editingPage={m.editingPage}
           title={m.formTitle}
           slug={m.formSlug}
-          template={m.formTemplate}
+          showInNav={m.formShowInNav}
           sectionsCount={m.formSectionsCount}
           status={m.formStatus}
           saving={m.saving}
           errorMsg={m.errorMsg}
           onChangeTitle={m.setFormTitle}
           onChangeSlug={m.setFormSlug}
-          onChangeTemplate={m.setFormTemplate}
+          onChangeShowInNav={m.setFormShowInNav}
           onChangeSectionsCount={m.setFormSectionsCount}
           onChangeStatus={m.setFormStatus}
           onClose={() => m.setModalOpen(false)}

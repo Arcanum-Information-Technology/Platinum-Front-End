@@ -65,6 +65,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         .filter(
           (p) =>
             !p.isSystem &&
+            p.showInNav !== false &&
             p.slug !== "/" &&
             !p.slug.startsWith("/brands/") &&
             !NAV_ITEMS.some((n) => n.href === p.slug)

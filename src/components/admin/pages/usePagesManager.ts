@@ -17,7 +17,7 @@ export function usePagesManager() {
   const [editingPage, setEditingPage] = useState<CmsPage | null>(null);
   const [formTitle, setFormTitle] = useState("");
   const [formSlug, setFormSlug] = useState("");
-  const [formTemplate, setFormTemplate] = useState("Landing");
+  const [formShowInNav, setFormShowInNav] = useState(true);
   const [formSectionsCount, setFormSectionsCount] = useState(1);
   const [formStatus, setFormStatus] = useState<PageStatus>("published");
   const [saving, setSaving] = useState(false);
@@ -46,7 +46,7 @@ export function usePagesManager() {
     setEditingPage(null);
     setFormTitle("");
     setFormSlug("");
-    setFormTemplate("Landing");
+    setFormShowInNav(true);
     setFormSectionsCount(1);
     setFormStatus("published");
     setErrorMsg(null);
@@ -57,7 +57,8 @@ export function usePagesManager() {
     setEditingPage(page);
     setFormTitle(page.title);
     setFormSlug(page.slug);
-    setFormTemplate(page.template);
+    const sec = (page.sections ?? {}) as { showInNav?: boolean };
+    setFormShowInNav(sec.showInNav !== false);
     setFormSectionsCount(page.sectionsCount);
     setFormStatus(page.status);
     setErrorMsg(null);
@@ -71,11 +72,16 @@ export function usePagesManager() {
 
     try {
       if (editingPage) {
+        const existingSec =
+          editingPage.sections && typeof editingPage.sections === "object"
+            ? (editingPage.sections as Record<string, unknown>)
+            : {};
         const updated = await updatePageApi(editingPage.id, {
           title: formTitle,
           slug: formSlug,
-          template: formTemplate,
+          template: editingPage.template || "Custom",
           sectionsCount: Number(formSectionsCount),
+          sections: { ...existingSec, showInNav: formShowInNav },
           status: formStatus,
         });
         setPages((prev) =>
@@ -93,8 +99,9 @@ export function usePagesManager() {
         const created = await createPageApi({
           title: formTitle,
           slug: autoSlug,
-          template: formTemplate,
+          template: "Custom",
           sectionsCount: Number(formSectionsCount),
+          sections: { showInNav: formShowInNav },
           status: formStatus,
         });
         setPages((prev) => [...prev, created]);
@@ -146,8 +153,8 @@ export function usePagesManager() {
     setFormTitle,
     formSlug,
     setFormSlug,
-    formTemplate,
-    setFormTemplate,
+    formShowInNav,
+    setFormShowInNav,
     formSectionsCount,
     setFormSectionsCount,
     formStatus,

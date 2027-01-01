@@ -2,29 +2,18 @@ import { X } from "lucide-react";
 import type { FormEvent } from "react";
 import type { CmsPage, PageStatus } from "@/lib/adminTypes";
 
-const TEMPLATE_OPTIONS = [
-  "Home",
-  "About",
-  "Brands",
-  "Catering",
-  "Franchise",
-  "Contact",
-  "Brand",
-  "Landing",
-];
-
 interface PageFormModalProps {
   editingPage: CmsPage | null;
   title: string;
   slug: string;
-  template: string;
+  showInNav: boolean;
   sectionsCount: number;
   status: PageStatus;
   saving: boolean;
   errorMsg: string | null;
   onChangeTitle: (v: string) => void;
   onChangeSlug: (v: string) => void;
-  onChangeTemplate: (v: string) => void;
+  onChangeShowInNav: (v: boolean) => void;
   onChangeSectionsCount: (v: number) => void;
   onChangeStatus: (v: PageStatus) => void;
   onClose: () => void;
@@ -35,14 +24,14 @@ export function PageFormModal({
   editingPage,
   title,
   slug,
-  template,
+  showInNav,
   sectionsCount,
   status,
   saving,
   errorMsg,
   onChangeTitle,
   onChangeSlug,
-  onChangeTemplate,
+  onChangeShowInNav,
   onChangeSectionsCount,
   onChangeStatus,
   onClose,
@@ -110,18 +99,16 @@ export function PageFormModal({
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-gray-700">
-                Template
+                Show in Navbar
               </label>
               <select
-                value={template}
-                onChange={(e) => onChangeTemplate(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white"
+                value={showInNav ? "yes" : "no"}
+                onChange={(e) => onChangeShowInNav(e.target.value === "yes")}
+                disabled={Boolean(editingPage?.isSystem)}
+                className="mt-1.5 w-full rounded-xl border border-gray-300 bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-gray-900 outline-none focus:border-[#C99A3D] focus:bg-white disabled:opacity-60"
               >
-                {TEMPLATE_OPTIONS.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
+                <option value="yes">Yes — Show in Navbar</option>
+                <option value="no">No — Hidden from Navbar</option>
               </select>
             </div>
           </div>
