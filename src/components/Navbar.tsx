@@ -65,10 +65,19 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         .filter(
           (p) =>
             !p.isSystem &&
+            p.slug !== "/" &&
             !p.slug.startsWith("/brands/") &&
             !NAV_ITEMS.some((n) => n.href === p.slug)
         )
-        .map((p) => ({ label: p.title, href: p.slug }));
+        .map((p) => ({
+          label:
+            p.title?.trim() ||
+            p.slug
+              .replace(/^\//, "")
+              .replace(/-/g, " ")
+              .replace(/\b\w/g, (c) => c.toUpperCase()),
+          href: p.slug,
+        }));
       if (customPages.length > 0) {
         setNavItems([...NAV_ITEMS, ...customPages]);
       }
