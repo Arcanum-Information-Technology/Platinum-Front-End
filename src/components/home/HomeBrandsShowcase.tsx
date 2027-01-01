@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -14,7 +14,8 @@ import {
 } from "framer-motion";
 import { FadeIn } from "@/components/home/MotionPrimitives";
 import { scrollToPosition } from "@/components/SmoothScroll";
-import { FEATURED_BRANDS } from "./brands-showcase/brandsData";
+import { FEATURED_BRANDS, type BrandShowcaseItem } from "./brands-showcase/brandsData";
+import { fetchBrands } from "@/lib/api";
 import FeaturedBrandCard from "./brands-showcase/FeaturedBrandCard";
 import MobileBrandsStrip from "./brands-showcase/MobileBrandsStrip";
 import SemiCircleCard from "./brands-showcase/SemiCircleCard";
@@ -27,10 +28,30 @@ export default function HomeBrandsShowcase({
 }) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
+  const [brands, setBrands] = useState<BrandShowcaseItem[]>(FEATURED_BRANDS);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
-  const total = FEATURED_BRANDS.length;
+  useEffect(() => {
+    fetchBrands().then((rows) => {
+      if (rows.length > 0) {
+        setBrands(
+          rows.map((b) => ({
+            name: b.name,
+            shortLabel: b.name,
+            category: b.category,
+            photo: b.photo,
+            logo: b.logo,
+            href: b.href || `/brands/${b.slug}`,
+            description: b.shortDescription || b.description,
+          }))
+        );
+      }
+    });
+  }, []);
+
+  const total = Math.max(1, brands.length);
+  const safeIndex = Math.min(activeIndex, total - 1);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -83,7 +104,8 @@ export default function HomeBrandsShowcase({
     const scrollable = el.offsetHeight - window.innerHeight;
 
     if (scrollable > 0) {
-      const ratio = 0.06 + (idx / (total - 1)) * 0.88;
+      const denom = Math.max(1, total - 1);
+      const ratio = 0.06 + (idx / denom) * 0.88;
       scrollToPosition(sectionTop + ratio * scrollable);
     }
   };
@@ -144,8 +166,8 @@ export default function HomeBrandsShowcase({
 
           <FeaturedBrandCard
             cardRef={cardRef}
-            activeBrand={FEATURED_BRANDS[activeIndex]}
-            activeIndex={activeIndex}
+            activeBrand={brands[safeIndex]}
+            activeIndex={safeIndex}
             total={total}
             direction={direction}
             smoothProgress={smoothProgress}
@@ -159,12 +181,12 @@ export default function HomeBrandsShowcase({
               className="pointer-events-none absolute top-11 left-1/2 -translate-x-1/2 w-[2720px] h-[2720px] arc"
             />
 
-            {FEATURED_BRANDS.map((brand, idx) => (
+            {brands.map((brand, idx) => (
               <SemiCircleCard
                 key={brand.name}
                 brand={brand}
                 index={idx}
-                isActive={idx === activeIndex}
+                isActive={idx === safeIndex}
                 activeFloat={activeFloat}
                 onSelect={handleSelectBrand}
               />
@@ -172,15 +194,15 @@ export default function HomeBrandsShowcase({
           </div>
 
           <MobileBrandsStrip
-            brands={FEATURED_BRANDS}
-            activeIndex={activeIndex}
+            brands={brands}
+            activeIndex={safeIndex}
             onSelect={handleSelectBrand}
           />
 
           {/* Pagination Dots & Scroll Cue (Desktop) */}
           <HomeBrandsPagination
-            brands={FEATURED_BRANDS}
-            activeIndex={activeIndex}
+            brands={brands}
+            activeIndex={safeIndex}
             onSelect={handleSelectBrand}
           />
         </div>
