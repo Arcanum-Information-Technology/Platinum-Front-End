@@ -10,6 +10,7 @@ import {
   updateFaqApi,
 } from "@/lib/api";
 import { FaqFormModal } from "@/components/admin/faqs/FaqFormModal";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 export default function AdminFaqsPage() {
   const [faqs, setFaqs] = useState<FaqItem[]>([]);
@@ -17,6 +18,7 @@ export default function AdminFaqsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<FaqItem | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<FaqItem | null>(null);
 
   useEffect(() => {
     fetchFaqs(true)
@@ -158,7 +160,7 @@ export default function AdminFaqsPage() {
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleDelete(faq.id)}
+                          onClick={() => setPendingDelete(faq)}
                           className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-50 cursor-pointer"
                           title="Delete FAQ"
                         >
@@ -183,6 +185,23 @@ export default function AdminFaqsPage() {
           onSubmit={handleSave}
         />
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Delete FAQ"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete "${pendingDelete.question}"? This action cannot be undone.`
+            : ""
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) {
+            handleDelete(pendingDelete.id);
+            setPendingDelete(null);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -57,7 +57,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
   {
     title: "Content & Media",
     items: [
-      { label: "Media Library", href: "/admin/media", icon: ImageIcon, requiredPermissions: ["media.view"] },
       { label: "Testimonials", href: "/admin/testimonials", icon: Quote, requiredPermissions: ["pages.view"] },
       { label: "FAQs", href: "/admin/faqs", icon: HelpCircle, requiredPermissions: ["pages.view"] },
     ],

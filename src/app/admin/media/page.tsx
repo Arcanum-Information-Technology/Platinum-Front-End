@@ -6,6 +6,7 @@ import type { MediaAssetItem } from "@/app/api/media/route";
 import { fetchPageBySlug, uploadImageApi } from "@/lib/api";
 import type { CateringPageContent } from "@/lib/subpageContent";
 import { MediaGrid } from "@/components/admin/media/MediaGrid";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 type MediaFilter = "all" | "image" | "video";
 
@@ -17,6 +18,9 @@ export default function AdminMediaPage() {
   const [filter, setFilter] = useState<MediaFilter>("all");
   const [search, setSearch] = useState("");
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<MediaAssetItem | null>(
+    null
+  );
 
   const loadMedia = useCallback(async () => {
     setLoading(true);
@@ -178,7 +182,24 @@ export default function AdminMediaPage() {
         loading={loading}
         copiedUrl={copiedUrl}
         onCopy={handleCopy}
-        onDelete={handleDelete}
+        onDelete={(item) => setPendingDelete(item)}
+      />
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Delete Media File"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete "${pendingDelete.name}"? This action cannot be undone.`
+            : ""
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) {
+            handleDelete(pendingDelete);
+            setPendingDelete(null);
+          }
+        }}
       />
     </div>
   );

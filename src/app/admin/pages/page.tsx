@@ -1,13 +1,16 @@
 "use client";
 
+import { useState } from "react";
 import { Plus, Search } from "lucide-react";
-import type { PageStatus } from "@/lib/adminTypes";
+import type { CmsPage, PageStatus } from "@/lib/adminTypes";
 import { PagesTable } from "@/components/admin/pages/PagesTable";
 import { PageFormModal } from "@/components/admin/pages/PageFormModal";
 import { usePagesManager } from "@/components/admin/pages/usePagesManager";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 export default function AdminPagesBuilderPage() {
   const m = usePagesManager();
+  const [pendingDelete, setPendingDelete] = useState<CmsPage | null>(null);
 
   return (
     <div className="space-y-6">
@@ -61,7 +64,7 @@ export default function AdminPagesBuilderPage() {
         loading={m.loading}
         onToggleStatus={m.handleToggleStatus}
         onEditModal={m.openEditModal}
-        onDelete={m.handleDelete}
+        onDelete={(page) => setPendingDelete(page)}
       />
 
       {m.modalOpen && (
@@ -83,6 +86,23 @@ export default function AdminPagesBuilderPage() {
           onSubmit={m.handleSave}
         />
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Delete Page"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete "${pendingDelete.title}" (${pendingDelete.slug})? This action cannot be undone.`
+            : ""
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) {
+            m.handleDelete(pendingDelete);
+            setPendingDelete(null);
+          }
+        }}
+      />
     </div>
   );
 }

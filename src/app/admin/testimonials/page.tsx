@@ -10,6 +10,7 @@ import {
   updateTestimonialApi,
 } from "@/lib/api";
 import { TestimonialFormModal } from "@/components/admin/testimonials/TestimonialFormModal";
+import { DeleteConfirmModal } from "@/components/admin/DeleteConfirmModal";
 
 export default function AdminTestimonialsPage() {
   const [items, setItems] = useState<TestimonialItem[]>([]);
@@ -17,6 +18,9 @@ export default function AdminTestimonialsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<TestimonialItem | null>(null);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<TestimonialItem | null>(
+    null
+  );
 
   useEffect(() => {
     fetchTestimonials(true)
@@ -139,7 +143,7 @@ export default function AdminTestimonialsPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleDelete(item.id)}
+                    onClick={() => setPendingDelete(item)}
                     className="rounded-lg border border-rose-200 bg-rose-50 p-2 text-rose-600 hover:bg-rose-100 cursor-pointer"
                     title="Delete testimonial"
                   >
@@ -160,6 +164,23 @@ export default function AdminTestimonialsPage() {
           onSubmit={handleSave}
         />
       )}
+
+      <DeleteConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Delete Testimonial"
+        description={
+          pendingDelete
+            ? `Are you sure you want to delete the testimonial from "${pendingDelete.name}"? This action cannot be undone.`
+            : ""
+        }
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          if (pendingDelete) {
+            handleDelete(pendingDelete.id);
+            setPendingDelete(null);
+          }
+        }}
+      />
     </div>
   );
 }
