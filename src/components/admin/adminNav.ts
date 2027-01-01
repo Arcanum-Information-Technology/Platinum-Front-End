@@ -2,7 +2,6 @@ import type { LucideIcon } from "lucide-react";
 import {
   Activity,
   Briefcase,
-  Clock,
   FileText,
   HelpCircle,
   Image as ImageIcon,
@@ -51,7 +50,6 @@ export const ADMIN_NAV_SECTIONS: AdminNavSection[] = [
     title: "Brands & Portfolio",
     items: [
       { label: "Portfolio Brands", href: "/admin/brands", icon: Layers, requiredPermissions: ["menu.view"] },
-      { label: "Opening Hours", href: "/admin/hours", icon: Clock, requiredPermissions: ["pages.view"] },
     ],
   },
   {

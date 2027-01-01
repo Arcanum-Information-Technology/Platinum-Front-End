@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import type { ModalMode } from "@/components/Navbar";
 
 interface AboutFooterProps {
@@ -128,14 +128,6 @@ export default function AboutFooter({ onOpenModal }: AboutFooterProps) {
                 <span>info@platinumhospitality.ae</span>
               </a>
             </div>
-
-            <Link
-              href="/#reservations"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#d4af63]/55 text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#e6cf9f] hover:bg-[#d4af63]/15 hover:border-[#f5da93] transition-all"
-            >
-              <Clock className="w-3.5 h-3.5 text-[#d4af63]" />
-              <span>View Operating Hours</span>
-            </Link>
           </div>
         </div>
 
