@@ -8,9 +8,10 @@ import {
 } from "./types";
 
 export async function fetchGlobalSeo(): Promise<GlobalSeoSettings> {
+  "use cache";
   try {
     const res = await fetch(`${API_URL}/api/seo/global`, {
-      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(800),
     });
     if (!res.ok) return DEFAULT_GLOBAL_SEO;
     const data = (await res.json()) as GlobalSeoSettings | null;
@@ -24,10 +25,11 @@ export async function fetchEntitySeo(
   type: SeoEntityType,
   key: string
 ): Promise<EntitySeoMetadata | null> {
+  "use cache";
   try {
     const res = await fetch(
       `${API_URL}/api/seo/entity?type=${type}&key=${encodeURIComponent(key)}`,
-      { next: { revalidate: 60 } }
+      { signal: AbortSignal.timeout(800) }
     );
     if (!res.ok) return null;
     return (await res.json()) as EntitySeoMetadata | null;
